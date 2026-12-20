@@ -1050,5 +1050,68 @@ addEventListener('hashchange',()=>{const id=idFromHash();if(!cur||id!==cur.id)re
 requestAnimationFrame(()=>setTimeout(()=>{document.body.classList.add('loaded','ready');document.documentElement.classList.add('ready')},60));
 })();
 </script>
+<script>
+/* Calligraphy brush lines: every divider line and every circle border is redrawn
+   as a brush stroke in its own current colour and weight. */
+(function(){
+  const NS='http://www.w3.org/2000/svg', seen=new WeakMap();
+  const rnd=s=>()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,((s^s>>>14)>>>0)/4294967296));
+  const alpha=c=>{const m=c.match(/rgba?\(([^)]+)\)/);if(!m)return 0;const p=m[1].split(',');return p.length>3?+p[3]:1};
+  /* a horizontal brush stroke: tapered ends, gentle swells, soft ink edge */
+  const lineSVG=(color,seed,vertical)=>{
+    const r=rnd(seed),N=48,top=[],bot=[];
+    const sw=[r(),r(),r(),r()];
+    for(let i=0;i<=N;i++){const x=i/N*1000,u=i/N;
+      const taper=Math.min(1,u/.06,(1-u)/.09)**.8;
+      const swell=.78+.22*Math.sin(u*6.3+sw[0]*6)+.12*Math.sin(u*17+sw[1]*6);
+      const h=Math.max(.35,4.6*taper*swell), y=6+.7*Math.sin(u*3.1+sw[2]*6);
+      top.push(x.toFixed(1)+','+(y-h/2).toFixed(2)); bot.unshift(x.toFixed(1)+','+(y+h/2).toFixed(2));}
+    let svg=`<svg xmlns='${NS}' width='1000' height='12' viewBox='0 0 1000 12' preserveAspectRatio='none'><filter id='i' x='0' y='-50%' width='100%' height='200%'><feTurbulence type='fractalNoise' baseFrequency='.08 .9' numOctaves='2' seed='${seed%97}'/><feDisplacementMap in='SourceGraphic' scale='1.4'/></filter><polygon filter='url(#i)' fill='${color}' points='${top.join(' ')} ${bot.join(' ')}'/></svg>`;
+    if(vertical) svg=svg.replace("width='1000' height='12' viewBox='0 0 1000 12'","width='12' height='1000' viewBox='0 0 12 1000'").replace('<polygon','<polygon transform=\'matrix(0 1 1 0 0 0)\'');
+    return 'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
+  };
+  /* a circle drawn with a slanted qalam nib, start and end overlapping like a real stroke */
+  const ring=(el,color,seed)=>{
+    let s=el.querySelector(':scope>svg.brush-ring'); if(s) s.remove();
+    const b=el.getBoundingClientRect(), w=b.width, h=b.height; if(w<8) return;
+    const r=rnd(seed), rad=Math.min(w,h)/2-1.2, nib=-38*Math.PI/180, a0=r()*360;
+    s=document.createElementNS(NS,'svg'); s.setAttribute('class','brush-ring'); s.setAttribute('viewBox',`0 0 ${w} ${h}`); s.setAttribute('aria-hidden','true');
+    s.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3';
+    const len=2*Math.PI*rad*(1.06);
+    for(let i=0;i<5;i++){const t=(i/4-.5)*1.5,c=document.createElementNS(NS,'circle');
+      c.setAttribute('cx',w/2+Math.cos(nib)*t); c.setAttribute('cy',h/2+Math.sin(nib)*t); c.setAttribute('r',rad);
+      c.setAttribute('fill','none'); c.setAttribute('stroke',color); c.setAttribute('stroke-width',.55);
+      c.setAttribute('stroke-dasharray',`${len} ${len}`); c.setAttribute('transform',`rotate(${a0} ${w/2} ${h/2})`); s.appendChild(c);}
+    if(getComputedStyle(el).position==='static') el.style.position='relative';
+    el.appendChild(s);
+  };
+  const sides=['Top','Right','Bottom','Left'];
+  const apply=el=>{
+    if(el.closest('svg')||el.classList.contains('cur-ring')) return;
+    const cs=getComputedStyle(el), seed=(seen.get(el)||{}).seed||((Math.random()*1e9)|0);
+    const on=sides.filter(sd=>cs['border'+sd+'Style']==='solid'&&parseFloat(cs['border'+sd+'Width'])>=1&&parseFloat(cs['border'+sd+'Width'])<=2&&alpha(cs['border'+sd+'Color'])>0);
+    const round=parseFloat(cs.borderTopLeftRadius)>=Math.min(el.offsetWidth,el.offsetHeight)/2-1&&Math.abs(el.offsetWidth-el.offsetHeight)<2;
+    const ringColor=el.matches('.z1 .n .dot')?'rgba(244,174,82,.5)':(on.length===4&&round?cs.borderTopColor:null);
+    const key=on.map(sd=>sd+cs['border'+sd+'Color']).join('|')+'|'+ringColor+'|'+el.offsetWidth;
+    if(seen.has(el)&&seen.get(el).key===key) return;
+    seen.set(el,{key,seed});
+    if(ringColor){ if(on.length===4) el.style.borderColor='transparent'; ring(el,ringColor,seed); return; }
+    if(!on.length||on.length>2) return;                       /* boxes and pills keep their outline */
+    if(on.length===2&&!(on.includes('Top')&&on.includes('Bottom'))&&!(on.includes('Left')&&on.includes('Right'))) return;
+    const sd=on[0], vert=sd==='Left'||sd==='Right', col=cs['border'+sd+'Color'];
+    const sl={Top:'12 0 0 0',Bottom:'0 0 12 0',Left:'0 0 0 12',Right:'0 12 0 0'};
+    const wd={Top:'3px 0 0 0',Bottom:'0 0 3px 0',Left:'0 0 0 3px',Right:'0 3px 0 0'};
+    const os={Top:'1px 0 0 0',Bottom:'0 0 1px 0',Left:'0 0 0 1px',Right:'0 1px 0 0'};
+    if(on.length===2){ el.style.borderImage=lineSVG(col,seed,vert)+' '+(vert?'0 12 0 12':'12 0 12 0')+' / '+(vert?'0 3px 0 3px':'3px 0 3px 0')+' / '+(vert?'0 1px':'1px 0')+' stretch'; return; }
+    el.style.borderImage=lineSVG(col,seed,vert)+' '+sl[sd]+' / '+wd[sd]+' / '+os[sd]+' stretch';
+  };
+  let q=null;
+  const run=()=>{q=null;document.querySelectorAll('body *').forEach(apply)};
+  const later=()=>{if(!q)q=requestAnimationFrame(run)};
+  if(document.readyState==='loading') addEventListener('DOMContentLoaded',run); else run();
+  addEventListener('load',later); addEventListener('resize',later);
+  new MutationObserver(later).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
 </body>
 </html>
