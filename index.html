@@ -195,9 +195,10 @@ body.ready .maison .reveal-up{opacity:1;transform:none;transition:opacity 1.4s v
 .maison .card-info .no{font-size:10px;letter-spacing:.3em;color:var(--gold);margin-bottom:8px}
 .maison .card-info h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1}
 .maison .card-info p{font-size:12px;color:var(--muted);margin-top:6px;letter-spacing:.06em}
-.maison .card.end{width:clamp(170px,min(21vw,calc((100svh - 300px - 2.04*min(4.6vw,6.4vh)) / 1.37)),320px);display:flex;align-items:center;justify-content:center;cursor:default}
+.maison .card.end{width:clamp(170px,min(23vw,calc((100svh - 300px - 2.04*min(4.6vw,6.4vh)) / 1.37)),360px);display:flex;align-items:flex-start;justify-content:center;cursor:default}
 .maison .end-in{aspect-ratio:3/4.1;width:100%;border-radius:999px 999px 4px 4px;border:1px dashed rgba(244,174,82,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:30px}
 .maison .end-in .serif{font-size:30px;line-height:1.15}
+.maison .end-in .btn{white-space:nowrap;padding:0 26px;letter-spacing:.24em}
 .maison .sig{position:relative;background:var(--night);padding:clamp(110px,14vw,180px) 0}
 .maison .sig-frame{position:relative;height:min(78vh,760px);overflow:hidden;clip-path:inset(12% 14% 12% 14% round 14px);will-change:clip-path}
 .maison .sig-frame img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;object-position:50% 50%;will-change:transform;transition:filter 1.2s}
@@ -273,7 +274,7 @@ body.ready .maison .reveal-up{opacity:1;transform:none;transition:opacity 1.4s v
 .maison [data-r].in{opacity:1;transform:none}
 .maison [data-r="mask"]{opacity:1;transform:none;clip-path:inset(0 0 100% 0);transition:clip-path 1.5s var(--ease)}
 .maison [data-r="mask"].in{clip-path:inset(0 0 0 0)}
-.maison .line-split .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.maison .line-split .ln{display:block;overflow:hidden;padding-bottom:.24em;margin-bottom:-.18em}
 .maison .line-split .ln>span{display:block;transform:translateY(110%);transition:transform 1.3s var(--ease)}
 .maison .line-split.in .ln>span{transform:none}
 .maison .line-split.in .ln:nth-child(2)>span{transition-delay:.08s}
@@ -322,11 +323,11 @@ body.menu-open .maison .mmenu a:nth-child(4){transition-delay:.18s}
 .maison .coll-pin{position:relative;height:auto;padding:110px 0 90px}
 .maison .coll-head{flex-direction:column;align-items:flex-start;margin-bottom:34px}
 .maison .coll-prog{display:none}
-.maison .track{overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 10px;gap:18px;transform:none!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.maison .track{overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 20px 10px;margin-top:-18px;gap:18px;transform:none!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .maison .track::-webkit-scrollbar{display:none}
 .maison .card{width:72vw;scroll-snap-align:center}
 .maison .card-notes span{opacity:1;transform:none}
-.maison .card.end{width:64vw}
+.maison .card.end{width:72vw}
 .maison .sig-frame{height:auto;min-height:100svh;clip-path:none!important;border-radius:0;display:flex;flex-direction:column;justify-content:flex-end}
 .maison .sig-frame img{inset:0 0 auto 0;height:64%;object-position:50% 45%}
 .maison .sig-frame::after{background:linear-gradient(0deg,var(--night) 38%,rgba(18,11,6,.55) 52%,rgba(18,11,6,0) 66%)}
@@ -885,8 +886,7 @@ $('#code').onclick=()=>{navigator.clipboard?navigator.clipboard.writeText('WELCO
 
 /* ---------- hero video: the intro plays once, then hands over to the seamless loop ---------- */
 (function(){
-  /* Hero: the bottle drops into the box, then a boomerang loop (forward, then
-     backward) so it never jumps back to the start.
+  /* Hero: the bottle drops into the box, then a seamless loop.
      Everyone gets the full-quality video. Only if the phone refuses to autoplay
      video (iPhone Low Power Mode, some in-app browsers) does it switch to
      full-resolution still frames drawn on a canvas, which can't be blocked. */
@@ -915,7 +915,7 @@ $('#code').onclick=()=>{navigator.clipboard?navigator.clipboard.writeText('WELCO
 
   function frames(){
     if(fellBack) return; fellBack=true;
-    const FPS=24, A={dir:'video/frames/intro/',n:193}, B={dir:'video/frames/loop/',n:63};
+    const FPS=24, A={dir:'video/frames/intro/',n:187}, B={dir:'video/frames/loop/',n:127};
     const mk=S=>Array.from({length:S.n},(_,i)=>({src:S.dir+'f'+String(i+1).padStart(3,'0')+'.webp',ok:false,img:null}));
     const fa=mk(A), fb=mk(B), queue=[...fa,...fb]; let qi=0, active=0;
     const pump=()=>{while(active<8&&qi<queue.length){const f=queue[qi++],im=new Image();im.decoding='async';active++;
@@ -924,8 +924,8 @@ $('#code').onclick=()=>{navigator.clipboard?navigator.clipboard.writeText('WELCO
     pump();
     const cv=document.createElement('canvas'); cv.width=1080; cv.height=1920; cv.setAttribute('aria-hidden','true');
     const ctx=cv.getContext('2d'); let shown=false;
-    /* the timeline: intro frames, then the loop frames forward and back, forever */
-    const seq=i=>{if(i<A.n)return fa[i];const k=(i-A.n)%(2*B.n-2);return fb[k<B.n?k:2*B.n-2-k]};
+    /* the timeline: intro frames, then the loop frames, forever */
+    const seq=i=>i<A.n?fa[i]:fb[(i-A.n)%B.n];
     let pos=0, acc=0, last=0;
     const tick=now=>{
       const dt=Math.min((now-(last||now))/1000,0.1); last=now; acc+=dt;
