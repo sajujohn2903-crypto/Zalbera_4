@@ -885,75 +885,57 @@ $('#code').onclick=()=>{navigator.clipboard?navigator.clipboard.writeText('WELCO
 
 /* ---------- hero video: the intro plays once, then hands over to the seamless loop ---------- */
 (function(){
-  /* Hero: the bottle drops into the box, then a boomerang loop (plays forward,
-     then backward) so it never jumps back to the start.
-     Phones: draws still frames on a canvas, which iPhones never block
-     (Low Power Mode and in-app browsers block autoplaying video).
-     Desktop: plays the intro video, then a boomerang loop video. */
+  /* Hero: the bottle drops into the box, then a boomerang loop (forward, then
+     backward) so it never jumps back to the start.
+     Everyone gets the full-quality video. Only if the phone refuses to autoplay
+     video (iPhone Low Power Mode, some in-app browsers) does it switch to
+     full-resolution still frames drawn on a canvas, which can't be blocked. */
   const intro=document.getElementById('vIntro'), loop=document.getElementById('vLoop'); if(!intro) return;
   const bg=intro.parentElement, hero=bg.parentElement;
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const phone=matchMedia('(max-width:760px)').matches && innerHeight>innerWidth;
-
-  if(phone){
-    intro.remove(); loop.remove();
-    const cv=document.createElement('canvas'); cv.width=720; cv.height=1280; cv.setAttribute('aria-hidden','true');
-    cv.style.background='#050302 url(video/hero-m-start.jpg) center/cover no-repeat';
-    bg.appendChild(cv); const ctx=cv.getContext('2d');
-    const A={dir:'video/frames/intro/',n:193,fps:24}, B={dir:'video/frames/loop/',n:73,fps:12};
-    const mk=(S)=>Array.from({length:S.n},(_,i)=>({src:S.dir+'f'+String(i+1).padStart(3,'0')+'.webp',img:null,ok:false}));
-    const fa=mk(A), fb=mk(B), queue=still?[fb[0]]:[...fa,...fb];
-    let qi=0, active=0;
-    const pump=()=>{while(active<6&&qi<queue.length){const f=queue[qi++];const im=new Image();im.decoding='async';active++;
-      im.onload=()=>{f.ok=true;active--;pump()}; im.onerror=()=>{active--;pump()}; im.src=f.src; f.img=im}};
-    pump();
-    const draw=(a,b,mix)=>{ctx.globalAlpha=1;ctx.drawImage(a.img,0,0,720,1280);if(b&&mix>0.01&&b.ok){ctx.globalAlpha=mix;ctx.drawImage(b.img,0,0,720,1280);ctx.globalAlpha=1}};
-    if(still){const w=()=>fb[0].ok?draw(fb[0]):setTimeout(w,100);w();return}
-    let phase='intro', ti=0, tl=0, dirn=1, last=0, visible=true;
-    const tick=(now)=>{
-      const dt=Math.min((now-(last||now))/1000,0.1); last=now;
-      if(visible){
-        if(phase==='intro'){
-          const want=Math.min(Math.floor((ti+dt)*A.fps),A.n-1);
-          let k=Math.floor(ti*A.fps);
-          if(fa[want].ok){ti+=dt;k=want}            /* only move on once the next frame has arrived */
-          if(fa[k]&&fa[k].ok) draw(fa[k]);
-          if(k>=A.n-1&&fb[0].ok){phase='loop';tl=0;dirn=1}
-        }else{
-          const end=(B.n-1)/B.fps;
-          tl+=dirn*dt; if(tl>=end){tl=end;dirn=-1} if(tl<=0){tl=0;dirn=1}
-          const f=tl*B.fps, a=Math.floor(f), b=Math.min(a+1,B.n-1);
-          if(fb[a].ok) draw(fb[a],fb[b],f-a);
-        }
-      }
-      requestAnimationFrame(tick);
-    };
-    new IntersectionObserver(([e])=>{visible=e.isIntersecting},{threshold:0}).observe(hero);
-    /* start once the first second of frames is in, so it doesn't stutter */
-    const go=()=>{if(fa.slice(0,24).every(f=>f.ok)||qi>=queue.length) requestAnimationFrame(tick); else setTimeout(go,60)};
-    go();
-    return;
-  }
-
-  /* ---- desktop ---- */
+  const v=matchMedia('(max-width:760px)').matches?'m':'d';
   [intro,loop].forEach(el=>{el.muted=true;el.defaultMuted=true;el.playsInline=true});
-  intro.poster='video/hero-d-start.jpg'; loop.poster='video/hero-d-end.jpg';
-  const setSrc=(el,path)=>{el.src=path;el.addEventListener('error',function f(){el.removeEventListener('error',f);
-    fetch(path).then(r=>r.blob()).then(b=>{el.src=URL.createObjectURL(b);el.load();if(el===intro)kick()}).catch(()=>{if(el===intro)toLoop()})});el.load()};
+  intro.poster='video/hero-'+v+'-start.jpg'; loop.poster='video/hero-'+v+'-end.jpg';
   const play=el=>{try{const p=el.play();return p&&p.then?p:Promise.resolve()}catch(e){return Promise.reject(e)}};
-  let looped=false, playing=false;
-  const toLoop=()=>{if(looped)return;looped=true;loop.currentTime=0;play(loop).catch(()=>{}).then(()=>requestAnimationFrame(()=>bg.classList.add('looping')))};
-  setSrc(loop,'video/hero-loop-d.mp4');
+  let looped=false, playing=false, fellBack=false;
+  const toLoop=()=>{if(looped||fellBack)return;looped=true;loop.currentTime=0;play(loop).catch(()=>{}).then(()=>requestAnimationFrame(()=>bg.classList.add('looping')))};
+  loop.src='video/hero-loop-'+v+'.mp4'; loop.load();
   if(still){bg.classList.add('looping');return}
-  setSrc(intro,'video/hero-intro-d.mp4');
+  intro.src='video/hero-intro-'+v+'.mp4'; intro.load();
   intro.addEventListener('ended',toLoop);
-  intro.addEventListener('playing',()=>{playing=true;unlockOff()});
-  const kick=()=>{if(playing||looped)return;play(intro).catch(()=>{})};
+  intro.addEventListener('playing',()=>{playing=true});
+  const kick=()=>{if(playing||looped||fellBack)return;
+    play(intro).catch(e=>{ if(e&&e.name==='NotAllowedError'&&v==='m') frames(); });};
   ['loadedmetadata','loadeddata','canplay'].forEach(n=>intro.addEventListener(n,kick));
   kick();
-  const evs=['pointerdown','touchstart','keydown','wheel','scroll'];
-  const unlock=()=>kick(), unlockOff=()=>evs.forEach(n=>removeEventListener(n,unlock,true));
-  evs.forEach(n=>addEventListener(n,unlock,{capture:true,passive:true}));
+  /* blocked on desktop: start on the first interaction */
+  if(v==='d'){const evs=['pointerdown','keydown','wheel','scroll'],u=()=>{kick();if(playing)evs.forEach(n=>removeEventListener(n,u,true))};evs.forEach(n=>addEventListener(n,u,{capture:true,passive:true}))}
+  /* phone that loaded the video but never started it */
+  if(v==='m') setTimeout(()=>{if(!playing&&!looped&&intro.readyState>=2)frames()},3500);
+
+  function frames(){
+    if(fellBack) return; fellBack=true;
+    const FPS=24, A={dir:'video/frames/intro/',n:193}, B={dir:'video/frames/loop/',n:63};
+    const mk=S=>Array.from({length:S.n},(_,i)=>({src:S.dir+'f'+String(i+1).padStart(3,'0')+'.webp',ok:false,img:null}));
+    const fa=mk(A), fb=mk(B), queue=[...fa,...fb]; let qi=0, active=0;
+    const pump=()=>{while(active<8&&qi<queue.length){const f=queue[qi++],im=new Image();im.decoding='async';active++;
+      im.onload=()=>{(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>{f.ok=true;active--;pump()})};
+      im.onerror=()=>{active--;pump()};im.src=f.src;f.img=im}};
+    pump();
+    const cv=document.createElement('canvas'); cv.width=1080; cv.height=1920; cv.setAttribute('aria-hidden','true');
+    const ctx=cv.getContext('2d'); let shown=false;
+    /* the timeline: intro frames, then the loop frames forward and back, forever */
+    const seq=i=>{if(i<A.n)return fa[i];const k=(i-A.n)%(2*B.n-2);return fb[k<B.n?k:2*B.n-2-k]};
+    let pos=0, acc=0, last=0;
+    const tick=now=>{
+      const dt=Math.min((now-(last||now))/1000,0.1); last=now; acc+=dt;
+      while(acc>=1/FPS){ if(seq(pos+1).ok){pos++;acc-=1/FPS}else{acc=0;break} } /* hold, never skip, if a frame isn't in yet */
+      const f=seq(pos); if(f.ok){ctx.drawImage(f.img,0,0,1080,1920); if(!shown){shown=true;bg.appendChild(cv);intro.style.visibility=loop.style.visibility='hidden';intro.pause()}}
+      requestAnimationFrame(tick);
+    };
+    /* start once the first 3 seconds are in, so it plays straight through */
+    const go=()=>{fa.slice(0,72).every(f=>f.ok)||qi>=queue.length?requestAnimationFrame(tick):setTimeout(go,80)}; go();
+  }
 })();
 </script>
 <script>
