@@ -1176,7 +1176,9 @@ requestAnimationFrame(frame);
   const px=o=>{const s={};for(const k in o)s[k]=o[k]+'px';return s};
   const first=id=>'img/p/'+id+'-1.jpg';
   const cache={}, pre=src=>{if(!cache[src]){const i=new Image();i.decoding='async';i.src=src;cache[src]=i}return cache[src]};
-  let going=false;
+  let going=false, run=0, timers=[];
+  const later=(fn,ms)=>{const id=run;timers.push(setTimeout(()=>{if(going&&id===run&&document.visibilityState!=='hidden')fn()},ms))};
+  const cancel=()=>{going=false;run++;timers.forEach(clearTimeout);timers=[];document.querySelectorAll('.pt-veil,.pt-fly').forEach(n=>n.remove())};
   window.zGo=(url,from)=>{
     if(going) return; going=true;
     const id=(url.split('#')[1]||'').trim(), target=id?first(id):'';
@@ -1201,11 +1203,16 @@ requestAnimationFrame(frame);
       veil.classList.add('on');
       if(fly){ Object.assign(fly.style,px(t)); fly.style.opacity='1'; ready.then(()=>fly.classList.add('swap')); }
     }));
-    const leave=Date.now()+(fly?1000:760);
-    ready.then(()=>setTimeout(()=>{location.href=url},Math.max(0,leave-Date.now())));
-    setTimeout(()=>{location.href=url},2200);   /* never wait too long for the photo */
+    const leave=Date.now()+(fly?1000:760), myRun=run;
+    let gone=false; const nav=()=>{if(gone)return;gone=true;location.href=url};
+    ready.then(()=>{if(myRun===run) later(nav,Math.max(0,leave-Date.now()))});
+    later(nav,2200);   /* never wait too long for the photo */
   };
-  addEventListener('pageshow',()=>{going=false;document.querySelectorAll('.pt-veil,.pt-fly').forEach(n=>n.remove())});
+  /* coming back with the browser's back button: cancel anything still pending from the
+     transition, so the page can't navigate forward again by itself */
+  addEventListener('pageshow',e=>{if(e.persisted||going)cancel()});
+  addEventListener('pagehide',()=>{timers.forEach(clearTimeout);timers=[]});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&going&&!document.querySelector('.pt-veil'))cancel()});
   document.addEventListener('click',e=>{
     if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.button) return;
     const a=e.target.closest('a[href^="product.html"]'); if(!a) return;
