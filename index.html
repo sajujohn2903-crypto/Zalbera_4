@@ -410,6 +410,8 @@ body.menu-open .maison .mmenu a:nth-child(4){transition-delay:.18s}
 body.loaded .z1 .ri{opacity:1;transform:none;filter:none;transition:opacity 1.4s var(--ease),transform 1.4s var(--ease),filter 1.4s var(--ease)}
 body.loaded .z1 .hero-bg.ri{transition-duration:2.4s}
 .z1 .hero-bg.ri{transform:scale(1.03)}
+.z1 .hero-bg video::-webkit-media-controls,.z1 .hero-bg video::-webkit-media-controls-panel,.z1 .hero-bg video::-webkit-media-controls-play-button,.z1 .hero-bg video::-webkit-media-controls-start-playback-button,.z1 .hero-bg video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0!important}
+.z1 .hero-bg{pointer-events:none}
 .z1 #vLoop{opacity:0}
 .z1 .hero-bg.looping #vLoop{opacity:1}
 .z1 .hero-bg.looping #vIntro{opacity:0}
@@ -631,8 +633,8 @@ main.z1{overflow:visible;display:block}
 <main class="z1" id="top">
 <section class="hero">
   <div class="hero-bg" aria-hidden="true">
-    <video id="vLoop" muted playsinline loop preload="auto" disablepictureinpicture></video>
-    <video id="vIntro" muted autoplay playsinline preload="auto" disablepictureinpicture></video>
+    <video id="vLoop" muted playsinline loop preload="auto" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny"></video>
+    <video id="vIntro" muted autoplay playsinline preload="auto" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny"></video>
   </div>
   <div class="hero-shade"></div>
   <div class="wrap hero-t">
