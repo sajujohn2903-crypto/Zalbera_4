@@ -846,7 +846,7 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const CUR='AED';
 // PLACEHOLDER PRICES: replace with real ones before launch.
 const SIZES=[{ml:50,price:250},{ml:100,price:395}];
-const G={"oud-rosara": ["oud-rosara-1.jpg", "oud-rosara-2.jpg", "oud-rosara-3.jpg", "oud-rosara-4.jpg", "oud-rosara-5.jpg", "oud-rosara-6.jpg"], "alfaro": ["alfaro-1.jpg", "alfaro-2.jpg", "alfaro-3.jpg"], "rubelle": ["rubelle-1.jpg", "rubelle-2.jpg", "rubelle-3.jpg"], "prestige-king": ["prestige-king-1.jpg", "prestige-king-2.jpg", "prestige-king-3.jpg"], "hudsaro": ["hudsaro-1.jpg", "hudsaro-2.jpg", "hudsaro-3.jpg"], "zenvora": ["zenvora-1.jpg", "zenvora-2.jpg", "zenvora-3.jpg"], "rose-mystique": ["rose-mystique-1.jpg", "rose-mystique-2.jpg", "rose-mystique-3.jpg"], "tesoro-leather": ["tesoro-leather-1.jpg", "tesoro-leather-2.jpg", "tesoro-leather-3.jpg"]};
+const G={"oud-rosara": ["oud-rosara-1.jpg", "oud-rosara-2.jpg", "oud-rosara-3.jpg", "oud-rosara-4.jpg", "oud-rosara-5.jpg"], "alfaro": ["alfaro-1.jpg", "alfaro-2.jpg", "alfaro-3.jpg"], "rubelle": ["rubelle-1.jpg", "rubelle-2.jpg", "rubelle-3.jpg"], "prestige-king": ["prestige-king-1.jpg", "prestige-king-2.jpg", "prestige-king-3.jpg"], "hudsaro": ["hudsaro-1.jpg", "hudsaro-2.jpg", "hudsaro-3.jpg"], "zenvora": ["zenvora-1.jpg", "zenvora-2.jpg", "zenvora-3.jpg"], "rose-mystique": ["rose-mystique-1.jpg", "rose-mystique-2.jpg", "rose-mystique-3.jpg"], "tesoro-leather": ["tesoro-leather-1.jpg", "tesoro-leather-2.jpg", "tesoro-leather-3.jpg"]};
 const NOTE_C={Rose:'#c2405a',Oud:'#5a3a26',Sandalwood:'#c9955a',Amber:'#E6A21A',Musk:'#d9c7b0',Mandarin:'#f08a24',Pineapple:'#f2c94c',Apple:'#c8392b',Vanilla:'#efd9a7',Caramel:'#b5651d',Lavender:'#9b86c9',Cardamom:'#8fae5b',Cinnamon:'#a0522d',Tobacco:'#7a4a24',Bergamot:'#c4d64a',Orange:'#f39c12',Saffron:'#C74320',Leather:'#99552D','Sicilian Orange':'#f39c12',Jasmine:'#f5ecd7',Lily:'#f0e8f0','Powdery Accord':'#e8d5d0','Vanilla Bean':'#e4c88f','Sea Notes':'#6fa8c9',Cashmeran:'#c9b49a',Ambroxan:'#d4a35a',Blackcurrant:'#4b1f3b',Patchouli:'#6b4e2e',Raspberry:'#d1365b',Thyme:'#7d9a5b',Olibanum:'#cbb58a','Night-Blooming Jasmine':'#e9e2cf','Black Suede':'#3a2a22',Amberwood:'#b8742c'};
 // Notes come from the brand's fragrance sheet; the split into top / heart / base follows the order they are listed in.
 const P=[
@@ -859,7 +859,7 @@ const P=[
  {id:'zenvora',name:'Zenvora',prof:['Citrus','Woody','Musky'],t:['Bergamot','Orange'],h:['Sandalwood'],b:['Vanilla','Musk'],scent:'Bright citrus with creamy woods and gentle sweetness.',about:'Sparkling bergamot and sun-ripe orange settle into creamy sandalwood, with a touch of vanilla and clean musk. Light, easy and luminous.',when:['Daytime','Spring · Summer'],glow:'rgba(230,160,60,.28)'},
  {id:'rose-mystique',name:'Rose Mystique',prof:['Floral','Powdery','Woody Musk'],t:['Sicilian Orange','Apple','Jasmine','Lily'],h:['Powdery Accord','Vanilla Bean','Sea Notes'],b:['Musk','Cashmeran','Sandalwood','Ambroxan'],scent:'Airy florals with powdery vanilla and a smooth woody-musky finish.',about:'Sicilian orange and crisp apple lift a bouquet of jasmine and lily. A powdery vanilla heart and a breath of sea air settle into soft cashmeran, sandalwood and ambroxan.',when:['Daytime','Spring · Summer'],glow:'rgba(200,150,140,.28)'},
 ];
-const BAND={'oud-rosara':'oud-rosara-5.jpg'};
+const BAND={'oud-rosara':'oud-rosara-4.jpg'};
 P.forEach(p=>{p.gal=p.gal||G[p.id];p.band=p.band||BAND[p.id]||G[p.id][G[p.id].length-1]});
 const img=f=>'img/p/'+f;
 const fmt=n=>CUR+' '+n.toLocaleString('en');
