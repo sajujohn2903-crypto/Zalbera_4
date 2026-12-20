@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>try{if(sessionStorage.getItem('zal-pt'))document.documentElement.classList.add('pt-in','pt-cover')}catch(e){}</script>
-<style>html.pt-cover::before{content:"";position:fixed;inset:0;z-index:9997;background:#0b0705}</style>
+<style>html.pt-cover::before{content:"";position:fixed;inset:0;z-index:9997;background:#0b0705}html.pt-hold #stage img{opacity:0!important}html.pt-hold #stage{box-shadow:none!important;background:transparent!important}html.pt-hold #stage img{transition:none}</style>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1126,33 +1126,43 @@ requestAnimationFrame(()=>setTimeout(()=>{document.body.classList.add('loaded','
 })();
 </script>
 <script>
-/* ---- page transition: the arch from the home page glides into the main image ---- */
+/* ---- page transition: the arch from the home page grows smoothly into the main image ---- */
 (function(){
   const root=document.documentElement; if(!root.classList.contains('pt-in')) return;
   let data={}; try{data=JSON.parse(sessionStorage.getItem('zal-pt')||'{}');sessionStorage.removeItem('zal-pt')}catch(e){}
   if('scrollRestoration' in history) history.scrollRestoration='manual'; scrollTo(0,0);
-  const px=o=>{const s={};for(const k in o)s[k]=o[k]+'px';return s};
   const w=Math.min(innerWidth*.64,420),h=w*1.25, start={left:(innerWidth-w)/2,top:(innerHeight-h)/2-innerHeight*.04,width:w,height:h};
   const veil=document.createElement('div'); veil.className='pt-veil on'; veil.style.transition='none';
   veil.innerHTML='<svg class="pt-mark" aria-hidden="true"><use href="#mark"/></svg>';
   veil.querySelector('.pt-mark').style.transition='none';
   document.body.appendChild(veil); root.classList.remove('pt-cover');
-  let fly=null;
-  if(data.src){ fly=new Image(); fly.className='pt-fly'; fly.alt=''; fly.src=data.src; Object.assign(fly.style,px(start)); fly.style.transition='none'; document.body.appendChild(fly); }
   const stage=document.getElementById('stage');
-  const ready=()=>new Promise(res=>{const im=stage&&stage.querySelector('img');
-    if(!im||(im.complete&&im.naturalWidth)) return res(); im.addEventListener('load',res,{once:true}); im.addEventListener('error',res,{once:true})});
+  let fly=null;
+  if(data.src&&stage){
+    root.classList.add('pt-hold');                        /* the real image waits until the arch lands on it */
+    fly=new Image(); fly.className='pt-fly'; fly.alt=''; fly.src=data.src; fly.decoding='sync'; fly.style.objectFit='cover';
+    document.body.appendChild(fly);
+  }
+  const done=()=>{veil.remove(); fly&&fly.remove(); root.classList.remove('pt-in','pt-hold')};
   const go=()=>{
-    requestAnimationFrame(()=>{
-      veil.style.transition=''; veil.querySelector('.pt-mark').style.transition='opacity .4s';
-      veil.classList.remove('on');
-      if(fly&&stage){ const r=stage.getBoundingClientRect(), br=getComputedStyle(stage).borderTopLeftRadius;
-        fly.style.transition=''; Object.assign(fly.style,px({left:r.left,top:r.top,width:r.width,height:r.height})); fly.style.borderRadius=getComputedStyle(stage).borderRadius||br;
-        setTimeout(()=>{fly.style.opacity='0'},880); }
-      setTimeout(()=>{veil.remove(); fly&&fly.remove(); root.classList.remove('pt-in')},1500);
-    });
+    const r=stage?stage.getBoundingClientRect():null;
+    if(fly&&r){
+      /* sit the photo exactly on the main image, then scale it down to the centre arch and release */
+      Object.assign(fly.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',transition:'none',borderRadius:getComputedStyle(stage).borderRadius,transformOrigin:'0 0',
+        transform:`translate(${start.left-r.left}px,${start.top-r.top}px) scale(${start.width/r.width},${start.height/r.height})`});
+      fly.getBoundingClientRect();
+      requestAnimationFrame(()=>{
+        fly.style.transition='transform 1.1s cubic-bezier(.76,0,.24,1)'; fly.style.transform='none';
+        veil.style.transition='opacity .9s cubic-bezier(.65,0,.35,1) .15s'; veil.querySelector('.pt-mark').style.transition='opacity .35s'; veil.classList.remove('on');
+        setTimeout(()=>{root.classList.remove('pt-hold'); fly.style.transition='opacity .35s'; fly.style.opacity='0'},1120);
+        setTimeout(done,1550);
+      });
+    }else{
+      veil.style.transition=''; veil.classList.remove('on'); setTimeout(done,900);
+    }
   };
-  Promise.race([ready(),new Promise(r=>setTimeout(r,900))]).then(()=>setTimeout(go,120));
+  const ready=fly?(fly.decode?fly.decode().catch(()=>{}):new Promise(r=>{fly.onload=fly.onerror=r})):Promise.resolve();
+  Promise.race([ready,new Promise(r=>setTimeout(r,1200))]).then(()=>requestAnimationFrame(go));
 })();
 </script>
 </body>

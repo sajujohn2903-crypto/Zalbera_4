@@ -585,7 +585,10 @@ main.z1{overflow:visible;display:block}
 .pt-veil.on{opacity:1}
 .pt-veil .pt-mark{position:absolute;left:50%;bottom:9vh;width:34px;height:47px;transform:translate(-50%,10px);fill:#F4AE52;opacity:0;filter:drop-shadow(0 0 10px rgba(244,174,82,.8)) drop-shadow(0 0 26px rgba(212,98,26,.5));transition:opacity .6s .25s,transform .9s .25s cubic-bezier(.22,1,.36,1)}
 .pt-veil.on .pt-mark{opacity:1;transform:translate(-50%,0)}
-.pt-fly{position:fixed;z-index:9999;object-fit:cover;border-radius:999px 999px 6px 6px;pointer-events:none;box-shadow:0 0 0 1px rgba(244,174,82,.45),0 40px 120px -30px rgba(212,98,26,.7);transition:left .85s cubic-bezier(.65,0,.35,1),top .85s cubic-bezier(.65,0,.35,1),width .85s cubic-bezier(.65,0,.35,1),height .85s cubic-bezier(.65,0,.35,1),border-radius .85s,opacity .4s;will-change:left,top,width,height}
+.pt-fly{position:fixed;z-index:9999;overflow:hidden;background:#120b06;border-radius:999px 999px 6px 6px;pointer-events:none;box-shadow:0 0 0 1px rgba(244,174,82,.45),0 40px 120px -30px rgba(212,98,26,.7);transition:left .9s cubic-bezier(.76,0,.24,1),top .9s cubic-bezier(.76,0,.24,1),width .9s cubic-bezier(.76,0,.24,1),height .9s cubic-bezier(.76,0,.24,1),opacity .4s;will-change:left,top,width,height}
+.pt-fly img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pt-fly img.to{opacity:0;transition:opacity .55s ease}
+.pt-fly.swap img.to{opacity:1}
 </style>
 </head>
 <body>
@@ -1159,43 +1162,53 @@ requestAnimationFrame(frame);
 })();
 </script>
 <script>
-/* ---- page transition: the tapped product's arch lifts out and glides to the centre ---- */
+/* ---- page transition: the tapped product's arch lifts out, turns into the product's
+   first photo, and glides to the centre; the product page picks it up from there ---- */
 (function(){
   const arch=()=>{const w=Math.min(innerWidth*.64,420),h=w*1.25;return {left:(innerWidth-w)/2,top:(innerHeight-h)/2-innerHeight*.04,width:w,height:h}};
   const px=o=>{const s={};for(const k in o)s[k]=o[k]+'px';return s};
+  const first=id=>'img/p/'+id+'-1.jpg';
+  const cache={}, pre=src=>{if(!cache[src]){const i=new Image();i.decoding='async';i.src=src;cache[src]=i}return cache[src]};
   let going=false;
   window.zGo=(url,from)=>{
     if(going) return; going=true;
-    const img=from&&from.querySelector('img');
+    const id=(url.split('#')[1]||'').trim(), target=id?first(id):'';
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){location.href=url;return}
     const veil=document.createElement('div'); veil.className='pt-veil';
     veil.innerHTML='<svg class="pt-mark" aria-hidden="true"><use href="#mark"/></svg>';
     document.body.appendChild(veil);
-    let fly=null, t=arch();
-    if(img&&img.complete&&img.naturalWidth){
-      const r=img.getBoundingClientRect();
-      fly=img.cloneNode(); fly.removeAttribute('class'); fly.removeAttribute('style'); fly.className='pt-fly'; fly.alt='';
+    const img=from&&from.querySelector('img'), t=arch(); let fly=null, ready=Promise.resolve();
+    if(target){
+      const want=pre(target);
+      ready=want.complete&&want.naturalWidth?Promise.resolve():new Promise(r=>{want.addEventListener('load',r,{once:true});want.addEventListener('error',r,{once:true})});
+      fly=document.createElement('div'); fly.className='pt-fly';
+      const r=img&&img.complete&&img.naturalWidth?img.getBoundingClientRect():t;
       Object.assign(fly.style,px({left:r.left,top:r.top,width:r.width,height:r.height}));
+      if(img&&img.naturalWidth){const a=new Image();a.src=img.currentSrc||img.src;fly.appendChild(a)}
+      const b=new Image(); b.src=target; b.className='to'; fly.appendChild(b);
+      if(!img||!img.naturalWidth) fly.style.opacity='0';
       document.body.appendChild(fly);
-      try{sessionStorage.setItem('zal-pt',JSON.stringify({src:img.currentSrc||img.src}))}catch(e){}
+      try{sessionStorage.setItem('zal-pt',JSON.stringify({src:target}))}catch(e){}
     }else{ try{sessionStorage.setItem('zal-pt','{}')}catch(e){} }
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
       veil.classList.add('on');
-      if(fly) Object.assign(fly.style,px(t));
+      if(fly){ Object.assign(fly.style,px(t)); fly.style.opacity='1'; ready.then(()=>fly.classList.add('swap')); }
     }));
-    setTimeout(()=>{location.href=url},fly?980:760);
+    const leave=Date.now()+(fly?1000:760);
+    ready.then(()=>setTimeout(()=>{location.href=url},Math.max(0,leave-Date.now())));
+    setTimeout(()=>{location.href=url},2200);   /* never wait too long for the photo */
   };
-  /* coming back (browser back button): clear the transition */
-  addEventListener('pageshow',e=>{going=false;document.querySelectorAll('.pt-veil,.pt-fly').forEach(n=>n.remove())});
-  /* plain links to a product use it too */
+  addEventListener('pageshow',()=>{going=false;document.querySelectorAll('.pt-veil,.pt-fly').forEach(n=>n.remove())});
   document.addEventListener('click',e=>{
     if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.button) return;
     const a=e.target.closest('a[href^="product.html"]'); if(!a) return;
     e.preventDefault(); e.stopPropagation(); zGo(a.getAttribute('href'),a.closest('.match,.card,article'));
   },true);
-  /* fetch the product page early so the hand-off is quick */
-  const pre=()=>{const l=document.createElement('link');l.rel='prefetch';l.href='product.html';document.head.appendChild(l)};
-  ('requestIdleCallback' in window)?requestIdleCallback(pre,{timeout:3000}):setTimeout(pre,2000);
+  /* load the product page and every product's first photo early, so the hand-off is instant */
+  const warm=()=>{const l=document.createElement('link');l.rel='prefetch';l.href='product.html';document.head.appendChild(l);
+    ['oud-rosara','alfaro','rubelle','prestige-king','hudsaro','zenvora','rose-mystique','tesoro-leather'].forEach((id,k)=>setTimeout(()=>pre(first(id)),k*150))};
+  ('requestIdleCallback' in window)?requestIdleCallback(warm,{timeout:3000}):setTimeout(warm,2000);
+  document.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-go]');if(c)pre(first(c.dataset.go))},{passive:true,capture:true});
 })();
 </script>
 </body>
