@@ -451,8 +451,13 @@ html,body{overflow-x:clip}
 .acc summary i{position:relative;width:12px;height:12px}
 .acc summary i::before,.acc summary i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--gold);transition:transform .5s var(--ease)}
 .acc summary i::after{transform:rotate(90deg)}
-.acc details[open] summary i::after{transform:rotate(0)}
+.acc details.is-open summary i::after{transform:rotate(0)}
 .acc .body{overflow:hidden;color:var(--muted);font-size:14.5px}
+.acc summary{transition:color .6s var(--ease)}
+.acc details.is-open summary{color:#F4AE52}
+.acc summary i{transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.acc details.is-open summary i{transform:rotate(180deg)}
+.acc summary i::before,.acc summary i::after{transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .5s}
 .acc .body p{padding:0 0 22px}
 
 /* composition */
@@ -1173,6 +1178,38 @@ requestAnimationFrame(()=>setTimeout(()=>{document.body.classList.add('loaded','
   };
   const ready=fly?(fly.decode?fly.decode().catch(()=>{}):new Promise(r=>{fly.onload=fly.onerror=r})):Promise.resolve();
   Promise.race([ready,new Promise(r=>setTimeout(r,1200))]).then(()=>requestAnimationFrame(go));
+})();
+</script>
+<script>
+/* ---- drop-downs: smooth open and close, one open at a time ---- */
+(function(){
+  const acc=document.querySelector('.acc'); if(!acc) return;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const EASE='cubic-bezier(.22,1,.36,1)', run=new WeakMap();
+  const stop=d=>{const r=run.get(d);if(r){r.forEach(a=>a.cancel());run.delete(d)}};
+  const animate=(d,open)=>{
+    const body=d.querySelector('.body'), p=body.firstElementChild; stop(d);
+    const from=d.open?body.getBoundingClientRect().height:0;   /* a shut panel still reports its hidden height */
+    if(open) d.open=true;
+    body.style.height='auto'; const to=open?body.scrollHeight:0; body.style.height='';
+    if(still){ if(!open) d.open=false; return; }
+    const h=body.animate([{height:from+'px'},{height:to+'px'}],{duration:open?720:560,easing:EASE});
+    const t=p.animate(open?[{opacity:0,transform:'translateY(-12px)',filter:'blur(3px)'},{opacity:1,transform:'none',filter:'blur(0)'}]
+                          :[{opacity:1,transform:'none',filter:'blur(0)'},{opacity:0,transform:'translateY(-8px)',filter:'blur(2px)'}],
+                     {duration:open?760:360,delay:open?120:0,easing:EASE,fill:'both'});
+    run.set(d,[h,t]);
+    h.onfinish=()=>{ if(!open) d.open=false; t.cancel(); run.delete(d); };
+  };
+  acc.querySelectorAll('details').forEach(d=>{
+    if(d.open) d.classList.add('is-open');
+    d.querySelector('summary').addEventListener('click',e=>{
+      e.preventDefault();
+      const opening=!d.classList.contains('is-open');
+      acc.querySelectorAll('details.is-open').forEach(o=>{if(o!==d){o.classList.remove('is-open');animate(o,false)}});
+      d.classList.toggle('is-open',opening);
+      animate(d,opening);
+    });
+  });
 })();
 </script>
 </body>
