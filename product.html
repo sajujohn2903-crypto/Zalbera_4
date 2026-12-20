@@ -448,17 +448,17 @@ html,body{overflow-x:clip}
 .comp h2,.rev h2,.more h2{font-size:clamp(44px,5.6vw,80px)}
 .comp .lead{margin-top:20px}
 .tiers{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin-top:70px}
-.tiers::before{content:"";position:absolute;left:16.6%;right:16.6%;top:56px;height:1px;background:linear-gradient(90deg,rgba(244,174,82,.15),rgba(244,174,82,.8),rgba(244,174,82,.15));transform:scaleX(0);transition:transform 1.8s var(--ease)}
+.tiers::before{content:"";position:absolute;left:16.6%;right:16.6%;top:53px;height:7px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 5C10 4.6 22 3.2 40 3C60 2.9 78 3.6 90 4.2C96 4.5 99 4.8 100 5C99 5.2 96 5.6 90 5.9C78 6.5 60 7.2 40 7C22 6.8 10 5.4 0 5Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 5C10 4.6 22 3.2 40 3C60 2.9 78 3.6 90 4.2C96 4.5 99 4.8 100 5C99 5.2 96 5.6 90 5.9C78 6.5 60 7.2 40 7C22 6.8 10 5.4 0 5Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;background:linear-gradient(90deg,rgba(244,174,82,.15),rgba(244,174,82,.8),rgba(244,174,82,.15));transform:scaleX(0);transition:transform 1.8s var(--ease)}
 .tiers.in::before{transform:scaleX(1)}
 .tier{position:relative;text-align:center;padding:0 18px}
 .tier .node{position:relative;z-index:2;width:112px;height:112px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#2a1a0e,#0b0705 70%);border:1px solid rgba(244,174,82,.4);box-shadow:0 0 50px -10px rgba(212,98,26,.6)}
 .tier .node span{font-family:var(--display);font-size:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 .tier .when{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(254,243,226,.45);margin-top:18px}
 .orbs{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:30px}
-.orb{display:flex;align-items:center;gap:14px;padding:10px 22px 10px 10px;border:1px solid rgba(255,255,255,.08);border-radius:999px;background:rgba(18,12,8,.6);min-width:220px;transition:border-color .5s,transform .6s var(--ease),box-shadow .6s;opacity:0;transform:translateY(16px)}
+.orb{position:relative;background-clip:padding-box;display:flex;align-items:center;justify-content:center;gap:14px;padding:16px 26px;border:1px solid rgba(244,174,82,.35);border-radius:999px;background:#110b07;min-width:220px;transition:border-color .5s,transform .6s var(--ease),box-shadow .6s;opacity:0;transform:translateY(16px)}
 .tiers.in .orb{opacity:1;transform:none;transition:opacity .9s var(--ease),transform .9s var(--ease),border-color .5s,box-shadow .6s}
 .orb:hover{border-color:rgba(244,174,82,.55);box-shadow:0 14px 40px -16px rgba(212,98,26,.8);transform:translateY(-3px)!important}
-.orb i{flex:none;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75),var(--c) 34%,color-mix(in srgb,var(--c) 55%,#000) 100%);box-shadow:0 0 18px -2px var(--c)}
+.orb i{display:none;flex:none;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75),var(--c) 34%,color-mix(in srgb,var(--c) 55%,#000) 100%);box-shadow:0 0 18px -2px var(--c)}
 .orb b{font-weight:400;font-size:15px;letter-spacing:.04em;color:var(--white)}
 
 /* story band */
@@ -581,7 +581,7 @@ html,body{overflow-x:clip}
   .perks{grid-template-columns:repeat(3,1fr);font-size:10px}
   .comp,.rev{padding:84px 0}
   .tiers{grid-template-columns:1fr;gap:56px}
-  .tiers::before{left:50%;right:auto;top:56px;bottom:40px;width:1px;height:auto;background:linear-gradient(180deg,rgba(244,174,82,.6),rgba(244,174,82,.1));transform:scaleY(0);transform-origin:top}
+  .tiers::before{left:calc(50% - 3.5px);right:auto;top:56px;bottom:40px;width:7px;height:auto;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 100' preserveAspectRatio='none'%3E%3Cpath d='M5 0C4.6 10 3.2 22 3 40C2.9 60 3.6 78 4.2 90C4.5 96 4.8 99 5 100C5.2 99 5.6 96 5.9 90C6.5 78 7.2 60 7 40C6.8 22 5.4 10 5 0Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 100' preserveAspectRatio='none'%3E%3Cpath d='M5 0C4.6 10 3.2 22 3 40C2.9 60 3.6 78 4.2 90C4.5 96 4.8 99 5 100C5.2 99 5.6 96 5.9 90C6.5 78 7.2 60 7 40C6.8 22 5.4 10 5 0Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;background:linear-gradient(180deg,rgba(244,174,82,.6),rgba(244,174,82,.1));transform:scaleY(0);transform-origin:top}
   .tiers.in::before{transform:scaleY(1)}
   .orb{min-width:200px}
   .band-txt{padding:60px 20px}
@@ -893,7 +893,7 @@ function render(id,first){
     renderSizes();
     // composition
     $('#compLead').textContent=`How ${p.name} unfolds on skin, from the first spray to the last trace.`;
-    const tier=(k,label,when,notes)=>`<div class="tier"><div class="node"><span>${label}</span></div><div class="when">${when}</div><div class="orbs">${notes.map((n,i)=>`<div class="orb" style="--c:${NOTE_C[n]||'#c9955a'};transition-delay:${(k*.25+i*.1+.4).toFixed(2)}s"><i></i><b>${n}</b></div>`).join('')}</div></div>`;
+    const tier=(k,label,when,notes)=>`<div class="tier"><div class="node"><span>${label}</span></div><div class="when">${when}</div><div class="orbs">${notes.map((n,i)=>`<div class="orb" style="--c:${NOTE_C[n]||'#c9955a'};transition-delay:${(k*.25+i*.1+.4).toFixed(2)}s"><b>${n}</b></div>`).join('')}</div></div>`;
     const tiers=$('#tiers'); tiers.classList.remove('in');
     tiers.innerHTML=tier(0,'Top','First minutes',p.t)+tier(1,'Heart','The hours after',p.h)+tier(2,'Base','What lingers',p.b);
     // band
@@ -1071,17 +1071,18 @@ requestAnimationFrame(()=>setTimeout(()=>{document.body.classList.add('loaded','
     return 'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
   };
   /* a circle drawn with a slanted qalam nib, start and end overlapping like a real stroke */
-  const ring=(el,color,seed)=>{
+  const ring=(el,color,seed,pill)=>{
     let s=el.querySelector(':scope>svg.brush-ring'); if(s) s.remove();
     const b=el.getBoundingClientRect(), w=b.width, h=b.height; if(w<8) return;
     const r=rnd(seed), rad=Math.min(w,h)/2-1.2, nib=-38*Math.PI/180, a0=r()*360;
     s=document.createElementNS(NS,'svg'); s.setAttribute('class','brush-ring'); s.setAttribute('viewBox',`0 0 ${w} ${h}`); s.setAttribute('aria-hidden','true');
     s.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3';
-    const len=2*Math.PI*rad*(1.06);
-    for(let i=0;i<5;i++){const t=(i/4-.5)*1.5,c=document.createElementNS(NS,'circle');
-      c.setAttribute('cx',w/2+Math.cos(nib)*t); c.setAttribute('cy',h/2+Math.sin(nib)*t); c.setAttribute('r',rad);
+    const ph=h-1.4, pw=w-1.4, len=pill?(2*(pw-ph)+Math.PI*ph)*1.04:2*Math.PI*rad*(1.06);
+    for(let i=0;i<5;i++){const t=(i/4-.5)*1.5,c=document.createElementNS(NS,pill?'rect':'circle');
+      if(pill){c.setAttribute('x',.7+Math.cos(nib)*t);c.setAttribute('y',.7+Math.sin(nib)*t);c.setAttribute('width',pw);c.setAttribute('height',ph);c.setAttribute('rx',ph/2);c.setAttribute('pathLength',len)}
+      else{c.setAttribute('cx',w/2+Math.cos(nib)*t); c.setAttribute('cy',h/2+Math.sin(nib)*t); c.setAttribute('r',rad);}
       c.setAttribute('fill','none'); c.setAttribute('stroke',color); c.setAttribute('stroke-width',.55);
-      c.setAttribute('stroke-dasharray',`${len} ${len}`); c.setAttribute('transform',`rotate(${a0} ${w/2} ${h/2})`); s.appendChild(c);}
+      if(!pill){c.setAttribute('stroke-dasharray',`${len} ${len}`); c.setAttribute('transform',`rotate(${a0} ${w/2} ${h/2})`);} s.appendChild(c);}
     if(getComputedStyle(el).position==='static') el.style.position='relative';
     el.appendChild(s);
   };
@@ -1090,12 +1091,14 @@ requestAnimationFrame(()=>setTimeout(()=>{document.body.classList.add('loaded','
     if(el.closest('svg')||el.classList.contains('cur-ring')) return;
     const cs=getComputedStyle(el), seed=(seen.get(el)||{}).seed||((Math.random()*1e9)|0);
     const on=sides.filter(sd=>cs['border'+sd+'Style']==='solid'&&parseFloat(cs['border'+sd+'Width'])>=1&&parseFloat(cs['border'+sd+'Width'])<=2&&alpha(cs['border'+sd+'Color'])>0);
-    const round=parseFloat(cs.borderTopLeftRadius)>=Math.min(el.offsetWidth,el.offsetHeight)/2-1&&Math.abs(el.offsetWidth-el.offsetHeight)<2;
-    const ringColor=el.matches('.z1 .n .dot')?'rgba(244,174,82,.5)':(on.length===4&&round?cs.borderTopColor:null);
+    const rr=cs.borderTopLeftRadius, rpx=rr.endsWith('%')?parseFloat(rr)/100*el.offsetWidth:parseFloat(rr);
+    const round=rpx>=Math.min(el.offsetWidth,el.offsetHeight)/2-1&&Math.abs(el.offsetWidth-el.offsetHeight)<2;
+    const pill=el.matches('.orb')&&on.length===4;
+    const ringColor=el.matches('.z1 .n .dot')?'rgba(244,174,82,.5)':(on.length===4&&(round||pill)?cs.borderTopColor:null);
     const key=on.map(sd=>sd+cs['border'+sd+'Color']).join('|')+'|'+ringColor+'|'+el.offsetWidth;
     if(seen.has(el)&&seen.get(el).key===key) return;
     seen.set(el,{key,seed});
-    if(ringColor){ if(on.length===4) el.style.borderColor='transparent'; ring(el,ringColor,seed); return; }
+    if(ringColor){ if(on.length===4) el.style.borderColor='transparent'; ring(el,ringColor,seed,pill); return; }
     if(!on.length||on.length>2) return;                       /* boxes and pills keep their outline */
     if(on.length===2&&!(on.includes('Top')&&on.includes('Bottom'))&&!(on.includes('Left')&&on.includes('Right'))) return;
     const sd=on[0], vert=sd==='Left'||sd==='Right', col=cs['border'+sd+'Color'];
