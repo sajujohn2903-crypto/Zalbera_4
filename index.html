@@ -632,7 +632,7 @@ main.z1{overflow:visible;display:block}
 
 <main class="z1" id="top">
 <section class="hero">
-  <div class="hero-bg ri" style="transition-delay:.1s" aria-hidden="true">
+  <div class="hero-bg" aria-hidden="true">
     <video id="vLoop" muted playsinline loop preload="auto" disablepictureinpicture></video>
     <video id="vIntro" muted playsinline preload="auto" disablepictureinpicture></video>
   </div>
@@ -893,17 +893,26 @@ $('#code').onclick=()=>{navigator.clipboard?navigator.clipboard.writeText('WELCO
   /* some hosts only allow media from blob: URLs, so load each file into memory first; plain path as fallback */
   const load=(el,path)=>fetch(path).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{el.src=URL.createObjectURL(b)}).catch(()=>{el.src=path}).then(()=>el.load());
   const play=el=>{try{const p=el.play();return p&&p.then?p:Promise.resolve()}catch(e){return Promise.reject(e)}};
-  let looped=false;
+  let looped=false, started=false, ready=false, inView=false;
   const toLoop=()=>{if(looped)return;looped=true;loopReady.then(()=>{loop.currentTime=0;return play(loop)}).catch(()=>{}).then(()=>bg.classList.add('looping'))};
   const loopReady=load(loop,'video/hero-loop-'+v+'.mp4');
   if(still){bg.classList.add('looping');return}
   intro.addEventListener('ended',toLoop);
   intro.addEventListener('error',toLoop);
-  load(intro,'video/hero-intro-'+v+'.mp4').then(()=>play(intro)).catch(()=>{
-    /* autoplay blocked (e.g. low-power mode): start on the first touch, else show the loop frame */
-    const go=()=>{play(intro).catch(toLoop);removeEventListener('pointerdown',go)};
-    addEventListener('pointerdown',go,{once:true});
-  });
+  /* start the intro from its first frame only once it can play AND the hero is on screen */
+  const start=()=>{
+    if(started||!ready||!inView) return; started=true;
+    intro.currentTime=0;
+    play(intro).catch(()=>{
+      /* autoplay blocked (in-app preview frames, low-power mode): start on the very first interaction */
+      started=false;
+      const evs=['pointerdown','touchstart','touchend','click','keydown','wheel','scroll'];
+      const go=()=>{evs.forEach(n=>removeEventListener(n,go,true));started=true;intro.currentTime=0;play(intro).catch(toLoop)};
+      evs.forEach(n=>addEventListener(n,go,{capture:true,passive:true}));
+    });
+  };
+  new IntersectionObserver(([e])=>{inView=e.isIntersecting&&e.intersectionRatio>=.35;start()},{threshold:[0,.35,.6]}).observe(bg.parentElement);
+  load(intro,'video/hero-intro-'+v+'.mp4').then(()=>new Promise(r=>{if(intro.readyState>=3)r();else{intro.addEventListener('canplay',r,{once:true});intro.addEventListener('error',r,{once:true})}})).then(()=>{ready=true;start()});
 })();
 </script>
 <script>
