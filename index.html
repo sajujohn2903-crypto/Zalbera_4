@@ -888,14 +888,22 @@ $('#code').onclick=()=>{navigator.clipboard?navigator.clipboard.writeText('WELCO
   const intro=document.getElementById('vIntro'), loop=document.getElementById('vLoop'); if(!intro) return;
   const bg=intro.parentElement, v=matchMedia('(max-width:760px)').matches?'m':'d';
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  intro.muted=loop.muted=true; intro.playsInline=loop.playsInline=true;
   intro.poster='video/hero-'+v+'-start.jpg'; loop.poster='video/hero-'+v+'-end.jpg';
-  loop.src='video/hero-loop-'+v+'.mp4';
-  const toLoop=()=>{loop.currentTime=0;const p=loop.play();(p&&p.then?p:Promise.resolve()).then(()=>bg.classList.add('looping')).catch(()=>bg.classList.add('looping'))};
+  /* some hosts only allow media from blob: URLs, so load each file into memory first; plain path as fallback */
+  const load=(el,path)=>fetch(path).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{el.src=URL.createObjectURL(b)}).catch(()=>{el.src=path}).then(()=>el.load());
+  const play=el=>{try{const p=el.play();return p&&p.then?p:Promise.resolve()}catch(e){return Promise.reject(e)}};
+  let looped=false;
+  const toLoop=()=>{if(looped)return;looped=true;loopReady.then(()=>{loop.currentTime=0;return play(loop)}).catch(()=>{}).then(()=>bg.classList.add('looping'))};
+  const loopReady=load(loop,'video/hero-loop-'+v+'.mp4');
   if(still){bg.classList.add('looping');return}
-  intro.src='video/hero-intro-'+v+'.mp4';
   intro.addEventListener('ended',toLoop);
   intro.addEventListener('error',toLoop);
-  const p=intro.play(); if(p&&p.catch) p.catch(()=>{});
+  load(intro,'video/hero-intro-'+v+'.mp4').then(()=>play(intro)).catch(()=>{
+    /* autoplay blocked (e.g. low-power mode): start on the first touch, else show the loop frame */
+    const go=()=>{play(intro).catch(toLoop);removeEventListener('pointerdown',go)};
+    addEventListener('pointerdown',go,{once:true});
+  });
 })();
 </script>
 <script>
