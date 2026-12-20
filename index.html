@@ -1035,8 +1035,7 @@ function showPick(id,first){
   mImg.style.boxShadow=`0 0 0 1px rgba(244,174,82,.45),0 50px 110px -30px ${p.glow.replace(/[\d.]+\)$/,'.85)')}`;
   const old=$('img',mImg); const ni=new Image(); ni.src=img(p); ni.alt='Zalbera '+p.name; ni.className='out';
   mImg.appendChild(ni); requestAnimationFrame(()=>requestAnimationFrame(()=>{ni.classList.remove('out'); if(old&&old!==ni){old.classList.add('out');setTimeout(()=>old.remove(),1000)}}));
-  const alts=MOODS[curMood].filter(x=>x!==id).map(x=>`<button data-pick="${x}">${P.find(q=>q.id===x).name}</button>`).join(' &nbsp;·&nbsp; ');
-  const fill=()=>{mInfo.innerHTML=`<div class="no">Your match</div><h3>${p.name}</h3><p>${p.about}</p><a href="product.html#${p.id}" class="link-u" style="margin:0 0 22px;display:inline-flex">View fragrance <svg class="arr"><use href="#arr"/></svg></a><br><a href="#" class="btn btn-gold" data-add="${p.id}" data-nm="${p.name}" data-h><span class="lbl">Add to bag</span></a>${alts?`<div class="alts">Also try: ${alts}</div>`:''}`};
+  const fill=()=>{mInfo.innerHTML=`<div class="no">Your match</div><h3>${p.name}</h3><p>${p.about}</p><a href="product.html#${p.id}" class="link-u" style="margin:0 0 22px;display:inline-flex">View fragrance <svg class="arr"><use href="#arr"/></svg></a><br><a href="#" class="btn btn-gold" data-add="${p.id}" data-nm="${p.name}" data-h><span class="lbl">Add to bag</span></a>`};
   if(first){fill();return}
   mInfo.classList.add('out'); setTimeout(()=>{fill();mInfo.classList.remove('out')},420);
 }
