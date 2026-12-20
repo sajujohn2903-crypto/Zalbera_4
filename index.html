@@ -1182,7 +1182,7 @@ requestAnimationFrame(frame);
   window.zGo=(url,from)=>{
     if(going) return; going=true;
     const id=(url.split('#')[1]||'').trim(), target=id?first(id):'';
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches){location.href=url;return}
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){try{sessionStorage.setItem('zal-pt','{"plain":1}')}catch(e){} location.href=url;return}
     const veil=document.createElement('div'); veil.className='pt-veil';
     veil.innerHTML='<svg class="pt-mark" aria-hidden="true"><use href="#mark"/></svg>';
     document.body.appendChild(veil);

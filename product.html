@@ -1,7 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>try{if(sessionStorage.getItem('zal-pt'))document.documentElement.classList.add('pt-in','pt-cover')}catch(e){}</script>
+<script>
+/* Safety net: an older copy of the home page (kept in Safari's back cache) could open this page by
+   itself after the back button. Every real tap leaves a marker; with no marker, a fresh arrival
+   from the home page goes straight back. */
+try{(function(){
+  var flag=sessionStorage.getItem('zal-pt'), nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type;
+  var fromHome=document.referrer&&document.referrer.split('#')[0].replace(/\/(index\.html)?$/,'/')===location.href.split('#')[0].replace(/product\.html$/,'');
+  if(!flag&&fromHome&&nav==='navigate'&&history.length>1){document.documentElement.style.visibility='hidden';history.back();return}
+  if(flag){var d={};try{d=JSON.parse(flag)}catch(e){} if(d.plain){sessionStorage.removeItem('zal-pt')}else{document.documentElement.classList.add('pt-in','pt-cover')}}
+})()}catch(e){}
+</script>
 <style>html.pt-cover::before{content:"";position:fixed;inset:0;z-index:9997;background:#0b0705}html.pt-hold #stage img{opacity:0!important}html.pt-hold #stage{box-shadow:none!important;background:transparent!important}html.pt-hold #stage img{transition:none}</style>
 
 <meta charset="utf-8">
