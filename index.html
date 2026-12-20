@@ -580,6 +580,12 @@ main.z1{overflow:visible;display:block}
 .z1 .hero{margin-top:-86px}
 @media (max-width:760px){.z1 .hero{margin-top:-70px}}
 
+/* ---- page transition (landing -> product) ---- */
+.pt-veil{position:fixed;inset:0;z-index:9998;pointer-events:none;background:radial-gradient(60% 50% at 50% 45%,rgba(64,36,16,.55),transparent 70%),#0b0705;opacity:0;transition:opacity .7s cubic-bezier(.65,0,.35,1)}
+.pt-veil.on{opacity:1}
+.pt-veil .pt-mark{position:absolute;left:50%;bottom:9vh;width:34px;height:47px;transform:translate(-50%,10px);fill:#F4AE52;opacity:0;filter:drop-shadow(0 0 10px rgba(244,174,82,.8)) drop-shadow(0 0 26px rgba(212,98,26,.5));transition:opacity .6s .25s,transform .9s .25s cubic-bezier(.22,1,.36,1)}
+.pt-veil.on .pt-mark{opacity:1;transform:translate(-50%,0)}
+.pt-fly{position:fixed;z-index:9999;object-fit:cover;border-radius:999px 999px 6px 6px;pointer-events:none;box-shadow:0 0 0 1px rgba(244,174,82,.45),0 40px 120px -30px rgba(212,98,26,.7);transition:left .85s cubic-bezier(.65,0,.35,1),top .85s cubic-bezier(.65,0,.35,1),width .85s cubic-bezier(.65,0,.35,1),height .85s cubic-bezier(.65,0,.35,1),border-radius .85s,opacity .4s;will-change:left,top,width,height}
 </style>
 </head>
 <body>
@@ -1051,14 +1057,14 @@ const cnt=()=>rd().reduce((a,l)=>a+l.qty,0);
 const setBag=()=>{bagN.textContent=cnt();bagN.classList.toggle('on',cnt()>0)}; setBag();
 function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2600)}
 document.addEventListener('click',e=>{
-  const g=e.target.closest('[data-go]'); if(g){location.href='product.html#'+g.dataset.go;return}
+  const g=e.target.closest('[data-go]'); if(g){zGo('product.html#'+g.dataset.go,g);return}
   const b=e.target.closest('[data-add]'); if(!b) return;
   e.preventDefault(); const c=rd(); const ex=c.find(l=>l.id===b.dataset.add&&l.ml===50); if(ex)ex.qty++; else c.push({id:b.dataset.add,ml:50,qty:1});
   try{localStorage.setItem('zal6-cart',JSON.stringify(c))}catch(_){} setBag();
   bagN.animate([{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:600,easing:'cubic-bezier(.16,1,.3,1)'});
   say((b.dataset.nm||b.dataset.add)+' added to your bag');
 });
-$('#bagBtn').onclick=()=>{const c=rd();c.length?location.href='product.html#'+c[0].id:say('Your bag is empty')};
+$('#bagBtn').onclick=()=>{const c=rd();c.length?zGo('product.html#'+c[0].id):say('Your bag is empty')};
 
 /* ---------- join ---------- */
 $('#join').addEventListener('submit',e=>{e.preventDefault();const v=$('#email').value.trim();const m=$('#joinMsg');
@@ -1150,6 +1156,46 @@ requestAnimationFrame(frame);
   if(document.readyState==='loading') addEventListener('DOMContentLoaded',run); else run();
   addEventListener('load',later); addEventListener('resize',later);
   new MutationObserver(later).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+/* ---- page transition: the tapped product's arch lifts out and glides to the centre ---- */
+(function(){
+  const arch=()=>{const w=Math.min(innerWidth*.64,420),h=w*1.25;return {left:(innerWidth-w)/2,top:(innerHeight-h)/2-innerHeight*.04,width:w,height:h}};
+  const px=o=>{const s={};for(const k in o)s[k]=o[k]+'px';return s};
+  let going=false;
+  window.zGo=(url,from)=>{
+    if(going) return; going=true;
+    const img=from&&from.querySelector('img');
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){location.href=url;return}
+    const veil=document.createElement('div'); veil.className='pt-veil';
+    veil.innerHTML='<svg class="pt-mark" aria-hidden="true"><use href="#mark"/></svg>';
+    document.body.appendChild(veil);
+    let fly=null, t=arch();
+    if(img&&img.complete&&img.naturalWidth){
+      const r=img.getBoundingClientRect();
+      fly=img.cloneNode(); fly.removeAttribute('class'); fly.removeAttribute('style'); fly.className='pt-fly'; fly.alt='';
+      Object.assign(fly.style,px({left:r.left,top:r.top,width:r.width,height:r.height}));
+      document.body.appendChild(fly);
+      try{sessionStorage.setItem('zal-pt',JSON.stringify({src:img.currentSrc||img.src}))}catch(e){}
+    }else{ try{sessionStorage.setItem('zal-pt','{}')}catch(e){} }
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      veil.classList.add('on');
+      if(fly) Object.assign(fly.style,px(t));
+    }));
+    setTimeout(()=>{location.href=url},fly?980:760);
+  };
+  /* coming back (browser back button): clear the transition */
+  addEventListener('pageshow',e=>{going=false;document.querySelectorAll('.pt-veil,.pt-fly').forEach(n=>n.remove())});
+  /* plain links to a product use it too */
+  document.addEventListener('click',e=>{
+    if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.button) return;
+    const a=e.target.closest('a[href^="product.html"]'); if(!a) return;
+    e.preventDefault(); e.stopPropagation(); zGo(a.getAttribute('href'),a.closest('.match,.card,article'));
+  },true);
+  /* fetch the product page early so the hand-off is quick */
+  const pre=()=>{const l=document.createElement('link');l.rel='prefetch';l.href='product.html';document.head.appendChild(l)};
+  ('requestIdleCallback' in window)?requestIdleCallback(pre,{timeout:3000}):setTimeout(pre,2000);
 })();
 </script>
 </body>

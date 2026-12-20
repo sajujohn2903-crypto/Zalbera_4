@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>try{if(sessionStorage.getItem('zal-pt'))document.documentElement.classList.add('pt-in','pt-cover')}catch(e){}</script>
+<style>html.pt-cover::before{content:"";position:fixed;inset:0;z-index:9997;background:#0b0705}</style>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zalbera · Fragrance</title>
@@ -634,6 +637,12 @@ main.pmain{padding-top:84px}
 .mbar .btn{height:48px;padding:0 10px;font-size:10px;letter-spacing:.18em}
 .toast{border-radius:99px}
 @media (max-width:760px){main.pmain{padding-top:70px}.gal{margin:0}.stage{border-radius:999px 999px 8px 8px}.info h1{font-size:16vw}.rail{grid-auto-columns:72%}}
+/* ---- page transition (landing -> product) ---- */
+.pt-veil{position:fixed;inset:0;z-index:9998;pointer-events:none;background:radial-gradient(60% 50% at 50% 45%,rgba(64,36,16,.55),transparent 70%),#0b0705;opacity:0;transition:opacity .7s cubic-bezier(.65,0,.35,1)}
+.pt-veil.on{opacity:1}
+.pt-veil .pt-mark{position:absolute;left:50%;bottom:9vh;width:34px;height:47px;transform:translate(-50%,10px);fill:#F4AE52;opacity:0;filter:drop-shadow(0 0 10px rgba(244,174,82,.8)) drop-shadow(0 0 26px rgba(212,98,26,.5));transition:opacity .6s .25s,transform .9s .25s cubic-bezier(.22,1,.36,1)}
+.pt-veil.on .pt-mark{opacity:1;transform:translate(-50%,0)}
+.pt-fly{position:fixed;z-index:9999;object-fit:cover;border-radius:999px 999px 6px 6px;pointer-events:none;box-shadow:0 0 0 1px rgba(244,174,82,.45),0 40px 120px -30px rgba(212,98,26,.7);transition:left .85s cubic-bezier(.65,0,.35,1),top .85s cubic-bezier(.65,0,.35,1),width .85s cubic-bezier(.65,0,.35,1),height .85s cubic-bezier(.65,0,.35,1),border-radius .85s,opacity .4s;will-change:left,top,width,height}
 </style>
 </head>
 <body>
@@ -1114,6 +1123,36 @@ requestAnimationFrame(()=>setTimeout(()=>{document.body.classList.add('loaded','
   if(document.readyState==='loading') addEventListener('DOMContentLoaded',run); else run();
   addEventListener('load',later); addEventListener('resize',later);
   new MutationObserver(later).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script>
+/* ---- page transition: the arch from the home page glides into the main image ---- */
+(function(){
+  const root=document.documentElement; if(!root.classList.contains('pt-in')) return;
+  let data={}; try{data=JSON.parse(sessionStorage.getItem('zal-pt')||'{}');sessionStorage.removeItem('zal-pt')}catch(e){}
+  if('scrollRestoration' in history) history.scrollRestoration='manual'; scrollTo(0,0);
+  const px=o=>{const s={};for(const k in o)s[k]=o[k]+'px';return s};
+  const w=Math.min(innerWidth*.64,420),h=w*1.25, start={left:(innerWidth-w)/2,top:(innerHeight-h)/2-innerHeight*.04,width:w,height:h};
+  const veil=document.createElement('div'); veil.className='pt-veil on'; veil.style.transition='none';
+  veil.innerHTML='<svg class="pt-mark" aria-hidden="true"><use href="#mark"/></svg>';
+  veil.querySelector('.pt-mark').style.transition='none';
+  document.body.appendChild(veil); root.classList.remove('pt-cover');
+  let fly=null;
+  if(data.src){ fly=new Image(); fly.className='pt-fly'; fly.alt=''; fly.src=data.src; Object.assign(fly.style,px(start)); fly.style.transition='none'; document.body.appendChild(fly); }
+  const stage=document.getElementById('stage');
+  const ready=()=>new Promise(res=>{const im=stage&&stage.querySelector('img');
+    if(!im||(im.complete&&im.naturalWidth)) return res(); im.addEventListener('load',res,{once:true}); im.addEventListener('error',res,{once:true})});
+  const go=()=>{
+    requestAnimationFrame(()=>{
+      veil.style.transition=''; veil.querySelector('.pt-mark').style.transition='opacity .4s';
+      veil.classList.remove('on');
+      if(fly&&stage){ const r=stage.getBoundingClientRect(), br=getComputedStyle(stage).borderTopLeftRadius;
+        fly.style.transition=''; Object.assign(fly.style,px({left:r.left,top:r.top,width:r.width,height:r.height})); fly.style.borderRadius=getComputedStyle(stage).borderRadius||br;
+        setTimeout(()=>{fly.style.opacity='0'},880); }
+      setTimeout(()=>{veil.remove(); fly&&fly.remove(); root.classList.remove('pt-in')},1500);
+    });
+  };
+  Promise.race([ready(),new Promise(r=>setTimeout(r,900))]).then(()=>setTimeout(go,120));
 })();
 </script>
 </body>
