@@ -581,6 +581,13 @@ main.z1{overflow:visible;display:block}
 @media (max-width:760px){.z1 .hero{margin-top:-70px}}
 
 /* ---- page transition (landing -> product) ---- */
+.maison .sig-cta{display:flex;align-items:center;gap:14px}
+.maison .bag-round{position:relative;flex:none;width:58px;height:58px;border-radius:50%;border:1px solid rgba(244,174,82,.55);background:rgba(18,12,8,.55);display:grid;place-items:center;cursor:pointer;transition:background .4s,transform .4s cubic-bezier(.22,1,.36,1),box-shadow .5s}
+.maison .bag-round svg{width:20px;height:20px;fill:none;stroke:#F4AE52;stroke-width:1.3;transition:stroke .4s}
+.maison .bag-round b{position:absolute;right:13px;top:12px;font:600 11px/1 var(--sans,system-ui);color:#F4AE52;transition:color .4s}
+.maison .bag-round:hover{background:#F4AE52;box-shadow:0 14px 40px -12px rgba(244,140,50,.8)}
+.maison .bag-round:hover svg{stroke:#120b06}.maison .bag-round:hover b{color:#120b06}
+.maison .bag-round:active{transform:scale(.92)}
 .pt-veil{position:fixed;inset:0;z-index:9998;pointer-events:none;background:radial-gradient(60% 50% at 50% 45%,rgba(64,36,16,.55),transparent 70%),#0b0705;opacity:0;transition:opacity .7s cubic-bezier(.65,0,.35,1)}
 .pt-veil.on{opacity:1}
 .pt-veil .pt-mark{position:absolute;left:50%;bottom:9vh;width:34px;height:47px;transform:translate(-50%,10px);fill:#F4AE52;opacity:0;filter:drop-shadow(0 0 10px rgba(244,174,82,.8)) drop-shadow(0 0 26px rgba(212,98,26,.5));transition:opacity .6s .25s,transform .9s .25s cubic-bezier(.22,1,.36,1)}
@@ -814,7 +821,7 @@ main.z1{overflow:visible;display:block}
         <div class="eyebrow" data-r>The Signature</div>
         <h2 class="line-split" data-split><span class="gold-text">Alfaro</span></h2>
         <p data-r>Saffron glows over supple leather, while amber and oud bring a smoky, resinous depth. Bold, warm and unmistakable.</p>
-        <div style="margin-top:30px" data-r><a href="#" class="btn btn-gold magnetic" data-add="alfaro" data-nm="Alfaro" data-h><span class="lbl">Add to bag <svg class="arr"><use href="#arr"/></svg></span></a></div>
+        <div class="sig-cta" style="margin-top:30px" data-r><a href="product.html#alfaro" class="btn btn-gold magnetic" data-h><span class="lbl">View fragrance <svg class="arr"><use href="#arr"/></svg></span></a><button type="button" class="bag-round" data-add="alfaro" data-nm="Alfaro" aria-label="Add Alfaro to bag" data-h><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 6h12l-1 11H4z"/><path d="M6 6V5a3 3 0 016 0v1"/></svg><b aria-hidden="true">+</b></button></div>
       </div></div>
     </div>
   </div>
@@ -1202,7 +1209,7 @@ requestAnimationFrame(frame);
   document.addEventListener('click',e=>{
     if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.button) return;
     const a=e.target.closest('a[href^="product.html"]'); if(!a) return;
-    e.preventDefault(); e.stopPropagation(); zGo(a.getAttribute('href'),a.closest('.match,.card,article'));
+    e.preventDefault(); e.stopPropagation(); zGo(a.getAttribute('href'),a.closest('.match,.card,article,.sig'));
   },true);
   /* load the product page and every product's first photo early, so the hand-off is instant */
   const warm=()=>{const l=document.createElement('link');l.rel='prefetch';l.href='product.html';document.head.appendChild(l);
