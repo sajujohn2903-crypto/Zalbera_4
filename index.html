@@ -588,6 +588,17 @@ main.z1{overflow:visible;display:block}
 .maison .bag-round:hover{background:#F4AE52;box-shadow:0 14px 40px -12px rgba(244,140,50,.8)}
 .maison .bag-round:hover svg{stroke:#120b06}.maison .bag-round:hover b{color:#120b06}
 .maison .bag-round:active{transform:scale(.92)}
+/* story notes: a spark in the middle spreads into the line both ways; the note is drawn in ink */
+.z1 .n .ln{transform-origin:center;transition:transform .8s .22s cubic-bezier(.65,0,.35,1)}
+.z1 .n .ln .spark{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#ffd690;box-shadow:0 0 12px 4px rgba(244,174,82,.85),0 0 30px 8px rgba(212,98,26,.45);transform:scaleX(1) scale(0);opacity:0;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .6s .55s}
+.z1 .n.in .ln .spark{transform:scale(1);opacity:0}
+.z1 .n.in .ln .spark{animation:zspark 1s cubic-bezier(.22,1,.36,1) both}
+@keyframes zspark{0%{transform:scale(0);opacity:1}30%{transform:scale(1.25);opacity:1}100%{transform:scale(.6);opacity:0}}
+.z1 .n .dot.inkd{overflow:visible;border-radius:0;box-shadow:none;transform:none;opacity:1;width:104px;height:104px}
+.z1 .n .dot.inkd svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 6px rgba(244,174,82,.4))}
+.z1 .n .dot.inkd path,.z1 .n .dot.inkd circle,.z1 .n .dot.inkd ellipse{fill:none;stroke:url(#zgd);stroke-linejoin:round;stroke-width:.85}
+.z1 .n:hover .dot.inkd{box-shadow:none}
+@media (max-width:760px){.z1 .n .dot.inkd{width:84px;height:84px}}
 .pt-veil{position:fixed;inset:0;z-index:9998;pointer-events:none;background:radial-gradient(60% 50% at 50% 45%,rgba(64,36,16,.55),transparent 70%),#0b0705;opacity:0;transition:opacity .7s cubic-bezier(.65,0,.35,1)}
 .pt-veil.on{opacity:1}
 .pt-veil .pt-mark{position:absolute;left:50%;bottom:9vh;width:34px;height:47px;transform:translate(-50%,10px);fill:#F4AE52;opacity:0;filter:drop-shadow(0 0 10px rgba(244,174,82,.8)) drop-shadow(0 0 26px rgba(212,98,26,.5));transition:opacity .6s .25s,transform .9s .25s cubic-bezier(.22,1,.36,1)}
@@ -678,7 +689,7 @@ main.z1{overflow:visible;display:block}
   <div class="wrap diagram" id="diagram">
     <div class="d-glow"></div>
     <div class="d-bottle" id="wire"><svg class="wire" viewBox="-40 0 380 830" aria-label="Line drawing of the Zalbera bottle">
-<defs><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd793"/><stop offset=".45" stop-color="#F4AE52"/><stop offset="1" stop-color="#c98a32"/></linearGradient></defs>
+<defs><linearGradient id="zgd" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="200"><stop offset="0" stop-color="#ffdca0"/><stop offset=".5" stop-color="#F4AE52"/><stop offset="1" stop-color="#c58a3a"/></linearGradient><filter id="zfx" filterUnits="userSpaceOnUse" x="-20" y="-20" width="240" height="240"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.3"/></filter><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/></filter><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd793"/><stop offset=".45" stop-color="#F4AE52"/><stop offset="1" stop-color="#c98a32"/></linearGradient></defs>
 <g class="guides"><line class="gd" x1="150" y1="18" x2="150" y2="812"/><line class="gd" x1="-30" y1="44" x2="330" y2="44"/><line class="gd" x1="-30" y1="150" x2="330" y2="150"/><line class="gd" x1="-30" y1="236" x2="330" y2="236"/><line class="gd" x1="-30" y1="330" x2="330" y2="330"/><line class="gd" x1="-30" y1="742" x2="330" y2="742"/><line class="gd" x1="-30" y1="792" x2="330" y2="792"/></g>
 <g class="lines"><path class="dr k" d="M92,236 C92,286 18,292 18,340 L18,774 Q18,792 36,792 L264,792 Q282,792 282,774 L282,340 C282,292 208,286 208,236" style="--d:0.00s"/>
 <path class="dr" d="M92,236 L208,236" style="--d:0.20s"/>
@@ -762,9 +773,9 @@ main.z1{overflow:visible;display:block}
 <g class="dims"><text x="296" y="148">CAP</text><text x="296" y="232">NECK</text><text x="296" y="326">SHOULDER</text><text x="296" y="738">BASE</text></g>
 </svg></div>
     <div class="notes">
-      <div class="n" style="--lw:300px"><span class="ln"></span><span class="dot"><img src="img/n-lavender.jpg" alt=""></span><div class="txt"><div class="tag">Top</div><h4>Lavender</h4><p>The fresh, aromatic opening that lifts the spice</p></div></div>
-      <div class="n" style="--lw:230px"><span class="ln"></span><span class="dot"><img src="img/n-cinnamon.jpg" alt=""></span><div class="txt"><div class="tag">Heart</div><h4>Cinnamon</h4><p>The warm, spiced heart (where it draws people in)</p></div></div>
-      <div class="n" style="--lw:290px"><span class="ln"></span><span class="dot"><img src="img/n-amber.jpg" alt=""></span><div class="txt"><div class="tag">Base</div><h4>Amber</h4><p>The deep, golden base (the signature that lingers)</p></div></div>
+      <div class="n" style="--lw:300px"><span class="ln"><i class="spark" aria-hidden="true"></i></span><span class="dot inkd" data-art="lavender" aria-hidden="true"></span><div class="txt"><div class="tag">Top</div><h4>Lavender</h4><p>The fresh, aromatic opening that lifts the spice</p></div></div>
+      <div class="n" style="--lw:230px"><span class="ln"><i class="spark" aria-hidden="true"></i></span><span class="dot inkd" data-art="cinnamon" aria-hidden="true"></span><div class="txt"><div class="tag">Heart</div><h4>Cinnamon</h4><p>The warm, spiced heart (where it draws people in)</p></div></div>
+      <div class="n" style="--lw:290px"><span class="ln"><i class="spark" aria-hidden="true"></i></span><span class="dot inkd" data-art="amber" aria-hidden="true"></span><div class="txt"><div class="tag">Base</div><h4>Amber</h4><p>The deep, golden base (the signature that lingers)</p></div></div>
     </div>
   </div>
   <div class="wrap center after">
@@ -884,8 +895,10 @@ requestAnimationFrame(()=>setTimeout(()=>document.body.classList.add('loaded'),6
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18,rootMargin:'0px 0px -8% 0px'});
 $$('.z1 [data-r],.z1 [data-split]').forEach(el=>io.observe(el));
 /* notes draw one after another */
-const nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=$$('.n').indexOf(e.target);setTimeout(()=>e.target.classList.add('in'),i*120);nio.unobserve(e.target)}}),{threshold:.5});
-$$('.n').forEach(n=>nio.observe(n));
+const nRows=$$('.z1 .notes .n');
+const nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const n=e.target,i=nRows.indexOf(n);
+  setTimeout(()=>{n.classList.add('in');setTimeout(()=>{wOn();const sv=n.querySelector('.dot.inkd svg');sv&&window.zDraw&&zDraw(sv)},260)},i*120);nio.unobserve(n)}}),{threshold:.5});
+nRows.forEach(n=>nio.observe(n));
 const wire=$('#wire');
 /* calligraphy brush: copy each line along a slanted nib so it swells thick and thin */
 {const NIB=-38*Math.PI/180, W={k:11,n:5.5,f:2.2}, NS='http://www.w3.org/2000/svg';
@@ -895,8 +908,7 @@ const wire=$('#wire');
   p.replaceWith(g)});}
 $$('.lines path',wire).forEach(p=>{const L=Math.ceil(p.getTotalLength())+2;p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
 const wOn=()=>wire.classList.add('in');
-const wio=new IntersectionObserver(([e])=>{if(e.isIntersecting){requestAnimationFrame(wOn);wio.disconnect()}},{threshold:.1});wio.observe(wire);
-addEventListener('scroll',function chk(){const r=wire.getBoundingClientRect();if(r.top<innerHeight*.9&&r.bottom>0){wOn();removeEventListener('scroll',chk)}},{passive:true});
+/* the bottle now starts together with the first note's line (see the notes above) */
 
 /* header */
 const hdr=$('#hdr');
@@ -1146,7 +1158,7 @@ requestAnimationFrame(frame);
     const on=sides.filter(sd=>cs['border'+sd+'Style']==='solid'&&parseFloat(cs['border'+sd+'Width'])>=1&&parseFloat(cs['border'+sd+'Width'])<=2&&alpha(cs['border'+sd+'Color'])>0);
     const rr=cs.borderTopLeftRadius, rpx=rr.endsWith('%')?parseFloat(rr)/100*el.offsetWidth:parseFloat(rr);
     const round=rpx>=Math.min(el.offsetWidth,el.offsetHeight)/2-1&&Math.abs(el.offsetWidth-el.offsetHeight)<2;
-    const ringColor=el.matches('.z1 .n .dot')?'rgba(244,174,82,.5)':(on.length===4&&round?cs.borderTopColor:null);
+    const ringColor=el.matches('.z1 .n .dot:not(.inkd)')?'rgba(244,174,82,.5)':(on.length===4&&round?cs.borderTopColor:null);
     const key=on.map(sd=>sd+cs['border'+sd+'Color']).join('|')+'|'+ringColor+'|'+el.offsetWidth;
     if(seen.has(el)&&seen.get(el).key===key) return;
     seen.set(el,{key,seed});
@@ -1225,6 +1237,202 @@ requestAnimationFrame(frame);
     ['oud-rosara','alfaro','rubelle','prestige-king','hudsaro','zenvora','rose-mystique','tesoro-leather'].forEach((id,k)=>setTimeout(()=>pre(first(id)),k*150))};
   ('requestIdleCallback' in window)?requestIdleCallback(warm,{timeout:3000}):setTimeout(warm,2000);
   document.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-go]');if(c)pre(first(c.dataset.go))},{passive:true,capture:true});
+})();
+</script>
+<script>
+/* Zalbera ingredient drawings. Each drawing is a list of strokes on a 200x200 page.
+   k = bold outline, n = regular line, f = fine detail. p = path, c = circle [cx,cy,r],
+   e = ellipse [cx,cy,rx,ry,rotate]. Lines are rendered with a slanted reed-pen nib. */
+window.ZAL_ART=(function(){
+  const A={};
+  A.saffron=[
+    ['k','p','M58 170 C70 140 84 108 106 62'],['k','p','M58 170 C78 146 104 124 146 92'],['k','p','M58 170 C64 136 60 104 52 70'],
+    ['n','p','M58 170 C86 158 118 152 160 140'],['n','p','M58 170 C70 150 74 128 84 96'],
+    ['n','p','M100 66 C104 52 112 46 122 52 C116 58 110 62 106 62'],['n','p','M140 96 C150 84 160 84 166 94 C158 96 152 96 146 92'],
+    ['n','p','M46 74 C42 60 46 50 56 50 C56 58 54 66 52 70'],['n','p','M156 142 C168 136 176 140 178 150 C170 148 164 144 160 140'],
+    ['f','p','M62 168 C80 160 94 150 102 136'],['f','p','M64 176 C74 182 90 184 104 180']];
+  A.leather=[
+    ['k','p','M28 70 C60 58 92 76 124 60 C144 52 162 56 176 64 C170 96 180 128 170 160 C140 170 112 154 80 166 C60 172 42 166 30 160 C38 130 22 100 28 70Z'],
+    ['n','p','M74 68 C90 100 62 130 82 164'],['f','p','M124 60 C110 96 136 126 120 158'],['f','p','M100 70 C108 90 100 106 108 122'],
+    ['f','p','M34 82 C60 72 90 88 120 74 C140 66 158 68 170 74']];
+  A.suede=A.leather.concat([
+    ['f','p','M44 104 l10 -4 M48 120 l12 -5 M42 136 l10 -4 M140 92 l10 -4 M138 112 l12 -5 M144 132 l10 -4 M96 136 l10 -4 M98 150 l10 -4']]);
+  A.amber=[
+    ['k','p','M96 30 C116 52 150 84 156 118 C162 150 136 174 102 172 C66 170 44 146 50 114 C56 84 80 54 96 30Z'],
+    ['n','p','M96 30 C94 70 92 110 102 172'],['f','p','M50 114 C70 120 92 118 106 108 C122 98 140 104 156 118'],
+    ['n','p','M72 96 C68 108 68 122 74 134'],['f','c',[122,138,4]],['f','c',[134,124,2.5]],['f','c',[84,150,3]]];
+  A.oud=[
+    ['k','p','M18 128 L34 116 L48 121 L62 106 L80 105 L93 92 L114 89 L128 77 L150 75 L166 66 L186 75 L178 86 L182 97 L164 104 L151 118 L128 124 L110 139 L86 142 L66 153 L40 148 Z'],
+    ['n','p','M30 128 C60 120 90 108 120 98 C140 92 160 86 178 82'],['f','p','M44 140 C72 132 100 122 128 110 C142 104 156 100 168 96'],
+    ['f','p','M62 116 C86 108 110 100 134 88'],['n','e',[108,114,8,4.5,-18]],
+    ['f','p','M124 66 C116 52 130 44 122 30 C116 20 124 12 132 8'],['f','p','M140 62 C136 52 146 46 142 36']];
+  A.amberwood=[
+    ['k','p','M20 150 L40 136 L58 140 L76 126 L104 122 L126 108 L160 104 L182 112 L170 124 L176 134 L150 140 L124 152 L92 156 L60 164 L36 162 Z'],
+    ['f','p','M34 152 C70 142 110 132 150 122 C160 120 168 118 176 118'],['f','p','M56 160 C90 152 124 144 158 132'],
+    ['k','p','M106 34 C118 50 136 70 138 90 C140 106 126 116 108 114 C90 112 80 100 84 84 C88 66 98 50 106 34Z'],
+    ['f','p','M106 34 C104 60 104 86 108 114'],['f','c',[118,96,3]]];
+  A.rose=[
+    ['k','p','M100 112 C84 112 72 100 74 84 C76 70 88 62 100 62 C112 62 124 70 126 84 C128 100 116 112 100 112Z'],
+    ['n','p','M92 78 C96 70 108 70 110 80 C112 90 100 96 94 90'],
+    ['n','p','M74 84 C60 80 52 90 54 104 C56 120 74 132 100 132 C126 132 144 120 146 104 C148 90 140 80 126 84'],
+    ['n','p','M86 64 C80 52 88 44 100 44 C112 44 120 52 114 64'],
+    ['f','p','M80 100 C88 108 112 108 120 100'],['f','p','M60 112 C70 124 86 128 100 128'],
+    ['k','p','M100 132 C98 150 96 168 92 188'],['n','p','M96 158 C80 148 64 150 56 162 C70 168 84 166 96 158Z'],
+    ['f','p','M96 158 C82 156 70 158 60 162'],['n','p','M98 170 C112 162 128 164 134 174 C122 178 108 176 98 170Z']];
+  A.musk=[
+    ['k','p','M40 120 C30 96 50 72 76 78 C82 54 112 46 130 62 C152 56 174 76 166 100 C184 112 176 140 152 142 C142 160 112 162 100 148 C82 162 52 156 52 138 C40 136 34 128 40 120Z'],
+    ['n','p','M70 118 C80 106 98 104 108 114 C118 124 134 120 138 108'],['f','p','M80 96 C90 88 104 88 112 96'],
+    ['f','c',[60,172,2]],['f','c',[84,180,1.6]],['f','c',[120,176,2.2]],['f','c',[146,166,1.6]],['f','c',[170,60,1.8]],['f','c',[34,82,1.6]]];
+  A.sandalwood=[
+    ['k','p','M46 70 C46 58 154 58 154 70 L154 138 C154 150 46 150 46 138 Z'],['n','e',[100,70,54,12,0]],
+    ['f','e',[100,70,38,8,0]],['f','e',[100,70,22,4.5,0]],['f','p','M60 86 C62 104 58 120 62 136'],
+    ['f','p','M84 90 C86 108 82 124 86 142'],['f','p','M116 90 C114 108 118 124 116 142'],['f','p','M140 86 C138 104 142 120 138 136'],
+    ['n','p','M120 166 C140 160 160 164 176 156'],['n','p','M126 178 C146 174 164 178 182 170'],['f','p','M30 168 C44 164 58 168 70 162']];
+  A.lavender=[
+    ['k','p','M100 188 C100 150 98 110 96 40'],['n','p','M98 150 C84 136 72 128 60 126'],['n','p','M99 168 C112 156 126 150 140 150'],
+    ['n','e',[90,50,6,9,-20]],['n','e',[104,48,6,9,20]],['n','e',[88,66,7,10,-25]],['n','e',[106,64,7,10,25]],
+    ['n','e',[87,84,7,10,-25]],['n','e',[107,82,7,10,25]],['n','e',[88,102,7,9,-25]],['n','e',[106,100,7,9,25]],
+    ['f','e',[96,34,4,7,0]],['f','p','M60 126 C54 124 50 120 48 114']];
+  A.cardamom=[
+    ['k','p','M40 110 C52 70 108 52 152 70 C166 76 172 84 168 92 C130 112 76 130 46 124 C40 122 38 116 40 110Z'],
+    ['n','p','M168 92 C174 96 180 96 184 92'],['f','p','M54 110 C88 102 124 90 160 80'],['f','p','M60 98 C90 86 122 76 150 72'],
+    ['n','c',[66,150,6]],['n','c',[86,156,6.5]],['n','c',[78,170,5.5]],['n','c',[102,166,6]],
+    ['f','p','M44 124 C40 136 46 146 58 148']];
+  A.cinnamon=[
+    ['k','p','M30 120 L150 60 C160 56 170 62 172 72 C174 82 168 90 160 94 L40 154 C30 158 20 152 18 142 C16 132 22 124 30 120Z'],
+    ['n','p','M150 60 C138 66 136 82 146 90 C152 94 160 94 166 88'],['f','p','M154 72 C150 76 152 82 158 82'],
+    ['f','p','M50 124 L140 80'],['f','p','M60 138 L152 92'],
+    ['k','p','M48 168 L168 108 C178 104 186 110 186 120 C186 128 180 134 172 136 L56 192'],['f','p','M168 108 C160 114 160 126 170 132']];
+  A.tobacco=[
+    ['k','p','M100 24 C140 44 164 84 160 124 C156 160 128 182 100 186 C72 182 44 160 40 124 C36 84 60 44 100 24Z'],
+    ['n','p','M100 24 C98 80 98 130 100 186'],['f','p','M99 60 C84 66 70 76 60 90'],['f','p','M99 60 C114 66 128 76 140 90'],
+    ['f','p','M99 96 C80 104 64 116 52 130'],['f','p','M99 96 C118 104 134 116 146 130'],['f','p','M99 132 C84 140 72 150 64 162'],
+    ['f','p','M99 132 C114 140 126 150 136 162']];
+  A.vanilla=[
+    ['k','p','M40 170 C70 130 110 80 160 30'],['k','p','M50 176 C80 138 120 88 168 40'],['n','p','M160 30 C166 32 168 36 168 40'],
+    ['n','p','M64 180 C96 144 132 100 176 56'],['n','p','M176 56 C180 58 182 62 180 66'],
+    ['n','p','M128 150 C110 138 96 140 90 152 C100 162 116 162 128 150Z'],['n','p','M128 150 C142 134 140 118 128 112 C118 122 116 138 128 150Z'],
+    ['n','p','M128 150 C146 156 158 150 160 138 C148 132 136 136 128 150Z'],['f','c',[128,146,3]]];
+  A.caramel=[
+    ['k','p','M40 70 C60 60 140 60 160 70 C164 80 156 86 150 88 C150 110 140 126 132 120 C126 116 128 98 120 96 C112 98 112 140 100 146 C88 142 92 104 82 96 C74 98 74 112 66 114 C56 112 56 92 50 88 C42 86 36 80 40 70Z'],
+    ['f','p','M56 76 C80 72 120 72 146 76'],['n','p','M100 146 C102 158 100 168 96 176'],['n','c',[95,186,4]],
+    ['f','p','M70 132 C66 140 66 148 70 154']];
+  A.raspberry=[
+    ['n','c',[84,96,13]],['n','c',[108,90,13]],['n','c',[130,102,12]],['n','c',[74,120,12]],['n','c',[98,116,13]],['n','c',[122,124,12]],
+    ['n','c',[86,142,12]],['n','c',[110,144,12]],['n','c',[98,166,11]],
+    ['k','p','M78 84 C86 66 104 62 116 70 C126 62 140 70 138 82'],['n','p','M106 68 C106 54 112 44 124 38']];
+  A.blackcurrant=[
+    ['k','p','M60 30 C80 50 92 74 96 100'],['n','p','M96 100 C110 86 128 80 146 82'],['n','p','M84 64 C70 70 58 82 54 96'],
+    ['k','c',[54,112,16]],['k','c',[96,120,18]],['k','c',[146,100,16]],['n','c',[120,150,15]],['n','c',[74,152,15]],
+    ['f','p','M50 106 l4 4 m0 -4 l-4 4'],['f','p','M92 114 l4 4 m0 -4 l-4 4'],['f','p','M142 94 l4 4 m0 -4 l-4 4']];
+  A.thyme=[
+    ['k','p','M60 186 C80 140 100 100 136 30'],['n','p','M84 136 C70 122 66 108 72 96'],
+    ['n','e',[124,56,7,4,-60]],['n','e',[144,64,7,4,30]],['n','e',[110,84,8,4.5,-55]],['n','e',[132,92,8,4.5,25]],
+    ['n','e',[96,112,8,4.5,-55]],['n','e',[118,120,8,4.5,25]],['n','e',[80,144,8,4.5,-50]],['n','e',[102,150,8,4.5,25]],
+    ['n','e',[66,108,7,4,-40]],['n','e',[66,88,6,3.5,-80]],['f','e',[138,26,4,6,30]]];
+  A.olibanum=[
+    ['k','p','M60 150 C52 136 58 120 72 118 C86 116 94 128 92 142 C90 156 70 162 60 150Z'],
+    ['k','p','M104 156 C98 140 108 124 124 126 C138 128 144 142 138 156 C132 168 110 170 104 156Z'],
+    ['n','p','M88 176 C84 166 92 158 102 162 C108 166 106 178 98 180 C92 182 90 180 88 176Z'],
+    ['f','p','M70 128 C66 134 66 140 70 144'],['f','p','M118 134 C114 140 114 146 118 150'],
+    ['n','p','M96 114 C86 96 104 86 94 68 C86 54 98 42 110 36'],['f','p','M110 110 C104 98 116 92 110 80 C106 72 112 64 120 60'],['f','p','M80 112 C74 102 82 96 78 88']];
+  A.jasmine=[
+    ['k','p','M100 92 C94 68 96 46 106 34 C116 46 114 68 104 92'],['k','p','M106 98 C126 84 148 80 162 86 C156 102 134 108 108 104'],
+    ['k','p','M104 106 C118 124 124 146 118 160 C102 154 96 132 100 108'],['k','p','M96 106 C78 124 58 130 44 122 C50 106 72 100 94 102'],
+    ['k','p','M94 96 C74 86 58 70 56 54 C72 54 88 70 98 92'],['n','c',[100,99,4]],
+    ['n','p','M118 160 C130 172 140 178 156 180'],['f','p','M138 172 C146 164 156 162 166 166 C158 174 148 176 138 172Z']];
+  A.nightjasmine=A.jasmine.concat([['n','p','M168 24 C152 26 144 42 150 56 C156 68 172 70 182 62 C170 62 160 54 160 42 C160 34 164 28 168 24Z'],['f','c',[40,40,1.6]],['f','c',[56,24,1.2]],['f','c',[176,96,1.4]]]);
+  A.lily=[
+    ['k','p','M100 120 C88 92 72 72 46 62 C52 80 66 104 96 124'],['k','p','M100 120 C112 92 128 72 154 62 C148 80 134 104 104 124'],
+    ['k','p','M100 122 C96 92 98 64 106 40 C114 64 112 92 104 122'],['n','p','M98 124 C80 132 60 132 44 122 C60 112 80 112 96 120'],
+    ['n','p','M102 124 C120 132 140 132 156 122 C140 112 120 112 104 120'],
+    ['f','p','M100 120 C96 100 90 86 84 78'],['f','p','M100 120 C104 100 110 86 116 78'],['f','e',[83,74,3,5,-30]],['f','e',[117,74,3,5,30]],
+    ['n','p','M100 126 C100 150 96 170 90 190']];
+  A.orange=[
+    ['k','c',[96,112,52]],['n','p','M96 60 C94 52 96 46 100 42'],
+    ['n','p','M100 50 C114 34 136 30 156 36 C146 52 124 58 100 50Z'],['f','p','M104 48 C122 42 138 40 150 38'],
+    ['f','c',[78,96,1.6]],['f','c',[112,88,1.6]],['f','c',[124,124,1.6]],['f','c',[84,138,1.6]],['f','c',[60,118,1.6]],['f','c',[132,100,1.4]],
+    ['f','p','M72 86 C78 80 86 76 94 76']];
+  A.sicilian=A.orange.concat([['n','p','M150 160 C140 150 140 136 150 128 C160 136 160 150 150 160Z'],['f','p','M150 160 L150 128']]);
+  A.mandarin=[
+    ['k','p','M48 118 C48 92 70 76 100 76 C130 76 152 92 152 118 C152 142 130 156 100 156 C70 156 48 142 48 118Z'],
+    ['n','p','M100 76 C96 66 100 58 108 54'],['n','p','M106 60 C120 50 138 52 148 60 C136 70 120 70 106 60Z'],
+    ['k','p','M120 176 C130 160 150 152 166 156 C170 168 160 184 142 188 C132 190 124 186 120 176Z'],
+    ['f','p','M124 178 C136 168 150 164 160 164'],['f','c',[80,108,1.6]],['f','c',[116,100,1.6]],['f','c',[96,132,1.6]]];
+  A.bergamot=[
+    ['k','p','M62 110 C60 82 80 62 104 64 C128 64 146 84 144 110 C144 136 124 152 102 154 C78 154 62 136 62 110Z'],
+    ['n','p','M104 64 C102 56 104 50 108 46'],['n','p','M102 154 C102 160 100 164 96 166'],
+    ['n','p','M108 50 C120 36 142 32 160 40 C148 54 128 60 108 50Z'],['f','p','M112 48 C128 42 144 40 154 40'],
+    ['f','c',[86,96,1.6]],['f','c',[118,90,1.6]],['f','c',[124,124,1.6]],['f','c',[88,132,1.6]],['f','c',[104,110,1.4]]];
+  A.pineapple=[
+    ['k','p','M68 120 C66 92 82 78 100 78 C118 78 134 92 132 120 C130 150 118 172 100 172 C82 172 70 150 68 120Z'],
+    ['f','p','M74 100 L126 150 M70 124 L114 168 M86 86 L132 130 M126 100 L74 150 M130 124 L86 168 M114 86 L68 130'],
+    ['n','p','M100 78 C96 60 90 46 80 36'],['n','p','M100 78 C104 60 110 46 122 36'],['n','p','M100 78 C100 56 100 40 100 24'],
+    ['n','p','M98 80 C86 66 72 60 60 60'],['n','p','M102 80 C114 66 128 60 140 60']];
+  A.apple=[
+    ['k','p','M100 70 C84 58 52 60 48 96 C44 132 70 168 92 166 C98 164 102 164 108 166 C130 168 156 132 152 96 C148 60 116 58 100 70Z'],
+    ['n','p','M100 70 C100 58 104 48 110 40'],['n','p','M106 52 C118 40 136 38 146 44 C138 56 122 60 106 52Z'],
+    ['f','p','M68 92 C64 104 64 118 68 128'],['f','p','M98 160 C100 164 102 164 104 160']];
+  A.patchouli=[
+    ['k','p','M100 186 C100 150 100 110 100 60'],
+    ['k','p','M100 60 C84 54 74 38 78 22 C92 26 102 40 100 60Z'],['k','p','M100 60 C116 54 126 38 122 22 C108 26 98 40 100 60Z'],
+    ['n','p','M100 110 C80 112 58 102 50 84 C70 80 92 90 100 110Z'],['n','p','M100 110 C120 112 142 102 150 84 C130 80 108 90 100 110Z'],
+    ['n','p','M100 152 C82 156 62 150 52 134 C70 128 90 136 100 152Z'],['n','p','M100 152 C118 156 138 150 148 134 C130 128 110 136 100 152Z'],
+    ['f','p','M100 110 C84 104 70 96 60 88'],['f','p','M100 110 C116 104 130 96 140 88'],['f','p','M100 152 C84 148 70 142 60 136'],['f','p','M100 152 C116 148 130 142 140 136']];
+  A.sea=[
+    ['k','p','M20 110 C40 92 58 92 74 106 C90 120 108 120 124 104 C140 88 162 86 180 104'],
+    ['n','p','M24 136 C44 120 60 122 76 134 C92 146 110 146 126 132 C142 118 160 118 178 132'],
+    ['f','p','M30 160 C48 150 62 152 78 160 C94 168 110 168 124 158 C140 148 156 150 172 158'],
+    ['n','p','M124 104 C120 90 128 78 140 76 C150 74 156 82 152 90'],['f','c',[60,70,2]],['f','c',[84,60,1.6]],['f','c',[140,54,1.8]]];
+  A.powder=[
+    ['k','p','M54 124 C54 100 76 86 100 86 C124 86 146 100 146 124 C146 140 126 150 100 150 C74 150 54 140 54 124Z'],
+    ['n','p','M56 126 C72 134 128 134 144 126'],['n','p','M100 86 C96 76 98 66 104 60 C110 66 108 76 104 86'],
+    ['f','c',[60,70,1.8]],['f','c',[76,56,1.4]],['f','c',[130,58,1.8]],['f','c',[146,74,1.4]],['f','c',[44,92,1.4]],['f','c',[160,96,1.6]],
+    ['f','c',[70,168,1.6]],['f','c',[100,174,1.8]],['f','c',[132,166,1.4]],['f','p','M74 104 C84 98 96 96 108 98']];
+  A.cashmeran=[
+    ['k','c',[94,104,46]],
+    ['n','p','M56 80 C80 96 112 100 136 86'],['n','p','M50 108 C76 124 116 126 140 112'],['f','p','M58 132 C80 144 110 146 130 136'],
+    ['n','p','M70 64 C62 88 64 118 78 144'],['f','p','M110 60 C124 84 126 116 116 146'],
+    ['n','p','M136 124 C152 140 168 140 176 156 C182 168 170 180 156 176'],['f','p','M156 176 C146 172 144 164 150 158']];
+  A.ambroxan=[
+    ['k','p','M70 160 L84 90 L104 64 L118 92 L110 160 Z'],['n','p','M84 90 L118 92'],['f','p','M104 64 L98 160'],
+    ['k','p','M118 160 L130 116 L146 100 L156 120 L148 160 Z'],['f','p','M146 100 L140 160'],
+    ['n','p','M40 160 L50 128 L62 118 L70 132 L66 160 Z'],['n','p','M30 164 C80 170 130 170 176 164'],
+    ['f','p','M150 50 l0 16 M142 58 l16 0'],['f','p','M56 70 l0 10 M51 75 l10 0']];
+  /* note name -> drawing */
+  const map={Saffron:'saffron',Leather:'leather','Black Suede':'suede',Amber:'amber',Oud:'oud',Amberwood:'amberwood',Rose:'rose',Musk:'musk',
+    Sandalwood:'sandalwood',Lavender:'lavender',Cardamom:'cardamom',Cinnamon:'cinnamon',Tobacco:'tobacco',Vanilla:'vanilla','Vanilla Bean':'vanilla',
+    Caramel:'caramel',Raspberry:'raspberry',Blackcurrant:'blackcurrant',Thyme:'thyme',Olibanum:'olibanum',Jasmine:'jasmine',
+    'Night-Blooming Jasmine':'nightjasmine',Lily:'lily',Orange:'orange','Sicilian Orange':'sicilian',Mandarin:'mandarin',Bergamot:'bergamot',
+    Pineapple:'pineapple',Apple:'apple',Patchouli:'patchouli','Sea Notes':'sea','Powdery Accord':'powder',Cashmeran:'cashmeran',Ambroxan:'ambroxan'};
+  const lines={Saffron:'Honeyed threads that glow on the first spray.',Leather:'Supple and smooth, the confident core.','Black Suede':'Soft, brushed and quietly dark.',
+    Amber:'Resinous and golden, adding depth and warmth.',Oud:'Dark, smoky wood that lingers into the night.',Amberwood:'Warm amber melted into dry woods.',
+    Rose:'Velvet petals, rich and romantic.',Musk:'A clean, skin-close softness.',Sandalwood:'Creamy wood, smooth and calm.',Lavender:'Fresh and aromatic, it lifts everything after.',
+    Cardamom:'A cool, green spark of spice.',Cinnamon:'Warm bark that draws people in.',Tobacco:'Golden leaf, dry and honeyed.',Vanilla:'Soft, sweet and comforting.',
+    'Vanilla Bean':'Dark pods, sweet and creamy.',Caramel:'Burnt sugar, warm and gourmand.',Raspberry:'A bright, juicy red burst.',Blackcurrant:'Tart, dark berries with a green edge.',
+    Thyme:'Herbal and dry, a little wild.',Olibanum:'Frankincense tears and soft smoke.',Jasmine:'White flowers, lush and luminous.','Night-Blooming Jasmine':'Heady white blooms that open after dark.',
+    Lily:'Clean, creamy white petals.',Orange:'Sun-warm zest, bright and juicy.','Sicilian Orange':'Sun-ripened zest from the south of Italy.',Mandarin:'Sweet, sparkling citrus.',
+    Bergamot:'Fresh citrus with a gentle bitterness.',Pineapple:'Golden, tropical and sweet.',Apple:'Crisp, fresh and a little tart.',Patchouli:'Earthy leaves, deep and grounding.',
+    'Sea Notes':'A cool, salty breeze.','Powdery Accord':'Soft as a powder puff.',Cashmeran:'Warm and woolly, like cashmere on skin.',Ambroxan:'A mineral, glowing warmth that lasts.'};
+  return {A,map,lines};
+})();
+
+(function(){
+  const {A}=window.ZAL_ART, NS='http://www.w3.org/2000/svg', NIB=-38*Math.PI/180, W={k:5.5,n:3.2,f:1.6};
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mk=(t,v)=>{let e;if(t==='p'){e=document.createElementNS(NS,'path');e.setAttribute('d',v)}
+    else if(t==='c'){e=document.createElementNS(NS,'circle');e.setAttribute('cx',v[0]);e.setAttribute('cy',v[1]);e.setAttribute('r',v[2])}
+    else{e=document.createElementNS(NS,'ellipse');e.setAttribute('cx',v[0]);e.setAttribute('cy',v[1]);e.setAttribute('rx',v[2]);e.setAttribute('ry',v[3]);e.setAttribute('transform',`rotate(${v[4]} ${v[0]} ${v[1]})`)}return e};
+  document.querySelectorAll('.z1 .n .dot.inkd').forEach(box=>{
+    const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 200 200');
+    (A[box.dataset.art]||A.amber).forEach(([w,t,v],si)=>{const g=document.createElementNS(NS,'g');g.setAttribute('filter','url(#zfx)');if(w==='f')g.setAttribute('opacity','.75');
+      const ww=W[w],n=Math.ceil(ww/.45)+1;for(let i=0;i<n;i++){const o=(i/(n-1)-.5)*ww,h=document.createElementNS(NS,'g');
+        h.setAttribute('transform',`translate(${(Math.cos(NIB)*o).toFixed(2)},${(Math.sin(NIB)*o).toFixed(2)})`);const e=mk(t,v);e.dataset.d=(si*.08).toFixed(2);h.appendChild(e);g.appendChild(h)}
+      svg.appendChild(g)});
+    box.appendChild(svg);
+    svg.querySelectorAll('path,circle,ellipse').forEach(e=>{const L=Math.ceil(e.getTotalLength())+2;e.style.strokeDasharray=L;e.style.strokeDashoffset=still?0:L});
+  });
+  window.zDraw=svg=>svg.querySelectorAll('path,circle,ellipse').forEach(e=>{e.style.transition=`stroke-dashoffset 1s cubic-bezier(.65,0,.35,1) ${e.dataset.d||0}s`;e.style.strokeDashoffset=0});
 })();
 </script>
 </body>
