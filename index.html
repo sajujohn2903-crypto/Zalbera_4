@@ -602,7 +602,7 @@ main.z1{overflow:visible;display:block}
 /* ---- story diagram: a hub with curving threads to the bottle and three spread-out notes ---- */
 .z1 .diagram{min-height:720px}
 .z1 .threads{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
-.z1 .threads path{fill:none;stroke:#F4AE52;stroke-width:.85;stroke-linecap:butt}
+
 .z1 .hub{position:absolute;left:var(--hx,44%);top:var(--hy,46%);width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#ffd690;z-index:3;
   box-shadow:0 0 14px 5px rgba(244,174,82,.85),0 0 46px 14px rgba(212,98,26,.45);transform:scale(0);transition:transform .7s cubic-bezier(.22,1,.36,1)}
 .z1 .diagram.go .hub{transform:scale(1);animation:zhub 3.6s 1s ease-in-out infinite}
@@ -628,6 +628,9 @@ main.z1{overflow:visible;display:block}
   .z1 .sn[data-k="1"]{left:auto;right:0;top:340px}
   .z1 .sn[data-k="2"]{left:auto;right:0;top:610px}
 }
+.z1 .sn .dot.inkd{transform:scale(.3);transform-origin:8% 50%;opacity:0;transition:transform 1.1s cubic-bezier(.22,1,.36,1),opacity .5s}
+.z1 .sn.in .dot.inkd{transform:none;opacity:1}
+.z1 .threads path{stroke:#F4AE52;fill:none}
 .pt-veil{position:fixed;inset:0;z-index:9998;pointer-events:none;background:radial-gradient(60% 50% at 50% 45%,rgba(64,36,16,.55),transparent 70%),#0b0705;opacity:0;transition:opacity .7s cubic-bezier(.65,0,.35,1)}
 .pt-veil.on{opacity:1}
 .pt-veil .pt-mark{position:absolute;left:50%;bottom:9vh;width:34px;height:47px;transform:translate(-50%,10px);fill:#F4AE52;opacity:0;filter:drop-shadow(0 0 10px rgba(244,174,82,.8)) drop-shadow(0 0 26px rgba(212,98,26,.5));transition:opacity .6s .25s,transform .9s .25s cubic-bezier(.22,1,.36,1)}
@@ -924,32 +927,64 @@ requestAnimationFrame(()=>setTimeout(()=>document.body.classList.add('loaded'),6
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18,rootMargin:'0px 0px -8% 0px'});
 $$('.z1 [data-r],.z1 [data-split]').forEach(el=>io.observe(el));
 /* notes draw one after another */
-/* ---- story diagram: everything grows out of the hub ---- */
+/* ---- story diagram: vines grow out of the hub; the bottle and notes form where they arrive ---- */
 (function(){
   const dg=document.getElementById('diagram'); if(!dg) return;
   const svg=dg.querySelector('.threads'), hub=dg.querySelector('.hub'), notes=[...dg.querySelectorAll('.sn')], bottle=document.getElementById('wire');
-  const NS='http://www.w3.org/2000/svg', NIB=-38*Math.PI/180, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let started=false;
+  const NS='http://www.w3.org/2000/svg', still=matchMedia('(prefers-reduced-motion: reduce)').matches, GROW=1.35;
+  let started=false, vines=[];
   const rel=(el,fx,fy)=>{const a=dg.getBoundingClientRect(),r=el.getBoundingClientRect();return [r.left-a.left+r.width*fx,r.top-a.top+r.height*fy]};
   const curve=(h,t,bend)=>{const dx=t[0]-h[0],dy=t[1]-h[1];
-    return `M${h[0].toFixed(1)} ${h[1].toFixed(1)} C${(h[0]+dx*.45).toFixed(1)} ${(h[1]+dy*.05+bend).toFixed(1)} ${(t[0]-dx*.35).toFixed(1)} ${(t[1]-dy*.1-bend*.4).toFixed(1)} ${t[0].toFixed(1)} ${t[1].toFixed(1)}`};
+    return `M${h[0]} ${h[1]} C${h[0]+dx*.45} ${h[1]+dy*.05+bend} ${t[0]-dx*.35} ${t[1]-dy*.1-bend*.4} ${t[0]} ${t[1]}`};
+  const elbow=(h,t)=>`M${h[0]} ${h[1]} C${h[0]} ${h[1]+(t[1]-h[1])*.8} ${t[0]-(t[0]-h[0])*.8} ${t[1]} ${t[0]} ${t[1]}`;
+  const smooth=P=>{let d=`M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`;
+    for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2;
+      d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}
+    return d};
+  const el=(tag,attrs)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e};
+  /* one vine: a winding stem that tapers, with leaves and curling tendrils along it */
+  const vine=(backbone,seed,mob)=>{
+    const g=el('g',{filter:'url(#ink)'}), tmp=el('path',{d:backbone}); svg.appendChild(tmp);
+    const L=tmp.getTotalLength(), N=Math.max(24,Math.round(L/9)), amp=mob?7:11, waves=Math.max(1.5,L/(mob?150:190));
+    const pt=u=>{const p=tmp.getPointAtLength(L*u);return [p.x,p.y]};
+    const P=[], ang=[];
+    for(let i=0;i<=N;i++){const u=i/N,a=pt(Math.max(0,u-.01)),b=pt(Math.min(1,u+.01)),th=Math.atan2(b[1]-a[1],b[0]-a[0]);
+      const off=amp*Math.sin(Math.PI*u)*Math.sin(u*waves*2*Math.PI+seed), c=pt(u);
+      P.push([c[0]-Math.sin(th)*off,c[1]+Math.cos(th)*off]); ang.push(th)}
+    tmp.remove();
+    const parts=[];
+    /* the stem, in three layers so it is thick at the hub and fine at the tip */
+    [[1,1.1],[.72,2.1],[.4,3.3]].forEach(([frac,w])=>{const k=Math.max(2,Math.round(N*frac));
+      const p=el('path',{d:smooth(P.slice(0,k+1)),'stroke-width':w,'stroke-linecap':'round'});g.appendChild(p);parts.push([p,0,frac])});
+    /* leaves and tendrils that sprout as the stem grows past them */
+    const spots=mob?[.24,.5,.74]:[.2,.38,.56,.74];
+    spots.forEach((u,n)=>{const i=Math.round(u*N),[x,y]=P[i],th=ang[i],side=n%2?1:-1;
+      if(n%2===0||mob&&n===1){ /* a leaf */
+        const a=th+side*.9, l=mob?12:16, w=mob?4:5.5, ca=Math.cos(a), sa=Math.sin(a), R=(px,py)=>[(x+px*ca-py*sa).toFixed(1),(y+px*sa+py*ca).toFixed(1)].join(' ');
+        const lf=el('path',{d:`M${R(0,0)} C${R(l*.3,-w)} ${R(l*.75,-w)} ${R(l,0)} C${R(l*.75,w)} ${R(l*.3,w)} ${R(0,0)} M${R(0,0)} L${R(l*.85,0)}`,'stroke-width':1});
+        g.appendChild(lf);parts.push([lf,u,.08]);
+      }else{ /* a curling tendril */
+        const a=th-side*1.1, pts=[];for(let k=0;k<=22;k++){const t=k/22,r=(mob?11:15)*(1-t*.75),q=a+side*t*Math.PI*2.1;pts.push([x+Math.cos(a)*(mob?9:12)*t+Math.cos(q)*r-Math.cos(a)*r,y+Math.sin(a)*(mob?9:12)*t+Math.sin(q)*r-Math.sin(a)*r])}
+        const td=el('path',{d:smooth(pts),'stroke-width':.9,'stroke-linecap':'round'});g.appendChild(td);parts.push([td,u,.12]);
+      }});
+    svg.appendChild(g);
+    return parts;
+  };
   const build=()=>{
     svg.innerHTML=''; const a=dg.getBoundingClientRect(); svg.setAttribute('viewBox',`0 0 ${a.width} ${a.height}`);
     const h=rel(hub,.5,.5), mob=innerWidth<=760;
-    const targets=[{p:rel(bottle,.86,.36),bend:mob?-40:-60,w:3.2}].concat(notes.map((n,k)=>{const d=n.querySelector('.dot');
-      return {p:rel(d,.08,.5),bend:mob?[-30,10,40][k]:[-50,30,60][k],w:2.6}}));
-    const elbow=(h,t)=>`M${h[0].toFixed(1)} ${h[1].toFixed(1)} C${h[0].toFixed(1)} ${(h[1]+(t[1]-h[1])*.8).toFixed(1)} ${(t[0]-(t[0]-h[0])*.8).toFixed(1)} ${t[1].toFixed(1)} ${t[0].toFixed(1)} ${t[1].toFixed(1)}`;
-    targets.forEach((t,k)=>{const g=document.createElementNS(NS,'g');g.setAttribute('filter','url(#ink)');const d=(mob&&k>0)?elbow(h,t.p):curve(h,t.p,t.bend),n=Math.ceil(t.w/.45)+1;
-      for(let i=0;i<n;i++){const o=(i/(n-1)-.5)*t.w,p=document.createElementNS(NS,'path');p.setAttribute('d',d);
-        p.setAttribute('transform',`translate(${(Math.cos(NIB)*o).toFixed(2)},${(Math.sin(NIB)*o).toFixed(2)})`);g.appendChild(p)}
-      g.dataset.k=k; svg.appendChild(g)});
-    svg.querySelectorAll('path').forEach(p=>{const L=Math.ceil(p.getTotalLength())+2;p.style.strokeDasharray=L;p.style.strokeDashoffset=(started||still)?0:L});
+    const targets=[{p:rel(bottle,.86,.36),bend:mob?-40:-60}].concat(notes.map((n,k)=>({p:rel(n.querySelector('.dot'),.08,.5),bend:mob?[-30,10,40][k]:[-50,30,60][k]})));
+    vines=targets.map((t,k)=>vine((mob&&k>0)?elbow(h,t.p):curve(h,t.p,t.bend),k*1.7+.6,mob));
+    vines.forEach(parts=>parts.forEach(([p])=>{const L=Math.ceil(p.getTotalLength())+2;p.style.strokeDasharray=L;p.style.strokeDashoffset=(started||still)?0:L}));
   };
   const go=()=>{ if(started) return; started=true; dg.classList.add('go');
-    const T=still?0:1;
-    setTimeout(()=>svg.querySelectorAll('g').forEach(g=>g.querySelectorAll('path').forEach(p=>{p.style.transition=`stroke-dashoffset .95s cubic-bezier(.65,0,.35,1) ${(+g.dataset.k)*.08}s`;p.style.strokeDashoffset=0})),180*T);
-    setTimeout(()=>wOn(),520*T);
-    notes.forEach((n,k)=>setTimeout(()=>{n.classList.add('in');const s=n.querySelector('.dot.inkd svg');s&&window.zDraw&&zDraw(s)},(760+k*90)*T));
+    const T=still?0:1, s0=.2;
+    setTimeout(()=>vines.forEach(parts=>parts.forEach(([p,u,frac])=>{
+      /* every piece moves at the stem's speed, starting when the stem reaches it */
+      p.style.transition=`stroke-dashoffset ${(GROW*Math.max(frac,.08)*(u?1.6:1)).toFixed(2)}s ${u?'cubic-bezier(.22,1,.36,1)':'cubic-bezier(.45,0,.25,1)'} ${(GROW*u).toFixed(2)}s`;p.style.strokeDashoffset=0})),s0*1000*T);
+    /* the bottle forms as its vine touches it, the notes bloom at their vine tips */
+    setTimeout(()=>wOn(),(s0+GROW*.85)*1000*T);
+    notes.forEach((n,k)=>setTimeout(()=>{n.classList.add('in');const s=n.querySelector('.dot.inkd svg');s&&window.zDraw&&zDraw(s)},(s0+GROW*.92+k*.06)*1000*T));
   };
   const ready=()=>{build(); setTimeout(build,60); new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();go()}},{threshold:.22}).observe(dg)};
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(ready));
