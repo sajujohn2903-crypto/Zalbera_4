@@ -545,7 +545,7 @@ body.menu .z1 .burger i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
 .z1 .hero .lead{font-size:13.5px;margin:10px auto 16px;max-width:300px}
 .z1 .story{padding:90px 0}
 .z1 .diagram{min-height:0;margin-top:46px;padding-bottom:10px}
-.z1 .d-bottle{height:470px;left:-30px;top:10px}
+.z1 .d-bottle{height:420px;left:-11px;top:30px}
 .z1 .wire .dims{display:none}
 .z1 .d-glow{width:340px;height:340px;left:-20%}
 .z1 .notes{margin-left:30%;gap:34px;padding-top:10px}
@@ -594,11 +594,40 @@ main.z1{overflow:visible;display:block}
 .z1 .n.in .ln .spark{transform:scale(1);opacity:0}
 .z1 .n.in .ln .spark{animation:zspark 1s cubic-bezier(.22,1,.36,1) both}
 @keyframes zspark{0%{transform:scale(0);opacity:1}30%{transform:scale(1.25);opacity:1}100%{transform:scale(.6);opacity:0}}
-.z1 .n .dot.inkd{overflow:visible;border-radius:0;box-shadow:none;transform:none;opacity:1;width:104px;height:104px}
-.z1 .n .dot.inkd svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 6px rgba(244,174,82,.4))}
-.z1 .n .dot.inkd path,.z1 .n .dot.inkd circle,.z1 .n .dot.inkd ellipse{fill:none;stroke:url(#zgd);stroke-linejoin:round;stroke-width:.85}
+.z1 .dot.inkd{overflow:visible;border-radius:0;box-shadow:none;transform:none;opacity:1;width:104px;height:104px}
+.z1 .dot.inkd svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 6px rgba(244,174,82,.4))}
+.z1 .dot.inkd path,.z1 .dot.inkd circle,.z1 .dot.inkd ellipse{fill:none;stroke:url(#zgd);stroke-linejoin:round;stroke-width:.85}
 .z1 .n:hover .dot.inkd{box-shadow:none}
-@media (max-width:760px){.z1 .n .dot.inkd{width:84px;height:84px}}
+@media (max-width:760px){.z1 .dot.inkd{width:84px;height:84px}}
+/* ---- story diagram: a hub with curving threads to the bottle and three spread-out notes ---- */
+.z1 .diagram{min-height:720px}
+.z1 .threads{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+.z1 .threads path{fill:none;stroke:#F4AE52;stroke-width:.85;stroke-linecap:butt}
+.z1 .hub{position:absolute;left:var(--hx,44%);top:var(--hy,46%);width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#ffd690;z-index:3;
+  box-shadow:0 0 14px 5px rgba(244,174,82,.85),0 0 46px 14px rgba(212,98,26,.45);transform:scale(0);transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.z1 .diagram.go .hub{transform:scale(1);animation:zhub 3.6s 1s ease-in-out infinite}
+@keyframes zhub{50%{box-shadow:0 0 20px 7px rgba(255,201,119,.95),0 0 64px 20px rgba(212,98,26,.55)}}
+.z1 .sn{position:absolute;z-index:3;display:flex;align-items:center;gap:18px;width:330px}
+.z1 .sn .dot.inkd{flex:none;width:112px;height:112px}
+.z1 .sn .tag{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.z1 .sn h4{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.05;color:var(--white)}
+.z1 .sn p{font-size:13.5px;color:var(--muted);margin-top:6px}
+.z1 .sn .txt{opacity:0;transform:translateY(10px);transition:opacity .8s var(--ease),transform 1s var(--ease)}
+.z1 .sn.in .txt{opacity:1;transform:none}
+.z1 .sn[data-k="0"]{left:52%;top:0}
+.z1 .sn[data-k="1"]{left:68%;top:250px}
+.z1 .sn[data-k="2"]{left:54%;top:510px}
+@media (max-width:760px){
+  .z1 .diagram{min-height:860px}
+  .z1 .hub{--hx:51%;--hy:300px}
+  .z1 .diagram{min-height:860px}
+  .z1 .sn{width:auto;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}
+  .z1 .sn .dot.inkd{width:88px;height:88px}
+  .z1 .sn h4{font-size:24px}.z1 .sn p{font-size:12.5px;max-width:150px}
+  .z1 .sn[data-k="0"]{left:auto;right:0;top:0;flex-direction:column-reverse}
+  .z1 .sn[data-k="1"]{left:auto;right:0;top:340px}
+  .z1 .sn[data-k="2"]{left:auto;right:0;top:610px}
+}
 .pt-veil{position:fixed;inset:0;z-index:9998;pointer-events:none;background:radial-gradient(60% 50% at 50% 45%,rgba(64,36,16,.55),transparent 70%),#0b0705;opacity:0;transition:opacity .7s cubic-bezier(.65,0,.35,1)}
 .pt-veil.on{opacity:1}
 .pt-veil .pt-mark{position:absolute;left:50%;bottom:9vh;width:34px;height:47px;transform:translate(-50%,10px);fill:#F4AE52;opacity:0;filter:drop-shadow(0 0 10px rgba(244,174,82,.8)) drop-shadow(0 0 26px rgba(212,98,26,.5));transition:opacity .6s .25s,transform .9s .25s cubic-bezier(.22,1,.36,1)}
@@ -772,11 +801,11 @@ main.z1{overflow:visible;display:block}
 <g class="lbl-mark"><use href="#mark1" x="130" y="492" width="40" height="55"/></g>
 <g class="dims"><text x="296" y="148">CAP</text><text x="296" y="232">NECK</text><text x="296" y="326">SHOULDER</text><text x="296" y="738">BASE</text></g>
 </svg></div>
-    <div class="notes">
-      <div class="n" style="--lw:300px"><span class="ln"><i class="spark" aria-hidden="true"></i></span><span class="dot inkd" data-art="lavender" aria-hidden="true"></span><div class="txt"><div class="tag">Top</div><h4>Lavender</h4><p>The fresh, aromatic opening that lifts the spice</p></div></div>
-      <div class="n" style="--lw:230px"><span class="ln"><i class="spark" aria-hidden="true"></i></span><span class="dot inkd" data-art="cinnamon" aria-hidden="true"></span><div class="txt"><div class="tag">Heart</div><h4>Cinnamon</h4><p>The warm, spiced heart (where it draws people in)</p></div></div>
-      <div class="n" style="--lw:290px"><span class="ln"><i class="spark" aria-hidden="true"></i></span><span class="dot inkd" data-art="amber" aria-hidden="true"></span><div class="txt"><div class="tag">Base</div><h4>Amber</h4><p>The deep, golden base (the signature that lingers)</p></div></div>
-    </div>
+    <svg class="threads" aria-hidden="true"></svg>
+      <i class="hub" aria-hidden="true"></i>
+      <div class="sn" data-k="0"><span class="dot inkd" data-art="lavender" aria-hidden="true"></span><div class="txt"><div class="tag">Top</div><h4>Lavender</h4><p>The fresh, aromatic opening that lifts the spice</p></div></div>
+      <div class="sn" data-k="1"><span class="dot inkd" data-art="cinnamon" aria-hidden="true"></span><div class="txt"><div class="tag">Heart</div><h4>Cinnamon</h4><p>The warm, spiced heart (where it draws people in)</p></div></div>
+      <div class="sn" data-k="2"><span class="dot inkd" data-art="amber" aria-hidden="true"></span><div class="txt"><div class="tag">Base</div><h4>Amber</h4><p>The deep, golden base (the signature that lingers)</p></div></div>
   </div>
   <div class="wrap center after">
     <p data-r>Built for evenings, for autumn and winter, for the moments you want to leave an impression that stays.</p>
@@ -895,6 +924,37 @@ requestAnimationFrame(()=>setTimeout(()=>document.body.classList.add('loaded'),6
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18,rootMargin:'0px 0px -8% 0px'});
 $$('.z1 [data-r],.z1 [data-split]').forEach(el=>io.observe(el));
 /* notes draw one after another */
+/* ---- story diagram: everything grows out of the hub ---- */
+(function(){
+  const dg=document.getElementById('diagram'); if(!dg) return;
+  const svg=dg.querySelector('.threads'), hub=dg.querySelector('.hub'), notes=[...dg.querySelectorAll('.sn')], bottle=document.getElementById('wire');
+  const NS='http://www.w3.org/2000/svg', NIB=-38*Math.PI/180, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let started=false;
+  const rel=(el,fx,fy)=>{const a=dg.getBoundingClientRect(),r=el.getBoundingClientRect();return [r.left-a.left+r.width*fx,r.top-a.top+r.height*fy]};
+  const curve=(h,t,bend)=>{const dx=t[0]-h[0],dy=t[1]-h[1];
+    return `M${h[0].toFixed(1)} ${h[1].toFixed(1)} C${(h[0]+dx*.45).toFixed(1)} ${(h[1]+dy*.05+bend).toFixed(1)} ${(t[0]-dx*.35).toFixed(1)} ${(t[1]-dy*.1-bend*.4).toFixed(1)} ${t[0].toFixed(1)} ${t[1].toFixed(1)}`};
+  const build=()=>{
+    svg.innerHTML=''; const a=dg.getBoundingClientRect(); svg.setAttribute('viewBox',`0 0 ${a.width} ${a.height}`);
+    const h=rel(hub,.5,.5), mob=innerWidth<=760;
+    const targets=[{p:rel(bottle,.86,.36),bend:mob?-40:-60,w:3.2}].concat(notes.map((n,k)=>{const d=n.querySelector('.dot');
+      return {p:rel(d,.08,.5),bend:mob?[-30,10,40][k]:[-50,30,60][k],w:2.6}}));
+    const elbow=(h,t)=>`M${h[0].toFixed(1)} ${h[1].toFixed(1)} C${h[0].toFixed(1)} ${(h[1]+(t[1]-h[1])*.8).toFixed(1)} ${(t[0]-(t[0]-h[0])*.8).toFixed(1)} ${t[1].toFixed(1)} ${t[0].toFixed(1)} ${t[1].toFixed(1)}`;
+    targets.forEach((t,k)=>{const g=document.createElementNS(NS,'g');g.setAttribute('filter','url(#ink)');const d=(mob&&k>0)?elbow(h,t.p):curve(h,t.p,t.bend),n=Math.ceil(t.w/.45)+1;
+      for(let i=0;i<n;i++){const o=(i/(n-1)-.5)*t.w,p=document.createElementNS(NS,'path');p.setAttribute('d',d);
+        p.setAttribute('transform',`translate(${(Math.cos(NIB)*o).toFixed(2)},${(Math.sin(NIB)*o).toFixed(2)})`);g.appendChild(p)}
+      g.dataset.k=k; svg.appendChild(g)});
+    svg.querySelectorAll('path').forEach(p=>{const L=Math.ceil(p.getTotalLength())+2;p.style.strokeDasharray=L;p.style.strokeDashoffset=(started||still)?0:L});
+  };
+  const go=()=>{ if(started) return; started=true; dg.classList.add('go');
+    const T=still?0:1;
+    setTimeout(()=>svg.querySelectorAll('g').forEach(g=>g.querySelectorAll('path').forEach(p=>{p.style.transition=`stroke-dashoffset .95s cubic-bezier(.65,0,.35,1) ${(+g.dataset.k)*.08}s`;p.style.strokeDashoffset=0})),180*T);
+    setTimeout(()=>wOn(),520*T);
+    notes.forEach((n,k)=>setTimeout(()=>{n.classList.add('in');const s=n.querySelector('.dot.inkd svg');s&&window.zDraw&&zDraw(s)},(760+k*90)*T));
+  };
+  const ready=()=>{build(); setTimeout(build,60); new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();go()}},{threshold:.22}).observe(dg)};
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(ready));
+  let rt; addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,150)});
+})();
 const nRows=$$('.z1 .notes .n');
 const nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const n=e.target,i=nRows.indexOf(n);
   setTimeout(()=>{n.classList.add('in');setTimeout(()=>{wOn();const sv=n.querySelector('.dot.inkd svg');sv&&window.zDraw&&zDraw(sv)},260)},i*120);nio.unobserve(n)}}),{threshold:.5});
@@ -1423,7 +1483,7 @@ window.ZAL_ART=(function(){
   const mk=(t,v)=>{let e;if(t==='p'){e=document.createElementNS(NS,'path');e.setAttribute('d',v)}
     else if(t==='c'){e=document.createElementNS(NS,'circle');e.setAttribute('cx',v[0]);e.setAttribute('cy',v[1]);e.setAttribute('r',v[2])}
     else{e=document.createElementNS(NS,'ellipse');e.setAttribute('cx',v[0]);e.setAttribute('cy',v[1]);e.setAttribute('rx',v[2]);e.setAttribute('ry',v[3]);e.setAttribute('transform',`rotate(${v[4]} ${v[0]} ${v[1]})`)}return e};
-  document.querySelectorAll('.z1 .n .dot.inkd').forEach(box=>{
+  document.querySelectorAll('.z1 .dot.inkd').forEach(box=>{
     const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 200 200');
     (A[box.dataset.art]||A.amber).forEach(([w,t,v],si)=>{const g=document.createElementNS(NS,'g');g.setAttribute('filter','url(#zfx)');if(w==='f')g.setAttribute('opacity','.75');
       const ww=W[w],n=Math.ceil(ww/.45)+1;for(let i=0;i<n;i++){const o=(i/(n-1)-.5)*ww,h=document.createElementNS(NS,'g');
