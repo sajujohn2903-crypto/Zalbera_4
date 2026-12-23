@@ -673,13 +673,33 @@ html{-webkit-tap-highlight-color:transparent}a,button,[data-go],.card,summary,la
 .zb-f small{display:block;font-size:12px;color:rgba(254,243,226,.45);margin-bottom:16px}
 .zb-f .co{width:100%;height:56px;border:0;border-radius:999px;background:linear-gradient(90deg,#D4621A,#F4AE52);color:#120b06;font:inherit;font-size:11px;letter-spacing:.32em;text-transform:uppercase;cursor:pointer}
 .zb-n{font-size:12.5px;color:#F4AE52;text-align:center;margin-top:12px;min-height:18px}
+
+/* mood picker: a small gold arch with an ink drawing of the key note */
+.maison .mood .m-arch{position:relative;flex:none;display:grid;place-items:center;width:46px;height:58px;border-radius:999px 999px 6px 6px;border:1px solid rgba(244,174,82,.28);background:radial-gradient(120% 90% at 50% 100%,rgba(212,98,26,0),rgba(212,98,26,0));transition:border-color .6s,background .8s,box-shadow .8s,transform .7s cubic-bezier(.16,1,.3,1)}
+.maison .mood .m-ink{display:block;width:78%;aspect-ratio:1;opacity:.45;transition:opacity .6s}
+.maison .mood .m-ink svg{width:100%;height:100%;overflow:visible}
+.maison .mood .m-ink path,.maison .mood .m-ink circle,.maison .mood .m-ink ellipse{fill:none;stroke:url(#zgd);stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round}
+.maison .mood .m-name{flex:1;text-align:left}
+.maison .mood .m-name em{font-style:normal}
+.maison .mood{justify-content:flex-start}
+.maison .mood.on .m-arch,.maison .mood:hover .m-arch{border-color:rgba(244,174,82,.75)}
+.maison .mood.on .m-arch{background:radial-gradient(120% 90% at 50% 100%,rgba(212,98,26,.38),rgba(212,98,26,0) 70%);box-shadow:0 0 28px -6px rgba(244,140,50,.55)}
+.maison .mood.on .m-ink,.maison .mood:hover .m-ink{opacity:1}
+.maison .m-hint{display:none}
+.maison .finder .wrap>*{min-width:0}
 @media(max-width:760px){
-.maison .moods{display:grid;grid-template-columns:1fr 1fr;margin-top:30px;border-top:0;gap:8px}
-.maison .mood{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;font-size:17px;line-height:1.15;min-height:68px}
-.maison .mood small{font-size:8.5px;letter-spacing:.2em}
-.maison .mood:hover{padding-left:14px}
-.maison .mood.on{padding-left:14px;border-color:rgba(244,174,82,.7);background:rgba(244,174,82,.08)}
-.maison .finder .match{margin-top:8px}
+.maison .moods{display:flex;flex-direction:row;gap:12px;margin:34px -20px 0;padding:6px 20px 4px;border-top:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 34px),transparent);mask:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 34px),transparent)}
+.maison .moods::-webkit-scrollbar{display:none}
+.maison .mood{flex:none;width:96px;flex-direction:column;align-items:center;gap:12px;padding:0;border:0;font-size:15.5px;line-height:1.15;scroll-snap-align:start;text-align:center}
+.maison .mood:hover,.maison .mood.on{padding-left:0}
+.maison .mood .m-arch{width:96px;height:124px;border-radius:999px 999px 8px 8px}
+.maison .mood .m-ink{width:74%}
+.maison .mood.on .m-arch{transform:translateY(-4px)}
+.maison .mood .m-name{text-align:center}
+.maison .mood .m-name em{display:block}
+.maison .mood small{display:none}
+.maison .m-hint{display:block;height:1px;margin:20px 0 4px;background:rgba(244,174,82,.16);position:relative;overflow:hidden}
+.maison .m-hint span{position:absolute;left:0;top:0;bottom:0;width:30%;max-width:100%;background:#F4AE52;transition:transform .3s}
 }
 </style>
 </head>
@@ -883,15 +903,16 @@ html{-webkit-tap-highlight-color:transparent}a,button,[data-go],.card,summary,la
       <div class="eyebrow" data-r>Find your scent</div>
       <h2 class="sec-title line-split" data-split>Tell us your<br><span class="gold-text">mood</span></h2>
       <div class="moods" id="moods">
-        <button class="mood on" data-mood="smoky" data-h>Smoky &amp; bold <small>Saffron · Leather</small></button>
-        <button class="mood" data-mood="regal" data-h>Warm &amp; spiced <small>Lavender · Tobacco</small></button>
-        <button class="mood" data-mood="romantic" data-h>Romantic &amp; velvety <small>Rose · Oud</small></button>
-        <button class="mood" data-mood="dark" data-h>Dark &amp; fruity <small>Blackcurrant · Rose</small></button>
-        <button class="mood" data-mood="daring" data-h>Daring &amp; sensual <small>Raspberry · Suede</small></button>
-        <button class="mood" data-mood="sweet" data-h>Playful &amp; sweet <small>Pineapple · Caramel</small></button>
-        <button class="mood" data-mood="fresh" data-h>Fresh &amp; sunny <small>Bergamot · Orange</small></button>
-        <button class="mood" data-mood="airy" data-h>Soft &amp; airy <small>Jasmine · Powder</small></button>
+        <button class="mood on" data-mood="smoky" data-art="saffron" data-h aria-pressed="true"><span class="m-arch"><i class="m-ink"></i></span><span class="m-name">Smoky <em>&amp; bold</em></span><small>Saffron · Leather</small></button>
+        <button class="mood" data-mood="regal" data-art="tobacco" data-h aria-pressed="false"><span class="m-arch"><i class="m-ink"></i></span><span class="m-name">Warm <em>&amp; spiced</em></span><small>Lavender · Tobacco</small></button>
+        <button class="mood" data-mood="romantic" data-art="rose" data-h aria-pressed="false"><span class="m-arch"><i class="m-ink"></i></span><span class="m-name">Romantic <em>&amp; velvety</em></span><small>Rose · Oud</small></button>
+        <button class="mood" data-mood="dark" data-art="blackcurrant" data-h aria-pressed="false"><span class="m-arch"><i class="m-ink"></i></span><span class="m-name">Dark <em>&amp; fruity</em></span><small>Blackcurrant · Rose</small></button>
+        <button class="mood" data-mood="daring" data-art="raspberry" data-h aria-pressed="false"><span class="m-arch"><i class="m-ink"></i></span><span class="m-name">Daring <em>&amp; sensual</em></span><small>Raspberry · Suede</small></button>
+        <button class="mood" data-mood="sweet" data-art="pineapple" data-h aria-pressed="false"><span class="m-arch"><i class="m-ink"></i></span><span class="m-name">Playful <em>&amp; sweet</em></span><small>Pineapple · Caramel</small></button>
+        <button class="mood" data-mood="fresh" data-art="orange" data-h aria-pressed="false"><span class="m-arch"><i class="m-ink"></i></span><span class="m-name">Fresh <em>&amp; sunny</em></span><small>Bergamot · Orange</small></button>
+        <button class="mood" data-mood="airy" data-art="jasmine" data-h aria-pressed="false"><span class="m-arch"><i class="m-ink"></i></span><span class="m-name">Soft <em>&amp; airy</em></span><small>Jasmine · Powder</small></button>
       </div>
+      <div class="m-hint" aria-hidden="true"><span></span></div>
     </div>
     <div class="match" data-r>
       <div class="match-img" id="mImg"><img src="img/prestige-king.jpg" alt=""></div>
@@ -1225,7 +1246,39 @@ function showPick(id,first){
   if(first){fill();return}
   mInfo.classList.add('out'); setTimeout(()=>{fill();mInfo.classList.remove('out')},420);
 }
-$('#moods').addEventListener('click',e=>{const b=e.target.closest('.mood');if(!b)return;$$('.mood').forEach(x=>x.classList.toggle('on',x===b));curMood=b.dataset.mood;showPick(MOODS[curMood][0])});
+$('#moods').addEventListener('click',e=>{const b=e.target.closest('.mood');if(!b)return;$$('.mood').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});curMood=b.dataset.mood;showPick(MOODS[curMood][0]);moodInk(b,true);
+  const row=$('#moods'); if(row.scrollWidth>row.clientWidth){const r=b.getBoundingClientRect(),R=row.getBoundingClientRect();if(r.left<R.left+20||r.right>R.right-34)row.scrollBy({left:r.left-R.left-(R.width-r.width)/2,behavior:'smooth'})}});
+/* ink drawings in the mood arches, drawn with the same slanted nib as the rest of the site */
+function moodInk(b,redraw){
+  const A=(window.ZAL_ART||{}).A; if(!A) return; const box=b.querySelector('.m-ink'); if(!box) return;
+  const NS='http://www.w3.org/2000/svg', NIB=-38*Math.PI/180, W={k:5.5,n:3.2,f:1.6};
+  let svg=box.querySelector('svg');
+  if(!svg){
+    svg=document.createElementNS(NS,'svg'); svg.setAttribute('viewBox','0 0 200 200'); svg.setAttribute('aria-hidden','true');
+    const mk=(t,v)=>{let e;if(t==='p'){e=document.createElementNS(NS,'path');e.setAttribute('d',v)}
+      else if(t==='c'){e=document.createElementNS(NS,'circle');e.setAttribute('cx',v[0]);e.setAttribute('cy',v[1]);e.setAttribute('r',v[2])}
+      else{e=document.createElementNS(NS,'ellipse');e.setAttribute('cx',v[0]);e.setAttribute('cy',v[1]);e.setAttribute('rx',v[2]);e.setAttribute('ry',v[3]);e.setAttribute('transform',`rotate(${v[4]} ${v[0]} ${v[1]})`)}return e};
+    (A[b.dataset.art]||A.amber).forEach(([w,t,v],si)=>{const g=document.createElementNS(NS,'g');g.setAttribute('class','st');g.setAttribute('filter','url(#zfx)');if(w==='f')g.setAttribute('opacity','.75');g.dataset.d=(si*.06).toFixed(2);
+      const ww=W[w],n=Math.ceil(ww/.8)+1;for(let i=0;i<n;i++){const o=(i/(n-1)-.5)*ww,h=document.createElementNS(NS,'g');h.setAttribute('transform',`translate(${(Math.cos(NIB)*o).toFixed(2)},${(Math.sin(NIB)*o).toFixed(2)})`);h.appendChild(mk(t,v));g.appendChild(h)}
+      svg.appendChild(g)});
+    box.appendChild(svg);
+    svg.querySelectorAll('g.st').forEach(g=>{const L=Math.ceil(g.querySelector('path,circle,ellipse').getTotalLength())+2;g.dataset.l=L;g.style.strokeDasharray=L;g.style.strokeDashoffset=0});
+  }
+  if(redraw&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const gs=[...svg.querySelectorAll('g.st')];
+    gs.forEach(g=>{g.style.transition='none';g.style.strokeDashoffset=g.dataset.l});
+    svg.getBoundingClientRect();
+    gs.forEach(g=>{g.style.transition=`stroke-dashoffset .9s cubic-bezier(.65,0,.35,1) ${g.dataset.d}s`;g.style.strokeDashoffset=0});
+  }
+}
+(function(){const row=$('#moods'),bar=$('.m-hint span');
+  const go=()=>$$('.mood').forEach(b=>moodInk(b,b.classList.contains('on')));
+  if(window.ZAL_ART) go(); else addEventListener('load',go);
+  /* draw the first one again when the section comes into view */
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();const b=$('.mood.on');b&&moodInk(b,true)}},{threshold:.3}).observe(row);
+  const prog=()=>{if(!bar)return;const m=row.scrollWidth-row.clientWidth;const w=m>0?row.clientWidth/row.scrollWidth:1;bar.style.width=(w*100)+'%';bar.style.transform=`translateX(${m>0?row.scrollLeft/m*(1/w-1)*100:0}%)`};
+  row.addEventListener('scroll',prog,{passive:true}); addEventListener('resize',prog); addEventListener('load',prog); prog(); setTimeout(prog,600);
+})();
 mInfo.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b)showPick(b.dataset.pick)});
 showPick('alfaro',true);
 
