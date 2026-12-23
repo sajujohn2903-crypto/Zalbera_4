@@ -224,8 +224,8 @@ body.ready .maison .reveal-up{opacity:1;transform:none;transition:opacity 1.4s v
 .maison .finder{padding:clamp(110px,14vw,180px) 0;background:var(--ink);position:relative;overflow:hidden}
 .maison .finder .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,120px);align-items:center}
 .maison .moods{display:flex;flex-direction:column;margin-top:44px;border-top:1px solid var(--line)}
-.maison .mood{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:clamp(24px,2.4vw,34px);color:rgba(254,243,226,.42);text-align:left;transition:color .5s,padding .6s var(--ease)}
-.maison .mood small{font-family:var(--sans);font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+.maison .mood{display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;padding:15px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:clamp(21px,2vw,28px);color:rgba(254,243,226,.42);text-align:left;transition:color .5s,padding .6s var(--ease)}
+.maison .mood small{flex:none;font-family:var(--sans);font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
 .maison .mood:hover{color:var(--cream);padding-left:12px}
 .maison .mood.on{color:var(--gold);padding-left:18px}
 .maison .mood.on small{color:var(--gold)}
@@ -673,6 +673,14 @@ html{-webkit-tap-highlight-color:transparent}a,button,[data-go],.card,summary,la
 .zb-f small{display:block;font-size:12px;color:rgba(254,243,226,.45);margin-bottom:16px}
 .zb-f .co{width:100%;height:56px;border:0;border-radius:999px;background:linear-gradient(90deg,#D4621A,#F4AE52);color:#120b06;font:inherit;font-size:11px;letter-spacing:.32em;text-transform:uppercase;cursor:pointer}
 .zb-n{font-size:12.5px;color:#F4AE52;text-align:center;margin-top:12px;min-height:18px}
+@media(max-width:760px){
+.maison .moods{display:grid;grid-template-columns:1fr 1fr;margin-top:30px;border-top:0;gap:8px}
+.maison .mood{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;font-size:17px;line-height:1.15;min-height:68px}
+.maison .mood small{font-size:8.5px;letter-spacing:.2em}
+.maison .mood:hover{padding-left:14px}
+.maison .mood.on{padding-left:14px;border-color:rgba(244,174,82,.7);background:rgba(244,174,82,.08)}
+.maison .finder .match{margin-top:8px}
+}
 </style>
 </head>
 <body>
@@ -875,10 +883,14 @@ html{-webkit-tap-highlight-color:transparent}a,button,[data-go],.card,summary,la
       <div class="eyebrow" data-r>Find your scent</div>
       <h2 class="sec-title line-split" data-split>Tell us your<br><span class="gold-text">mood</span></h2>
       <div class="moods" id="moods">
-        <button class="mood on" data-mood="smoky" data-h>Warm &amp; smoky <small>Leather · Oud</small></button>
-        <button class="mood" data-mood="floral" data-h>Dark &amp; floral <small>Rose · Saffron</small></button>
-        <button class="mood" data-mood="fresh" data-h>Bright &amp; fresh <small>Citrus · Woods</small></button>
-        <button class="mood" data-mood="sweet" data-h>Sweet &amp; golden <small>Vanilla · Caramel</small></button>
+        <button class="mood on" data-mood="smoky" data-h>Smoky &amp; bold <small>Saffron · Leather</small></button>
+        <button class="mood" data-mood="regal" data-h>Warm &amp; spiced <small>Lavender · Tobacco</small></button>
+        <button class="mood" data-mood="romantic" data-h>Romantic &amp; velvety <small>Rose · Oud</small></button>
+        <button class="mood" data-mood="dark" data-h>Dark &amp; fruity <small>Blackcurrant · Rose</small></button>
+        <button class="mood" data-mood="daring" data-h>Daring &amp; sensual <small>Raspberry · Suede</small></button>
+        <button class="mood" data-mood="sweet" data-h>Playful &amp; sweet <small>Pineapple · Caramel</small></button>
+        <button class="mood" data-mood="fresh" data-h>Fresh &amp; sunny <small>Bergamot · Orange</small></button>
+        <button class="mood" data-mood="airy" data-h>Soft &amp; airy <small>Jasmine · Powder</small></button>
       </div>
     </div>
     <div class="match" data-r>
@@ -1201,7 +1213,7 @@ $$('.note').forEach(n=>{
 $('#notesRow').addEventListener('mouseleave',()=>{ $$('.note').forEach(x=>x.classList.remove('act')); sigTint.style.background=''; });
 
 /* ---------- finder: the match lights up in its own colour ---------- */
-const MOODS={smoky:['alfaro','prestige-king','tesoro-leather'],floral:['oud-rosara','hudsaro','rose-mystique'],fresh:['zenvora','rose-mystique'],sweet:['rubelle','prestige-king']};
+const MOODS={smoky:['alfaro'],regal:['prestige-king'],romantic:['oud-rosara'],dark:['hudsaro'],daring:['tesoro-leather'],sweet:['rubelle'],fresh:['zenvora'],airy:['rose-mystique']};
 const finder=$('#finder'),mImg=$('#mImg'),mInfo=$('#mInfo'); let curMood='smoky';
 function showPick(id,first){
   const p=P.find(x=>x.id===id);
