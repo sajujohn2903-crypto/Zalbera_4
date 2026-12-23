@@ -675,7 +675,7 @@ html{-webkit-tap-highlight-color:transparent}a,button,[data-go],.card,summary,la
 .zb-n{font-size:12.5px;color:#F4AE52;text-align:center;margin-top:12px;min-height:18px}
 
 /* mood picker: a small gold arch with an ink drawing of the key note */
-.maison .mood .m-arch{position:relative;flex:none;display:grid;place-items:center;width:46px;height:58px;border-radius:999px 999px 6px 6px;border:1px solid rgba(244,174,82,.28);background:radial-gradient(120% 90% at 50% 100%,rgba(212,98,26,0),rgba(212,98,26,0));transition:border-color .6s,background .8s,box-shadow .8s,transform .7s cubic-bezier(.16,1,.3,1)}
+.maison .mood .m-arch{position:relative;flex:none;display:grid;place-items:center;width:46px;height:58px;border-radius:999px 999px 6px 6px;border:1px solid rgba(244,174,82,.28);background:radial-gradient(120% 90% at 50% 100%,rgba(212,98,26,0),rgba(212,98,26,0));transition:border-color .6s,background .8s,transform .7s cubic-bezier(.16,1,.3,1)}
 .maison .mood .m-ink{display:block;width:78%;aspect-ratio:1;opacity:.45;transition:opacity .6s}
 .maison .mood .m-ink svg{width:100%;height:100%;overflow:visible}
 .maison .mood .m-ink path,.maison .mood .m-ink circle,.maison .mood .m-ink ellipse{fill:none;stroke:url(#zgd);stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round}
@@ -683,12 +683,15 @@ html{-webkit-tap-highlight-color:transparent}a,button,[data-go],.card,summary,la
 .maison .mood .m-name em{font-style:normal}
 .maison .mood{justify-content:flex-start}
 .maison .mood.on .m-arch,.maison .mood:hover .m-arch{border-color:rgba(244,174,82,.75)}
-.maison .mood.on .m-arch{background:radial-gradient(120% 90% at 50% 100%,rgba(212,98,26,.38),rgba(212,98,26,0) 70%);box-shadow:0 0 28px -6px rgba(244,140,50,.55)}
+.maison .mood.on .m-arch{background:radial-gradient(120% 90% at 50% 100%,rgba(212,98,26,.38),rgba(212,98,26,0) 70%)}
+.maison .mood .m-arch::before{content:'';position:absolute;inset:-14px -14px -10px;border-radius:999px 999px 20px 20px;background:radial-gradient(closest-side,rgba(244,140,50,.32),rgba(244,140,50,0));opacity:0;transition:opacity .8s;pointer-events:none;z-index:-1}
+.maison .mood.on .m-arch::before{opacity:1}
+.maison .mood .m-arch{isolation:isolate}
 .maison .mood.on .m-ink,.maison .mood:hover .m-ink{opacity:1}
 .maison .m-hint{display:none}
 .maison .finder .wrap>*{min-width:0}
 @media(max-width:760px){
-.maison .moods{display:flex;flex-direction:row;gap:12px;margin:34px -20px 0;padding:6px 20px 4px;border-top:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 34px),transparent);mask:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 34px),transparent)}
+.maison .moods{display:flex;flex-direction:row;gap:12px;margin:22px -20px 0;padding:20px 20px 6px;border-top:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 34px),transparent);mask:linear-gradient(90deg,transparent,#000 20px,#000 calc(100% - 34px),transparent)}
 .maison .moods::-webkit-scrollbar{display:none}
 .maison .mood{flex:none;width:96px;flex-direction:column;align-items:center;gap:12px;padding:0;border:0;font-size:15.5px;line-height:1.15;scroll-snap-align:start;text-align:center}
 .maison .mood:hover,.maison .mood.on{padding-left:0}
