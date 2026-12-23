@@ -641,6 +641,8 @@ main.z1{overflow:visible;display:block}
 .pt-fly img.to{opacity:0;transition:opacity .55s ease}
 .pt-fly.swap img.to{opacity:1}
 [data-off] .gold-text,[data-off] .mq-track,[data-off] .hub,[data-off] .halo,[data-off] .shine,[data-off] .bottle-in,[data-off] .hero-glow,[data-off] svg.ring,[data-off] .scroll-cue::after,.promo[data-off] b{animation-play-state:paused!important}
+html{-webkit-tap-highlight-color:transparent}a,button,[data-go],.card,summary,label{-webkit-tap-highlight-color:transparent}
+.pt-src{visibility:hidden!important}
 </style>
 </head>
 <body>
@@ -1307,7 +1309,7 @@ addEventListener('scroll',fwake,{passive:true}); addEventListener('resize',fwake
   const cache={}, pre=src=>{if(!cache[src]){const i=new Image();i.decoding='async';i.src=src;cache[src]=i}return cache[src]};
   let going=false, run=0, timers=[];
   const later=(fn,ms)=>{const id=run;timers.push(setTimeout(()=>{if(going&&id===run&&document.visibilityState!=='hidden')fn()},ms))};
-  const cancel=()=>{going=false;run++;timers.forEach(clearTimeout);timers=[];document.querySelectorAll('.pt-veil,.pt-fly').forEach(n=>n.remove())};
+  const cancel=()=>{going=false;run++;timers.forEach(clearTimeout);timers=[];document.querySelectorAll('.pt-veil,.pt-fly').forEach(n=>n.remove());document.querySelectorAll('.pt-src').forEach(n=>n.classList.remove('pt-src'))};
   window.zGo=(url,from)=>{
     if(going) return; going=true;
     const id=(url.split('#')[1]||'').trim(), target=id?first(id):'';
@@ -1326,6 +1328,8 @@ addEventListener('scroll',fwake,{passive:true}); addEventListener('resize',fwake
       const b=new Image(); b.src=target; b.className='to'; fly.appendChild(b);
       if(!img||!img.naturalWidth) fly.style.opacity='0';
       document.body.appendChild(fly);
+      /* the card's own photo hides while its copy flies, so no box is left behind it */
+      if(img&&img.naturalWidth){const src=img.closest('.card-img,.match-img,.sig-frame,picture')||img;requestAnimationFrame(()=>src.classList.add('pt-src'))}
       const tone=im=>{try{const c=document.createElement('canvas');c.width=c.height=1;const x=c.getContext('2d');x.drawImage(im,0,0,1,1);const d=x.getImageData(0,0,1,1).data;return `rgb(${d[0]},${d[1]},${d[2]})`}catch(e){return ''}};
       const save=()=>{try{sessionStorage.setItem('zal-pt',JSON.stringify({src:target,c:want.naturalWidth?tone(want):''}))}catch(e){}};
       save(); ready.then(save);
