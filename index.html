@@ -44,8 +44,8 @@ body.locked{overflow:hidden}
 @keyframes sheen{to{background-position:-200% 0}}
 .maison .eyebrow{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
 .maison .wrap{width:min(1320px,100% - 64px);margin:0 auto}
-.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
-@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{background-position:0 0}20%{background-position:-37px 23px}40%{background-position:29px -41px}60%{background-position:-53px 17px}80%{background-position:43px 31px}100%{background-position:0 0}}
 .maison #loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--ink);transition:clip-path 1.3s var(--ease2)}
 .maison #loader.out{clip-path:inset(0 0 100% 0)}
 .maison .ld-in{display:flex;flex-direction:column;align-items:center;gap:26px}
@@ -186,7 +186,7 @@ body.ready .maison .reveal-up{opacity:1;transform:none;transition:opacity 1.4s v
 .maison .card:hover .card-img img{transform:scale(1.1)}
 .maison .card:hover .card-img::after{opacity:1;transform:none}
 .maison .card-notes{position:absolute;z-index:3;left:22px;right:22px;bottom:22px;display:flex;flex-wrap:wrap;gap:6px}
-.maison .card-notes span{font-size:9px;letter-spacing:.24em;text-transform:uppercase;padding:6px 10px;border-radius:99px;background:rgba(10,6,4,.55);border:1px solid rgba(244,174,82,.3);backdrop-filter:blur(6px);opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.maison .card-notes span{font-size:9px;letter-spacing:.24em;text-transform:uppercase;padding:6px 10px;border-radius:99px;background:rgba(10,6,4,.78);border:1px solid rgba(244,174,82,.3);opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .maison .card:hover .card-notes span{opacity:1;transform:none}
 .maison .card:hover .card-notes span:nth-child(2){transition-delay:.05s}
 .maison .card:hover .card-notes span:nth-child(3){transition-delay:.1s}
@@ -425,7 +425,8 @@ body.loaded .z1 .hero-bg.ri{transition-duration:2.4s}
 .z1 .diagram{position:relative;margin-top:70px;min-height:640px}
 .z1 .d-bottle{position:absolute;left:2%;top:0;height:640px;aspect-ratio:380/830;z-index:2}
 .z1 .wire{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 6px rgba(244,174,82,.35))}
-.z1 .wire .lines path{fill:none;stroke:#F4AE52;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dashoffset 1.1s var(--ease2);transition-delay:calc(var(--d) * .45)}
+.z1 .wire .lines path{fill:none;stroke:#F4AE52;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.z1 .lines>g{transition:stroke-dashoffset 1.1s var(--ease2);transition-delay:calc(var(--d,0s) * .45)}
 .z1 .wire .lines path.k{stroke-width:1.9;stroke:#ffc977}
 .z1 .wire .lines path.f{opacity:.55;stroke-width:1;transition-duration:.8s}
 .z1 .wire .guides line{stroke:rgba(244,174,82,.18);stroke-width:.8;stroke-dasharray:3 5;opacity:0;transition:opacity .7s}
@@ -435,10 +436,10 @@ body.loaded .z1 .hero-bg.ri{transition-duration:2.4s}
 .z1 .wire .lines path,.z1 .wire .lines path.k,.z1 .wire .lines path.f{stroke-width:.85;stroke-linecap:butt}
 .z1 .wire .lines .f path{opacity:.6}
 .z1 .wire .lines{filter:url(#ink)}
-.z1 #wire.in .lines path{stroke-dashoffset:0!important}
+.z1 #wire.in .lines>g{stroke-dashoffset:0!important}
 .z1 #wire.in .guides line,.z1 #wire.in .dims text{opacity:1}
 .z1 #wire.in .lbl-mark{opacity:.9}
-.z1 #wire.in .wire{animation:wglow 5s 1.4s ease-in-out infinite}
+.z1 #wire.in .wire{filter:drop-shadow(0 0 8px rgba(244,174,82,.32));transition:filter 1.4s 1.2s}
 @keyframes wglow{50%{filter:drop-shadow(0 0 12px rgba(244,174,82,.6))}}
 .z1 .d-glow{position:absolute;left:0;top:10%;width:520px;height:520px;background:radial-gradient(closest-side,rgba(244,140,50,.45),transparent 70%);filter:blur(10px);pointer-events:none}
 .z1 .notes{position:relative;z-index:3;margin-left:30%;padding-top:30px;display:flex;flex-direction:column;gap:56px}
@@ -596,7 +597,7 @@ main.z1{overflow:visible;display:block}
 @keyframes zspark{0%{transform:scale(0);opacity:1}30%{transform:scale(1.25);opacity:1}100%{transform:scale(.6);opacity:0}}
 .z1 .dot.inkd{overflow:visible;border-radius:0;box-shadow:none;transform:none;opacity:1;width:104px;height:104px}
 .z1 .dot.inkd svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 6px rgba(244,174,82,.4))}
-.z1 .dot.inkd path,.z1 .dot.inkd circle,.z1 .dot.inkd ellipse{fill:none;stroke:url(#zgd);stroke-linejoin:round;stroke-width:.85}
+.z1 .dot.inkd path,.z1 .dot.inkd circle,.z1 .dot.inkd ellipse{fill:none;stroke:url(#zgd);stroke-linejoin:round;stroke-width:1.05}
 .z1 .n:hover .dot.inkd{box-shadow:none}
 @media (max-width:760px){.z1 .dot.inkd{width:84px;height:84px}}
 /* ---- story diagram: a hub with curving threads to the bottle and three spread-out notes ---- */
@@ -639,6 +640,7 @@ main.z1{overflow:visible;display:block}
 .pt-fly img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pt-fly img.to{opacity:0;transition:opacity .55s ease}
 .pt-fly.swap img.to{opacity:1}
+[data-off] .gold-text,[data-off] .mq-track,[data-off] .hub,[data-off] .halo,[data-off] .shine,[data-off] .bottle-in,[data-off] .hero-glow,[data-off] svg.ring,[data-off] .scroll-cue::after,.promo[data-off] b{animation-play-state:paused!important}
 </style>
 </head>
 <body>
@@ -997,17 +999,18 @@ nRows.forEach(n=>nio.observe(n));
 const wire=$('#wire');
 /* calligraphy brush: copy each line along a slanted nib so it swells thick and thin */
 {const NIB=-38*Math.PI/180, W={k:11,n:5.5,f:2.2}, NS='http://www.w3.org/2000/svg';
- $$('.lines path',wire).forEach(p=>{const kind=p.classList.contains('k')?'k':p.classList.contains('f')?'f':'n',w=W[kind],n=Math.ceil(w/0.45)+1;
+ $$('.lines path',wire).forEach(p=>{const kind=p.classList.contains('k')?'k':p.classList.contains('f')?'f':'n',w=W[kind],n=Math.ceil(w/0.9)+1;
   const g=document.createElementNS(NS,'g');g.setAttribute('class',kind);
+  const L=Math.ceil(p.getTotalLength())+2, d=p.style.getPropertyValue('--d');
+  if(d) g.style.setProperty('--d',d); g.style.strokeDasharray=L; g.style.strokeDashoffset=L; p.removeAttribute('style');
   for(let i=0;i<n;i++){const t=(i/(n-1)-.5)*w,c=p.cloneNode();c.setAttribute('transform','translate('+(Math.cos(NIB)*t).toFixed(2)+','+(Math.sin(NIB)*t).toFixed(2)+')');g.appendChild(c)}
   p.replaceWith(g)});}
-$$('.lines path',wire).forEach(p=>{const L=Math.ceil(p.getTotalLength())+2;p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
 const wOn=()=>wire.classList.add('in');
 /* the bottle now starts together with the first note's line (see the notes above) */
 
 /* header */
 const hdr=$('#hdr');
-addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>30),{passive:true});
+{let st=null;const hs=()=>{const v=scrollY>30;if(v!==st){st=v;hdr.classList.toggle('solid',v)}};addEventListener('scroll',hs,{passive:true});hs()}
 $('#burger').onclick=()=>document.body.classList.toggle('menu');
 $$('#mnav a').forEach(a=>a.onclick=()=>document.body.classList.remove('menu'));
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href');if(id==='#')return;e.preventDefault();const t=id==='#top'?document.body:$(id);t&&scrollTo({top:id==='#top'?0:t.getBoundingClientRect().top+scrollY-60,behavior:'smooth'})});
@@ -1047,6 +1050,12 @@ $('#code').onclick=()=>{navigator.clipboard?navigator.clipboard.writeText('WELCO
   if(v==='d'){const evs=['pointerdown','keydown','wheel','scroll'],u=()=>{kick();if(playing)evs.forEach(n=>removeEventListener(n,u,true))};evs.forEach(n=>addEventListener(n,u,{capture:true,passive:true}))}
   /* phone that loaded the video but never started it */
   if(v==='m') setTimeout(()=>{if(!playing&&!looped&&intro.readyState>=2)frames()},3500);
+  /* stop decoding the hero while it is scrolled away */
+  let heroVis=true; window.__heroVis=()=>heroVis;
+  new IntersectionObserver(es=>{heroVis=es[0].isIntersecting;
+    if(fellBack) return; const cur=looped?loop:intro;
+    if(!heroVis) cur.pause(); else if(playing||looped) play(cur).catch(()=>{});
+  },{threshold:0}).observe(hero);
 
   function frames(){
     if(fellBack) return; fellBack=true;
@@ -1062,10 +1071,12 @@ $('#code').onclick=()=>{navigator.clipboard?navigator.clipboard.writeText('WELCO
     /* the timeline: intro frames, then the loop frames, forever */
     const seq=i=>i<A.n?fa[i]:fb[(i-A.n)%B.n];
     let pos=0, acc=0, last=0;
+    let drawn=-1;
     const tick=now=>{
+      if(window.__heroVis&&!window.__heroVis()){last=0;requestAnimationFrame(tick);return}
       const dt=Math.min((now-(last||now))/1000,0.1); last=now; acc+=dt;
       while(acc>=1/FPS){ if(seq(pos+1).ok){pos++;acc-=1/FPS}else{acc=0;break} } /* hold, never skip, if a frame isn't in yet */
-      const f=seq(pos); if(f.ok){ctx.drawImage(f.img,0,0,1080,1920); if(!shown){shown=true;bg.appendChild(cv);intro.style.visibility=loop.style.visibility='hidden';intro.pause()}}
+      const f=seq(pos); if(f.ok&&pos!==drawn){drawn=pos;ctx.drawImage(f.img,0,0,1080,1920); if(!shown){shown=true;bg.appendChild(cv);intro.style.visibility=loop.style.visibility='hidden';intro.pause()}}
       requestAnimationFrame(tick);
     };
     /* start once the first 3 seconds are in, so it plays straight through */
@@ -1080,14 +1091,14 @@ const fine=matchMedia('(hover:hover) and (min-width:901px)').matches;
 const isMob=()=>innerWidth<=760;
 
 const P=[
- {id:'oud-rosara',name:'Oud Rosara',prof:'Floral · Oud · Woody',notes:['Rose','Oud','Sandalwood','Amber'],about:'A dark, velvety rose wrapped in smoked oud, warmed by sandalwood and amber.',tint:'#7b4546',glow:'rgba(164,70,74,.42)'},
- {id:'alfaro',name:'Alfaro',prof:'Smoky · Leathery · Woody',notes:['Saffron','Leather','Amber','Oud'],about:'Bold leather with warm saffron and smoky woods.',tint:'#524941',glow:'rgba(199,67,32,.42)'},
- {id:'prestige-king',name:'Prestige King',prof:'Aromatic · Spicy · Ambery',notes:['Lavender','Cardamom','Tobacco','Amber'],about:'Fresh lavender onto cardamom and cinnamon, deepening into sweet tobacco, vanilla and amber.',tint:'#1d0c06',glow:'rgba(185,134,47,.4)'},
- {id:'hudsaro',name:'Hudsaro',prof:'Fruity · Spicy · Ambery',notes:['Blackcurrant','Saffron','Rose','Patchouli'],about:'Juicy blackcurrant meets warm saffron and an elegant rose heart, finished in amber and patchouli.',tint:'#5e3f43',glow:'rgba(142,61,90,.42)'},
- {id:'tesoro-leather',name:'Tesoro Leather',prof:'Leathery · Fruity · Spicy',notes:['Raspberry','Saffron','Leather','Suede'],about:'Rich leather and soft suede with tart raspberry, incense and warm woods.',tint:'#6e4843',glow:'rgba(153,85,45,.45)'},
- {id:'rubelle',name:'Rubelle',prof:'Fruity · Sweet · Woody',notes:['Mandarin','Pineapple','Vanilla','Caramel'],about:'Juicy mandarin, pineapple and apple melting into creamy vanilla and golden caramel.',tint:'#49240b',glow:'rgba(230,162,26,.4)'},
- {id:'zenvora',name:'Zenvora',prof:'Citrus · Woody · Musky',notes:['Bergamot','Orange','Sandalwood','Musk'],about:'Sparkling bergamot and sun-ripe orange settle into creamy sandalwood and clean musk.',tint:'#b1875f',glow:'rgba(224,176,98,.38)'},
- {id:'rose-mystique',name:'Rose Mystique',prof:'Floral · Powdery · Musk',notes:['Jasmine','Lily','Vanilla','Sandalwood'],about:'Airy jasmine and lily over powdery vanilla, settling into a smooth woody musk.',tint:'#ab8979',glow:'rgba(201,143,138,.4)'},
+ {id:'oud-rosara',name:'Oud Rosara',prof:'Floral · Oud · Woody',notes:['Rose', 'Oud', 'Sandalwood', 'Amber', 'Musk'],about:'Rich rose with warm oud and soft musk.',tint:'#7b4546',glow:'rgba(164,70,74,.42)'},
+ {id:'alfaro',name:'Alfaro',prof:'Smoky · Leathery · Woody',notes:['Saffron', 'Leather', 'Amber', 'Oud'],about:'Bold leather with warm saffron and smoky woods.',tint:'#524941',glow:'rgba(199,67,32,.42)'},
+ {id:'prestige-king',name:'Prestige King',prof:'Aromatic · Spicy · Ambery',notes:['Lavender', 'Cardamom', 'Cinnamon', 'Tobacco', 'Vanilla', 'Amber'],about:'Aromatic freshness with warm spices and sweet tobacco.',tint:'#1d0c06',glow:'rgba(185,134,47,.4)'},
+ {id:'hudsaro',name:'Hudsaro',prof:'Fruity · Spicy · Floral · Ambery Woody',notes:['Blackcurrant', 'Saffron', 'Rose', 'Amber', 'Patchouli'],about:'Rich blackcurrant with warm saffron, an elegant rose heart and a smooth amber-patchouli finish.',tint:'#5e3f43',glow:'rgba(142,61,90,.42)'},
+ {id:'tesoro-leather',name:'Tesoro Leather',prof:'Leathery · Fruity · Spicy',notes:['Raspberry', 'Saffron', 'Thyme', 'Olibanum', 'Night-Blooming Jasmine', 'Leather', 'Black Suede', 'Amberwood'],about:'Rich leather and soft suede with tart raspberry, incense and warm woods.',tint:'#6e4843',glow:'rgba(153,85,45,.45)'},
+ {id:'rubelle',name:'Rubelle',prof:'Fruity · Sweet · Woody',notes:['Mandarin', 'Pineapple', 'Apple', 'Vanilla', 'Caramel'],about:'Juicy fruits with creamy vanilla and caramel.',tint:'#49240b',glow:'rgba(230,162,26,.4)'},
+ {id:'zenvora',name:'Zenvora',prof:'Citrus · Woody · Musky',notes:['Bergamot', 'Orange', 'Sandalwood', 'Vanilla', 'Musk'],about:'Bright citrus with creamy woods and gentle sweetness.',tint:'#b1875f',glow:'rgba(224,176,98,.38)'},
+ {id:'rose-mystique',name:'Rose Mystique',prof:'Floral · Powdery · Woody Musk',notes:['Sicilian Orange', 'Jasmine', 'Lily', 'Apple', 'Powdery Accord', 'Vanilla Bean', 'Sea Notes', 'Musk', 'Cashmeran', 'Sandalwood', 'Ambroxan'],about:'Airy florals with powdery vanilla and a smooth woody-musky finish.',tint:'#ab8979',glow:'rgba(201,143,138,.4)'},
 ];
 const img=p=>'img/'+p.id+'.jpg';
 
@@ -1096,7 +1107,7 @@ const track=$('#track');
 track.innerHTML=P.map((p,i)=>`
  <article class="card" style="--tint:${p.tint}" data-cursor="view" data-go="${p.id}">
   <div class="card-img"><img src="${img(p)}" alt="Zalbera ${p.name} eau de parfum" loading="lazy">
-   <div class="card-notes">${p.notes.map(n=>`<span>${n}</span>`).join('')}</div></div>
+   <div class="card-notes">${p.notes.slice(0,5).map(n=>`<span>${n}</span>`).join('')}${p.notes.length>5?`<span>+${p.notes.length-5}</span>`:''}</div></div>
   <div class="card-info"><div><div class="no">${String(i+1).padStart(2,'0')} · Eau de parfum</div><h3>${p.name}</h3><p>${p.prof}</p></div></div>
  </article>`).join('')+`
  <div class="card end"><div class="end-in"><div class="eyebrow" style="margin:0">Can't choose?</div><div class="serif">Let your mood decide.</div><a href="#finder" class="btn btn-ghost" data-h><span class="lbl">Find your scent</span></a></div></div>`;
@@ -1121,7 +1132,8 @@ $$('.maison [data-r],.maison [data-split]').forEach(el=>io.observe(el));
 if(fine){
   const c=$('.cur'),r=$('.cur-ring'); let mx=-100,my=-100,rx=-100,ry=-100;
   addEventListener('mousemove',e=>{document.body.classList.add('moved');mx=e.clientX;my=e.clientY;c.style.transform=`translate3d(${mx}px,${my}px,0)`});
-  (function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;r.style.transform=`translate3d(${rx}px,${ry}px,0)`;requestAnimationFrame(loop)})();
+  let cq=0;const loop=()=>{rx+=(mx-rx)*.16;ry+=(my-ry)*.16;r.style.transform=`translate3d(${rx}px,${ry}px,0)`;cq=(Math.abs(mx-rx)+Math.abs(my-ry)>.3)?requestAnimationFrame(loop):0};
+  addEventListener('mousemove',()=>{if(!cq)cq=requestAnimationFrame(loop)},{passive:true});
   document.addEventListener('mouseover',e=>{
     const v=e.target.closest('[data-cursor="view"]'), h=e.target.closest('[data-h],button,a,input');
     r.classList.toggle('view',!!v); r.classList.toggle('hover',!v&&!!h);
@@ -1205,9 +1217,10 @@ function frame(){
     const pf=(sr.top+sr.height/2-vh/2)/vh;
     sigImg.style.transform=`translate3d(0,${pf*-60}px,0) scale(${1.12-f*.08})`;
   }
-  requestAnimationFrame(frame);
+  fq=0;
 }
-requestAnimationFrame(frame);
+let fq=0; const fwake=()=>{if(!fq)fq=requestAnimationFrame(frame)};
+addEventListener('scroll',fwake,{passive:true}); addEventListener('resize',fwake); fwake();
 })();
 </script>
 
@@ -1267,12 +1280,21 @@ requestAnimationFrame(frame);
     if(on.length===2){ el.style.borderImage=lineSVG(col,seed,vert)+' '+(vert?'0 12 0 12':'12 0 12 0')+' / '+(vert?'0 3px 0 3px':'3px 0 3px 0')+' / '+(vert?'0 1px':'1px 0')+' stretch'; return; }
     el.style.borderImage=lineSVG(col,seed,vert)+' '+sl[sd]+' / '+wd[sd]+' / '+os[sd]+' stretch';
   };
-  let q=null;
-  const run=()=>{q=null;document.querySelectorAll('body *').forEach(apply)};
+  /* only the elements that changed are looked at again, never the whole page on every class change */
+  let q=null, all=false; const dirty=new Set();
+  const run=()=>{q=null;
+    if(all){all=false;dirty.clear();document.querySelectorAll('body *').forEach(apply);return}
+    dirty.forEach(n=>{if(!n.isConnected)return;apply(n);n.querySelectorAll&&n.querySelectorAll('*').forEach(apply)});dirty.clear()};
   const later=()=>{if(!q)q=requestAnimationFrame(run)};
+  const full=()=>{all=true;later()};
   if(document.readyState==='loading') addEventListener('DOMContentLoaded',run); else run();
-  addEventListener('load',later); addEventListener('resize',later);
-  new MutationObserver(later).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  let rt; addEventListener('load',full); addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(full,200)});
+  const skip=n=>n===document.body||n===document.documentElement||n.closest&&n.closest('svg,.hero,.cur,.cur-ring');
+  new MutationObserver(ms=>{for(const m of ms){
+      if(m.type==='childList'){m.addedNodes.forEach(n=>{if(n.nodeType===1&&!skip(n))dirty.add(n)})}
+      else if(m.target.nodeType===1&&!skip(m.target)&&m.target.childElementCount<40)dirty.add(m.target)}
+    if(dirty.size)later()})
+    .observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 })();
 </script>
 <script>
@@ -1521,14 +1543,19 @@ window.ZAL_ART=(function(){
   document.querySelectorAll('.z1 .dot.inkd').forEach(box=>{
     const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 200 200');
     (A[box.dataset.art]||A.amber).forEach(([w,t,v],si)=>{const g=document.createElementNS(NS,'g');g.setAttribute('filter','url(#zfx)');if(w==='f')g.setAttribute('opacity','.75');
-      const ww=W[w],n=Math.ceil(ww/.45)+1;for(let i=0;i<n;i++){const o=(i/(n-1)-.5)*ww,h=document.createElementNS(NS,'g');
-        h.setAttribute('transform',`translate(${(Math.cos(NIB)*o).toFixed(2)},${(Math.sin(NIB)*o).toFixed(2)})`);const e=mk(t,v);e.dataset.d=(si*.08).toFixed(2);h.appendChild(e);g.appendChild(h)}
-      svg.appendChild(g)});
+      const ww=W[w],n=Math.ceil(ww/.7)+1;for(let i=0;i<n;i++){const o=(i/(n-1)-.5)*ww,h=document.createElementNS(NS,'g');
+        h.setAttribute('transform',`translate(${(Math.cos(NIB)*o).toFixed(2)},${(Math.sin(NIB)*o).toFixed(2)})`);const e=mk(t,v);h.appendChild(e);g.appendChild(h)}
+      g.dataset.d=(si*.08).toFixed(2); g.setAttribute('class','st'); svg.appendChild(g)});
     box.appendChild(svg);
-    svg.querySelectorAll('path,circle,ellipse').forEach(e=>{const L=Math.ceil(e.getTotalLength())+2;e.style.strokeDasharray=L;e.style.strokeDashoffset=still?0:L});
+    svg.querySelectorAll('g.st').forEach(g=>{const e=g.querySelector('path,circle,ellipse'),L=Math.ceil(e.getTotalLength())+2;g.style.strokeDasharray=L;g.style.strokeDashoffset=still?0:L});
   });
-  window.zDraw=svg=>svg.querySelectorAll('path,circle,ellipse').forEach(e=>{e.style.transition=`stroke-dashoffset 1s cubic-bezier(.65,0,.35,1) ${e.dataset.d||0}s`;e.style.strokeDashoffset=0});
+  window.zDraw=svg=>svg.querySelectorAll('g.st').forEach(e=>{e.style.transition=`stroke-dashoffset 1s cubic-bezier(.65,0,.35,1) ${e.dataset.d||0}s`;e.style.strokeDashoffset=0});
 })();
+</script>
+<script>
+/* looping animations only run in the part of the page you can see */
+(function(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.removeAttribute('data-off');else e.target.setAttribute('data-off','')}),{rootMargin:'120px 0px'});
+document.querySelectorAll('body>section,main>section,.promo,section.hero,section.story,section.coll,section.finder,section.sig,section.circle,footer').forEach(el=>io.observe(el));})();
 </script>
 </body>
 </html>

@@ -223,7 +223,7 @@ img{display:block;max-width:100%}
 .card:hover .card-img img{transform:scale(1.1)}
 .card:hover .card-img::after{opacity:1;transform:none}
 .card-notes{position:absolute;z-index:3;left:22px;right:22px;bottom:22px;display:flex;flex-wrap:wrap;gap:6px}
-.card-notes span{font-size:9px;letter-spacing:.24em;text-transform:uppercase;padding:6px 10px;border-radius:99px;background:rgba(10,6,4,.55);border:1px solid rgba(244,174,82,.3);backdrop-filter:blur(6px);opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.card-notes span{font-size:9px;letter-spacing:.24em;text-transform:uppercase;padding:6px 10px;border-radius:99px;background:rgba(10,6,4,.78);border:1px solid rgba(244,174,82,.3);opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .card:hover .card-notes span{opacity:1;transform:none}
 .card:hover .card-notes span:nth-child(2){transition-delay:.05s}.card:hover .card-notes span:nth-child(3){transition-delay:.1s}.card:hover .card-notes span:nth-child(4){transition-delay:.15s}
 .card-info{display:flex;justify-content:space-between;align-items:flex-start;padding-top:clamp(12px,2vh,22px);gap:12px}
@@ -1101,7 +1101,7 @@ const P=[
  {id:'prestige-king',name:'Prestige King',prof:['Aromatic','Spicy','Ambery'],t:['Lavender','Cardamom'],h:['Cinnamon','Tobacco'],b:['Vanilla','Amber'],scent:'Aromatic freshness with warm spices and sweet tobacco.',about:'Fresh lavender opens onto cardamom and cinnamon, deepening into sweet tobacco, vanilla and amber. Confident, warm and made to be noticed.',when:['Evening','Autumn · Winter'],glow:'rgba(180,90,30,.3)'},
  {id:'oud-rosara',name:'Oud Rosara',prof:['Floral','Oud','Woody'],t:['Rose'],h:['Oud','Sandalwood'],b:['Amber','Musk'],scent:'Rich rose with warm oud and soft musk.',about:'A dark, velvety rose wrapped in smoked oud. Sandalwood and amber warm the heart, and soft musk leaves a trail that lingers long into the night.',when:['Evening','All seasons'],glow:'rgba(160,60,70,.3)'},
  {id:'tesoro-leather',name:'Tesoro Leather',prof:['Leathery','Fruity','Spicy'],t:['Raspberry','Saffron','Thyme'],h:['Olibanum','Night-Blooming Jasmine'],b:['Leather','Black Suede','Amberwood'],scent:'Rich leather and soft suede with tart raspberry, incense and warm woods.',about:'Tart raspberry and saffron spark over thyme and incense. Night-blooming jasmine softens the heart, before rich leather, black suede and amberwood take over.',when:['Evening','Autumn · Winter'],glow:'rgba(150,60,60,.3)'},
- {id:'hudsaro',name:'Hudsaro',prof:['Fruity','Spicy','Floral'],t:['Blackcurrant','Saffron'],h:['Rose'],b:['Amber','Patchouli'],scent:'Rich blackcurrant with warm saffron, an elegant rose heart and a smooth amber-patchouli finish.',about:'Dark, juicy blackcurrant meets warm saffron, opening onto an elegant rose heart. Amber and patchouli give it a smooth, lasting finish.',when:['Day to evening','Autumn · Spring'],glow:'rgba(120,50,80,.3)'},
+ {id:'hudsaro',name:'Hudsaro',prof:['Fruity','Spicy','Floral','Ambery Woody'],t:['Blackcurrant','Saffron'],h:['Rose'],b:['Amber','Patchouli'],scent:'Rich blackcurrant with warm saffron, an elegant rose heart and a smooth amber-patchouli finish.',about:'Dark, juicy blackcurrant meets warm saffron, opening onto an elegant rose heart. Amber and patchouli give it a smooth, lasting finish.',when:['Day to evening','Autumn · Spring'],glow:'rgba(120,50,80,.3)'},
  {id:'rubelle',name:'Rubelle',prof:['Fruity','Sweet','Woody'],t:['Mandarin','Pineapple','Apple'],h:['Vanilla'],b:['Caramel'],scent:'Juicy fruits with creamy vanilla and caramel.',about:'A bright burst of mandarin, pineapple and crisp apple melts into creamy vanilla and golden caramel, resting on a soft woody base.',when:['Day to evening','All seasons'],glow:'rgba(220,120,30,.3)'},
  {id:'zenvora',name:'Zenvora',prof:['Citrus','Woody','Musky'],t:['Bergamot','Orange'],h:['Sandalwood'],b:['Vanilla','Musk'],scent:'Bright citrus with creamy woods and gentle sweetness.',about:'Sparkling bergamot and sun-ripe orange settle into creamy sandalwood, with a touch of vanilla and clean musk. Light, easy and luminous.',when:['Daytime','Spring · Summer'],glow:'rgba(230,160,60,.28)'},
  {id:'rose-mystique',name:'Rose Mystique',prof:['Floral','Powdery','Woody Musk'],t:['Sicilian Orange','Apple','Jasmine','Lily'],h:['Powdery Accord','Vanilla Bean','Sea Notes'],b:['Musk','Cashmeran','Sandalwood','Ambroxan'],scent:'Airy florals with powdery vanilla and a smooth woody-musky finish.',about:'Sicilian orange and crisp apple lift a bouquet of jasmine and lily. A powdery vanilla heart and a breath of sea air settle into soft cashmeran, sandalwood and ambroxan.',when:['Daytime','Spring · Summer'],glow:'rgba(200,150,140,.28)'},
@@ -1159,7 +1159,7 @@ function render(id,first){
     rating=0; closeForm(); renderReviews();
     // rail
     const others=P.filter(x=>x.id!==p.id);
-    $('#rail').innerHTML=others.map((o,k)=>`<a class="card" href="#${o.id}" data-cursor="view"><div class="card-img" style="--tint:#2A1A0E"><img src="${img(o.gal[0])}" alt="Zalbera ${o.name}" decoding="async"><div class="card-notes">${[...o.t,...o.h,...o.b].slice(0,4).map(n=>`<span>${n}</span>`).join('')}</div></div><div class="card-info"><div><div class="no">Eau de parfum</div><h3>${o.name}</h3><p>${o.prof.join(' · ')}</p></div></div></a>`).join('');
+    $('#rail').innerHTML=others.map((o,k)=>`<a class="card" href="#${o.id}" data-cursor="view"><div class="card-img" style="--tint:#2A1A0E"><img src="${img(o.gal[0])}" alt="Zalbera ${o.name}" decoding="async"><div class="card-notes">${[...o.t,...o.h,...o.b].slice(0,5).map(n=>`<span>${n}</span>`).join('')}${[...o.t,...o.h,...o.b].length>5?`<span>+${[...o.t,...o.h,...o.b].length-5}</span>`:''}</div></div><div class="card-info"><div><div class="no">Eau de parfum</div><h3>${o.name}</h3><p>${o.prof.join(' · ')}</p></div></div></a>`).join('');
     $('#rail').scrollLeft=0;
     watch();
   };
@@ -1284,13 +1284,15 @@ $('#toReviews').onclick=()=>$('#reviews').scrollIntoView({behavior:'smooth'});
 /* ---------- chrome ---------- */
 const toast=$('#toast');let tt;function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2400)}
 const nav=$('#nav'),mbar=$('#mbar'),buyNow=$('#buyNow');let lastY=0;
-addEventListener('scroll',()=>{const y=scrollY;nav.classList.toggle('solid',y>40);nav.classList.toggle('hide',y>lastY&&y>500&&!document.body.classList.contains('menu-open'));lastY=y;const r=buyNow.getBoundingClientRect();mbar.classList.toggle('on',r.bottom<0)},{passive:true});
+{let sq=0;const st={};const tg=(el,c,v)=>{if(st[c]!==v){st[c]=v;el.classList.toggle(c,v)}};
+ addEventListener('scroll',()=>{if(sq)return;sq=requestAnimationFrame(()=>{sq=0;const y=scrollY;tg(nav,'solid',y>40);tg(nav,'hide',y>lastY&&y>500&&!document.body.classList.contains('menu-open'));lastY=y;tg(mbar,'on',buyNow.getBoundingClientRect().bottom<0)})},{passive:true});}
 $('#burger').onclick=()=>document.body.classList.toggle('menu-open');
 $$('#mmenu a').forEach(a=>a.addEventListener('click',()=>document.body.classList.remove('menu-open')));
 if(matchMedia('(hover:hover) and (min-width:901px)').matches){
   const c=$('.cur'),r=$('.cur-ring');let mx=-100,my=-100,rx=-100,ry=-100;
   addEventListener('mousemove',e=>{document.body.classList.add('moved');mx=e.clientX;my=e.clientY;c.style.transform=`translate3d(${mx}px,${my}px,0)`});
-  (function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;r.style.transform=`translate3d(${rx}px,${ry}px,0)`;requestAnimationFrame(loop)})();
+  let cq=0;const loop=()=>{rx+=(mx-rx)*.16;ry+=(my-ry)*.16;r.style.transform=`translate3d(${rx}px,${ry}px,0)`;cq=(Math.abs(mx-rx)+Math.abs(my-ry)>.3)?requestAnimationFrame(loop):0};
+  addEventListener('mousemove',()=>{if(!cq)cq=requestAnimationFrame(loop)},{passive:true});
   document.addEventListener('mouseover',e=>{const v=e.target.closest('[data-cursor="view"]'),h=e.target.closest('[data-h],button,a,input,textarea,summary');r.classList.toggle('view',!!v);r.classList.toggle('hover',!v&&!!h)});
 }
 $('#toTop').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})};
@@ -1362,12 +1364,21 @@ requestAnimationFrame(()=>setTimeout(()=>{document.body.classList.add('loaded','
     if(on.length===2){ el.style.borderImage=lineSVG(col,seed,vert)+' '+(vert?'0 12 0 12':'12 0 12 0')+' / '+(vert?'0 3px 0 3px':'3px 0 3px 0')+' / '+(vert?'0 1px':'1px 0')+' stretch'; return; }
     el.style.borderImage=lineSVG(col,seed,vert)+' '+sl[sd]+' / '+wd[sd]+' / '+os[sd]+' stretch';
   };
-  let q=null;
-  const run=()=>{q=null;document.querySelectorAll('body *').forEach(apply)};
+  /* only the elements that changed are looked at again, never the whole page on every class change */
+  let q=null, all=false; const dirty=new Set();
+  const run=()=>{q=null;
+    if(all){all=false;dirty.clear();document.querySelectorAll('body *').forEach(apply);return}
+    dirty.forEach(n=>{if(!n.isConnected)return;apply(n);n.querySelectorAll&&n.querySelectorAll('*').forEach(apply)});dirty.clear()};
   const later=()=>{if(!q)q=requestAnimationFrame(run)};
+  const full=()=>{all=true;later()};
   if(document.readyState==='loading') addEventListener('DOMContentLoaded',run); else run();
-  addEventListener('load',later); addEventListener('resize',later);
-  new MutationObserver(later).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  let rt; addEventListener('load',full); addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(full,200)});
+  const skip=n=>n===document.body||n===document.documentElement||n.closest&&n.closest('svg,.hero,.cur,.cur-ring');
+  new MutationObserver(ms=>{for(const m of ms){
+      if(m.type==='childList'){m.addedNodes.forEach(n=>{if(n.nodeType===1&&!skip(n))dirty.add(n)})}
+      else if(m.target.nodeType===1&&!skip(m.target)&&m.target.childElementCount<40)dirty.add(m.target)}
+    if(dirty.size)later()})
+    .observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 })();
 </script>
 <script>
