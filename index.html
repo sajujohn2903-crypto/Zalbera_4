@@ -177,7 +177,7 @@ body.ready .maison .reveal-up{opacity:1;transform:none;transition:opacity 1.4s v
 .maison .coll-prog .bar{width:160px;height:1px;background:var(--line);position:relative;overflow:hidden}
 .maison .coll-prog .bar i{position:absolute;inset:0;background:var(--gold);transform-origin:left;transform:scaleX(.12)}
 .maison .track{display:flex;gap:32px;padding-left:max(32px,calc((100vw - 1320px)/2));will-change:transform}
-.maison .card{--tint:#2A1A0E;position:relative;flex:none;width:clamp(170px,min(23vw,calc((100svh - 300px - 2.04*min(4.6vw,6.4vh)) / 1.37)),360px);cursor:pointer}
+.maison .card{--tint:#2A1A0E;position:relative;flex:none;width:clamp(150px,min(20vw,calc((100svh - 300px - 2.04*min(4.6vw,6.4vh)) / 1.37 * .88)),316px);cursor:pointer}
 .maison .card-img{position:relative;aspect-ratio:3/4.1;border-radius:999px 999px 4px 4px;overflow:hidden;background:var(--tint);box-shadow:0 0 0 1px rgba(244,174,82,.14);transition:box-shadow .8s var(--ease),transform .9s var(--ease)}
 .maison .card-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 1.4s var(--ease),filter 1s}
 .maison .card-img::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 45%,rgba(10,6,4,.85));opacity:.75;transition:opacity .8s}
@@ -195,7 +195,7 @@ body.ready .maison .reveal-up{opacity:1;transform:none;transition:opacity 1.4s v
 .maison .card-info .no{font-size:10px;letter-spacing:.3em;color:var(--gold);margin-bottom:8px}
 .maison .card-info h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1}
 .maison .card-info p{font-size:12px;color:var(--muted);margin-top:6px;letter-spacing:.06em}
-.maison .card.end{width:clamp(170px,min(23vw,calc((100svh - 300px - 2.04*min(4.6vw,6.4vh)) / 1.37)),360px);display:flex;align-items:flex-start;justify-content:center;cursor:default}
+.maison .card.end{width:clamp(150px,min(20vw,calc((100svh - 300px - 2.04*min(4.6vw,6.4vh)) / 1.37 * .88)),316px);display:flex;align-items:flex-start;justify-content:center;cursor:default}
 .maison .end-in{aspect-ratio:3/4.1;width:100%;border-radius:999px 999px 4px 4px;border:1px dashed rgba(244,174,82,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:30px}
 .maison .end-in .serif{font-size:30px;line-height:1.15}
 .maison .end-in .btn{white-space:nowrap;padding:0 26px;letter-spacing:.24em}
@@ -326,9 +326,9 @@ body.menu-open .maison .mmenu a:nth-child(4){transition-delay:.18s}
 .maison .coll-prog{display:none}
 .maison .track{overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 20px 10px;margin-top:-18px;gap:18px;transform:none!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .maison .track::-webkit-scrollbar{display:none}
-.maison .card{width:72vw;scroll-snap-align:center}
+.maison .card{width:63vw;scroll-snap-align:center}
 .maison .card-notes span{opacity:1;transform:none}
-.maison .card.end{width:72vw}
+.maison .card.end{width:63vw}
 .maison .sig-frame{height:auto;min-height:100svh;clip-path:none!important;border-radius:0;display:flex;flex-direction:column;justify-content:flex-end}
 .maison .sig-frame img{inset:0 0 auto 0;height:64%;object-position:50% 45%}
 .maison .sig-frame::after{background:linear-gradient(0deg,var(--night) 38%,rgba(18,11,6,.55) 52%,rgba(18,11,6,0) 66%)}
