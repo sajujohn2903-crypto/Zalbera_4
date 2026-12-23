@@ -1087,7 +1087,11 @@ const hdr=$('#hdr');
 {let st=null;const hs=()=>{const v=scrollY>30;if(v!==st){st=v;hdr.classList.toggle('solid',v)}};addEventListener('scroll',hs,{passive:true});hs()}
 $('#burger').onclick=()=>document.body.classList.toggle('menu');
 $$('#mnav a').forEach(a=>a.onclick=()=>document.body.classList.remove('menu'));
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href');if(id==='#')return;e.preventDefault();const t=id==='#top'?document.body:$(id);t&&scrollTo({top:id==='#top'?0:t.getBoundingClientRect().top+scrollY-60,behavior:'smooth'})});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href');if(id==='#')return;e.preventDefault();const t=id==='#top'?document.body:$(id);if(!t)return;
+  /* the mood finder lands with its heading just under the header, so the moods and your match fit on one screen */
+  const pos=()=>{if(id==='#top')return 0;if(id==='#finder'){const ey=t.querySelector('.eyebrow')||t,h=($('#hdr')||{}).offsetHeight||60;return ey.getBoundingClientRect().top+scrollY-h-24}return t.getBoundingClientRect().top+scrollY-60};
+  scrollTo({top:pos(),behavior:'smooth'});
+  if(id==='#finder'){let n=0;const fix=()=>{const want=pos();if(Math.abs(want-scrollY)<2||n++>12)return;if(Math.abs(want-scrollY)<120)scrollTo({top:want,behavior:'smooth'});setTimeout(fix,250)};setTimeout(fix,900)}});
 
 /* promo */
 $('#promoX').onclick=()=>$('#promo').classList.add('gone');
