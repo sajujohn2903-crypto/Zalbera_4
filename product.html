@@ -722,7 +722,7 @@ main.pmain{padding-top:84px}
     </a>
     <div class="nav-right">
       <nav class="nav-links"><a href="index.html#collection" data-h>Shop all</a></nav>
-      <button class="icon-btn" aria-label="Search" data-h><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg></button>
+      <button class="icon-btn" aria-label="Search" data-search data-h><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg></button>
       <button class="icon-btn" id="bagBtn" aria-label="Bag" data-h><svg viewBox="0 0 16 16"><path d="M3 5h10l-1 10H4z"/><path d="M5.5 5V4a2.5 2.5 0 015 0v1"/></svg><span class="bag-n" id="bagN">0</span></button>
       <button class="icon-btn burger" id="burger" aria-label="Menu"><span><i></i><i></i></span></button>
     </div>
@@ -1456,5 +1456,102 @@ requestAnimationFrame(()=>setTimeout(()=>{document.body.classList.add('loaded','
   });
 })();
 </script>
+<style>
+/* search overlay (shared by both pages) */
+.zs{position:fixed;inset:0;z-index:140;display:flex;flex-direction:column;background:rgba(8,5,3,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s;color:#FEF3E2;font-family:'Tenor Sans','Archivo','Helvetica Neue',Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+.zs.on{opacity:1;visibility:visible}
+.zs-in{width:min(760px,100%);margin:0 auto;padding:calc(env(safe-area-inset-top) + 22px) 22px 30px;display:flex;flex-direction:column;min-height:0;flex:1}
+.zs-top{display:flex;align-items:center;gap:14px;border-bottom:1px solid rgba(244,174,82,.45);padding:10px 0 14px;transform:translateY(-10px);transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.zs.on .zs-top{transform:none}
+.zs-top svg{width:20px;height:20px;flex:none;fill:none;stroke:#F4AE52;stroke-width:1.3}
+.zs-top input{flex:1;min-width:0;background:none;border:0;outline:0;color:#FEF3E2;font-family:'Marcellus',Georgia,serif;font-size:clamp(24px,5vw,38px);letter-spacing:.01em;padding:0}
+.zs-top input::placeholder{color:rgba(254,243,226,.32)}
+.zs-top input::-webkit-search-cancel-button,.zs-top input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.zs-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(244,174,82,.4);background:none;color:#F4AE52;font-size:20px;line-height:1;cursor:pointer}
+.zs-tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.zs-tags button{font:inherit;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:rgba(254,243,226,.7);background:none;border:1px solid rgba(244,174,82,.28);border-radius:99px;padding:8px 13px;cursor:pointer;transition:border-color .3s,color .3s}
+.zs-tags button:hover{border-color:#F4AE52;color:#F4AE52}
+.zs-meta{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:rgba(244,174,82,.8);margin:16px 0 4px}
+.zs-list{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;margin:0 -6px;padding:0 6px}
+.zs-r{display:grid;grid-template-columns:58px 1fr auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(244,174,82,.14);color:inherit;text-decoration:none;animation:zsin .5s cubic-bezier(.16,1,.3,1) both}
+@keyframes zsin{from{opacity:0;transform:translateY(10px)}}
+.zs-r img{width:58px;height:74px;object-fit:cover;border-radius:999px 999px 4px 4px;box-shadow:0 0 0 1px rgba(244,174,82,.3)}
+.zs-r h4{margin:0;font-family:'Marcellus',Georgia,serif;font-weight:400;font-size:22px;line-height:1.1}
+.zs-r p{margin:5px 0 0;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(254,243,226,.55)}
+.zs-r small{display:block;margin-top:6px;font-size:12px;color:rgba(254,243,226,.6);letter-spacing:.02em}
+.zs-r mark{background:none;color:#F4AE52}
+.zs-r i{font-style:normal;color:#F4AE52;font-size:18px;transition:transform .4s}
+.zs-r:hover i{transform:translateX(4px)}
+.zs-none{padding:40px 0;color:rgba(254,243,226,.55);font-size:14px;line-height:1.7}
+body.zs-lock{overflow:hidden}
+</style>
+<div class="zs" id="zs" role="dialog" aria-modal="true" aria-label="Search fragrances">
+  <div class="zs-in">
+    <div class="zs-top"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><input id="zsQ" type="search" placeholder="Scent, note or mood" autocomplete="off" enterkeyhint="search"><button class="zs-x" id="zsX" aria-label="Close search">×</button></div>
+    <div class="zs-tags" id="zsTags"></div>
+    <div class="zs-meta" id="zsMeta"></div>
+    <div class="zs-list" id="zsList"></div>
+  </div>
+</div>
+<script>
+(function(){
+  const D=[
+   ['oud-rosara','Oud Rosara','Floral · Oud · Woody',['Rose','Oud','Sandalwood','Amber','Musk'],'Rich rose with warm oud and soft musk.'],
+   ['rubelle','Rubelle','Fruity · Sweet · Woody',['Mandarin','Pineapple','Apple','Vanilla','Caramel'],'Juicy fruits with creamy vanilla and caramel.'],
+   ['prestige-king','Prestige King','Aromatic · Spicy · Ambery',['Lavender','Cardamom','Cinnamon','Tobacco','Vanilla','Amber'],'Aromatic freshness with warm spices and sweet tobacco.'],
+   ['zenvora','Zenvora','Citrus · Woody · Musky',['Bergamot','Orange','Sandalwood','Vanilla','Musk'],'Bright citrus with creamy woods and gentle sweetness.'],
+   ['alfaro','Alfaro','Smoky · Leathery · Woody',['Saffron','Leather','Amber','Oud'],'Bold leather with warm saffron and smoky woods.'],
+   ['rose-mystique','Rose Mystique','Floral · Powdery · Woody Musk',['Sicilian Orange','Jasmine','Lily','Apple','Powdery Accord','Vanilla Bean','Sea Notes','Musk','Cashmeran','Sandalwood','Ambroxan'],'Airy florals with powdery vanilla and a smooth woody-musky finish.'],
+   ['hudsaro','Hudsaro','Fruity · Spicy · Floral · Ambery Woody',['Blackcurrant','Saffron','Rose','Amber','Patchouli'],'Rich blackcurrant with warm saffron, an elegant rose heart and a smooth amber-patchouli finish.'],
+   ['tesoro-leather','Tesoro Leather','Leathery · Fruity · Spicy',['Raspberry','Saffron','Thyme','Olibanum','Night-Blooming Jasmine','Leather','Black Suede','Amberwood'],'Rich leather and soft suede with tart raspberry, incense and warm woods.']];
+  /* everyday words people type, pointed at the notes and profiles they mean */
+  const ALIAS={sweet:'vanilla caramel sweet',fresh:'citrus bergamot orange sea',citrus:'bergamot orange mandarin',smoky:'smoky oud leather',woody:'woody sandalwood oud amberwood',floral:'floral rose jasmine lily',fruity:'fruity apple pineapple raspberry blackcurrant',spicy:'spicy saffron cinnamon cardamom',incense:'olibanum',frankincense:'olibanum',suede:'suede',powdery:'powdery',musk:'musk musky',musky:'musk musky',warm:'amber vanilla tobacco cinnamon',summer:'citrus bergamot orange sea',evening:'oud leather amber tobacco',night:'oud leather jasmine',romantic:'rose jasmine',men:'leather tobacco oud lavender',women:'rose jasmine lily vanilla'};
+  const TAGS=['Rose','Oud','Vanilla','Leather','Citrus','Saffron','Musk','Sweet'];
+  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const has=(t,k)=>{const n=norm(t);let i=n.indexOf(k);while(i>-1){if(i===0||!/[a-z]/.test(n[i-1]))return true;i=n.indexOf(k,i+1)}return false};
+  const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const $=s=>document.getElementById(s);
+  const zs=$('zs'),q=$('zsQ'),list=$('zsList'),meta=$('zsMeta'),tags=$('zsTags');
+  if(!zs) return;
+  tags.innerHTML=TAGS.map(t=>`<button type="button" data-t="${t}">${t}</button>`).join('');
+  const hl=(txt,terms)=>{let h=esc(txt);terms.forEach(t=>{if(t.length<2)return;h=h.replace(new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')});return h};
+  const go=id=>{close();const url='product.html#'+id;
+    if(/product\.html/.test(location.pathname)){if(location.hash.slice(1)===id){scrollTo({top:0,behavior:'smooth'})}else{location.hash=id;scrollTo({top:0})}}
+    else if(window.zGo){window.zGo(url)}else location.href=url};
+  function run(){
+    const raw=q.value.trim(), words=norm(raw).split(/\s+/).filter(Boolean);
+    let res=D.map(d=>({d,s:0,hit:[]}));
+    if(words.length){
+      res=res.map(r=>{const [id,name,prof,notes,scent]=r.d;let s=0,hit=[];
+        words.forEach(w=>{const keys=(ALIAS[w]||w).split(' ');let got=0;
+          keys.forEach(k=>{
+            if(has(name,k)){s+=10;got=1}
+            notes.forEach(n=>{if(has(n,k)){s+=6;got=1;if(!hit.includes(n))hit.push(n)}});
+            if(has(prof,k)){s+=4;got=1}
+            if(has(scent,k)){s+=2;got=1}});
+          if(!got)s-=100});
+        r.s=s;r.hit=hit;return r}).filter(r=>r.s>0).sort((a,b)=>b.s-a.s);
+    }
+    meta.textContent=words.length?(res.length?res.length+(res.length>1?' fragrances':' fragrance'):''):'All eight fragrances';
+    if(!res.length){list.innerHTML=`<div class="zs-none">Nothing matches “${esc(raw)}”.<br>Try a note like rose, oud or vanilla, or a mood like fresh or smoky.</div>`;return}
+    const terms=words.flatMap(w=>(ALIAS[w]||w).split(' '));
+    list.innerHTML=res.map((r,i)=>{const [id,name,prof,notes]=r.d;const show=(r.hit.length?r.hit:[]).concat(notes.filter(n=>!r.hit.includes(n))).slice(0,4);
+      return `<a class="zs-r" href="product.html#${id}" data-id="${id}" style="animation-delay:${i*40}ms"><img src="img/p/${id}-1.jpg" alt="" loading="lazy"><div><h4>${hl(name,terms)}</h4><p>${esc(prof)}</p><small>${show.map(n=>hl(n,terms)).join(' · ')}</small></div><i>→</i></a>`}).join('');
+  }
+  let lastFocus=null;
+  function open(){lastFocus=document.activeElement;zs.classList.add('on');document.body.classList.add('zs-lock');q.value='';run();setTimeout(()=>q.focus(),60)}
+  function close(){zs.classList.remove('on');document.body.classList.remove('zs-lock');q.blur();lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true})}
+  window.zSearch=open;
+  q.addEventListener('input',run);
+  q.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=list.querySelector('.zs-r');if(f){e.preventDefault();go(f.dataset.id)}}});
+  tags.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;q.value=b.dataset.t;run();q.focus()});
+  list.addEventListener('click',e=>{const a=e.target.closest('.zs-r');if(!a)return;e.preventDefault();e.stopPropagation();go(a.dataset.id)},true);
+  $('zsX').onclick=close;
+  zs.addEventListener('click',e=>{if(e.target===zs)close()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&zs.classList.contains('on'))close();if((e.key==='/'||(e.key==='k'&&(e.metaKey||e.ctrlKey)))&&!zs.classList.contains('on')&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||'')){e.preventDefault();open()}});
+  document.addEventListener('click',e=>{const t=e.target.closest('[data-search]');if(!t)return;e.preventDefault();e.stopPropagation();open()},true);
+})();
+</script>
+
 </body>
 </html>
