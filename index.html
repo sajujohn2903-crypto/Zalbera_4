@@ -704,6 +704,17 @@ html{-webkit-tap-highlight-color:transparent}a,button,[data-go],.card,summary,la
 .maison .m-hint{display:block;height:1px;margin:20px 0 4px;background:rgba(244,174,82,.16);position:relative;overflow:hidden}
 .maison .m-hint span{position:absolute;left:0;top:0;bottom:0;width:30%;max-width:100%;background:#F4AE52;transition:transform .3s}
 }
+
+/* hero: two buttons side by side, the outlined one first */
+.z1 .h-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.z1 .btn.btn-line{background:transparent;color:var(--white)}
+.z1 .btn.btn-line::after{border-color:rgba(244,174,82,.55)}
+.z1 .btn.btn-line:hover{color:#120b06}
+@media(max-width:760px){
+.z1 .h-ctas{flex-wrap:nowrap;gap:10px;width:100%}
+.z1 .h-ctas .btn{flex:1 1 0;min-width:0;padding:0 8px;font-size:10.5px;letter-spacing:.1em;white-space:nowrap}
+.z1 .h-ctas .btn:hover{letter-spacing:.1em}
+}
 </style>
 </head>
 <body>
@@ -771,7 +782,7 @@ html{-webkit-tap-highlight-color:transparent}a,button,[data-go],.card,summary,la
   <div class="wrap hero-t">
     <h1 class="display ri" style="transition-delay:.35s">Signature<br>scent<small>is somewhere in here</small></h1>
     <p class="lead ri" style="transition-delay:.55s">Eight fragrances, each with a story of its own. Find the one that feels like yours.</p>
-    <a href="#finder" class="btn ri" style="transition-delay:.75s">Find your scent</a>
+    <div class="h-ctas ri" style="transition-delay:.75s"><a href="#collection" class="btn btn-line">Explore fragrances</a><a href="#finder" class="btn">Find your scent</a></div>
   </div>
 </section>
 
@@ -1089,9 +1100,10 @@ $('#burger').onclick=()=>document.body.classList.toggle('menu');
 $$('#mnav a').forEach(a=>a.onclick=()=>document.body.classList.remove('menu'));
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href');if(id==='#')return;e.preventDefault();const t=id==='#top'?document.body:$(id);if(!t)return;
   /* the mood finder lands with its heading just under the header, so the moods and your match fit on one screen */
-  const pos=()=>{if(id==='#top')return 0;if(id==='#finder'){const ey=t.querySelector('.eyebrow')||t,h=($('#hdr')||{}).offsetHeight||60;return ey.getBoundingClientRect().top+scrollY-h-24}return t.getBoundingClientRect().top+scrollY-60};
+  const pos=()=>{if(id==='#top')return 0;if(id==='#collection'&&getComputedStyle(t.querySelector('.coll-pin')||t).position==='sticky')return t.getBoundingClientRect().top+scrollY;
+  if(id==='#finder'||id==='#collection'){const ey=id==='#collection'?((t.querySelector('.eyebrow')||t).parentElement):(t.querySelector('.eyebrow')||t),h=($('#hdr')||{}).offsetHeight||60;return ey.getBoundingClientRect().top+scrollY-h-24}return t.getBoundingClientRect().top+scrollY-60};
   scrollTo({top:pos(),behavior:'smooth'});
-  if(id==='#finder'){let n=0;const fix=()=>{const want=pos();if(Math.abs(want-scrollY)<2||n++>12)return;if(Math.abs(want-scrollY)<120)scrollTo({top:want,behavior:'smooth'});setTimeout(fix,250)};setTimeout(fix,900)}});
+  if(id==='#finder'||id==='#collection'){let n=0;const fix=()=>{const want=pos();if(Math.abs(want-scrollY)<2||n++>12)return;if(Math.abs(want-scrollY)<120)scrollTo({top:want,behavior:'smooth'});setTimeout(fix,250)};setTimeout(fix,900)}});
 
 /* promo */
 $('#promoX').onclick=()=>$('#promo').classList.add('gone');
