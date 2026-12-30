@@ -716,6 +716,7 @@ html{-webkit-tap-highlight-color:transparent}a,button,[data-go],.card,summary,la
 .z1 .h-ctas .btn:hover{letter-spacing:.1em}
 }
 </style>
+<script src="shop.js"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1319,12 +1320,13 @@ document.addEventListener('click',e=>{
 });
 /* the bag opens here, it never leaves the page */
 const PRICE={60:60}, money=n=>'AED '+n.toLocaleString('en');
+const lpH=l=>{const v=window.ZShop&&ZShop.get(l.id);return v?v.price:(PRICE[l.ml]||60)};
 const wr=c=>{try{localStorage.setItem('zal6-cart',JSON.stringify(c))}catch(_){} setBag()};
 function renderBag(){const c=rd(),B=$('#zbB');
   if(!c.length){B.innerHTML='<div class="zb-e"><div>Your bag is empty</div><p>Find a scent that feels like yours.</p><a href="#collection" id="zbShop">Explore the collection</a></div>';$('#zbF').style.display='none';return}
   $('#zbF').style.display='';
-  B.innerHTML=c.map((l,i)=>{const p=P.find(x=>x.id===l.id)||{name:l.id};return `<div class="zb-l"><img src="img/p/${l.id}-2.jpg" alt=""><div><h4>${p.name}</h4><div class="m">${l.ml} ml · Eau de parfum</div><div class="q"><button data-zq="-1" data-i="${i}" aria-label="Less">−</button><span>${l.qty}</span><button data-zq="1" data-i="${i}" aria-label="More">+</button></div></div><div class="r"><span>${money((PRICE[l.ml]||60)*l.qty)}</span><button class="rm" data-zrm="${i}">Remove</button></div></div>`}).join('');
-  $('#zbTot').textContent=money(c.reduce((a,l)=>a+(PRICE[l.ml]||60)*l.qty,0));}
+  B.innerHTML=c.map((l,i)=>{const p=P.find(x=>x.id===l.id)||{name:l.id};return `<div class="zb-l"><img src="img/p/${l.id}-2.jpg" alt=""><div><h4>${p.name}</h4><div class="m">${l.ml} ml · Eau de parfum</div><div class="q"><button data-zq="-1" data-i="${i}" aria-label="Less">−</button><span>${l.qty}</span><button data-zq="1" data-i="${i}" aria-label="More">+</button></div></div><div class="r"><span>${money(lpH(l)*l.qty)}</span><button class="rm" data-zrm="${i}">Remove</button></div></div>`}).join('');
+  $('#zbTot').textContent=money(c.reduce((a,l)=>a+lpH(l)*l.qty,0));}
 const openBag=()=>{$('#zbT').textContent='Your bag';$('#zbN').textContent='';renderBag();document.body.classList.add('zb-open');$('#zb').setAttribute('aria-hidden','false')};
 const closeBag=()=>{document.body.classList.remove('zb-open');$('#zb').setAttribute('aria-hidden','true')};
 $('#bagBtn').onclick=openBag; $('#zbX').onclick=closeBag; $('#zbScrim').onclick=closeBag;
@@ -1333,7 +1335,10 @@ $('#zbB').addEventListener('click',e=>{const q=e.target.closest('[data-zq]'),r=e
   if(sh){closeBag();return}
   const c=rd(); if(q){const l=c[+q.dataset.i];l.qty=Math.max(1,Math.min(9,l.qty+ +q.dataset.zq))} else if(r){c.splice(+r.dataset.zrm,1)} else return;
   wr(c);renderBag()});
-$('#zbCo').onclick=()=>{$('#zbN').textContent='Payments aren’t connected yet. Checkout goes live with the store.'};
+$('#zbCo').onclick=async e=>{const b=e.currentTarget,c=rd();if(!c.length)return;const old=b.textContent;b.disabled=true;b.textContent='Opening checkout…';$('#zbN').textContent='';
+  const err=window.ZShop?await ZShop.checkout(c.map(l=>({id:l.id,qty:l.qty}))):'Checkout can’t reach the store right now. Please try again in a moment.';
+  if(err){b.disabled=false;b.textContent=old;$('#zbN').textContent=err}};
+window.ZShop&&ZShop.onReady(()=>{if(document.body.classList.contains('zb-open'))renderBag()});
 
 /* ---------- join ---------- */
 $('#join').addEventListener('submit',e=>{e.preventDefault();const v=$('#email').value.trim();const m=$('#joinMsg');

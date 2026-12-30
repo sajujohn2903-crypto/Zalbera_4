@@ -39,6 +39,7 @@ html{-webkit-tap-highlight-color:transparent}a,button,[data-go],.card,summary,la
 .price .was:empty{display:none}
 .mbar .p s{font-size:14px;color:rgba(254,243,226,.45);text-decoration-thickness:1px;margin-right:4px}
 .sizes.one .size{flex:0 0 auto;min-width:140px;cursor:default}
+body.sold-out #addCart,body.sold-out #buyNow,body.sold-out #mbAdd,body.sold-out #mbBuy{opacity:.45;pointer-events:none}
 </style>
 
 <meta charset="utf-8">
@@ -686,6 +687,7 @@ main.pmain{padding-top:84px}
 .pt-veil.on .pt-mark{opacity:1;transform:translate(-50%,0)}
 .pt-fly{position:fixed;z-index:9999;object-fit:cover;border-radius:999px 999px 6px 6px;pointer-events:none;box-shadow:0 0 0 1px rgba(244,174,82,.45),0 40px 120px -30px rgba(212,98,26,.7);transition:left .85s cubic-bezier(.65,0,.35,1),top .85s cubic-bezier(.65,0,.35,1),width .85s cubic-bezier(.65,0,.35,1),height .85s cubic-bezier(.65,0,.35,1),border-radius .85s,opacity .4s;will-change:left,top,width,height}
 </style>
+<script src="shop.js"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1204,7 +1206,12 @@ addEventListener('keydown',e=>{if(document.activeElement&&/INPUT|TEXTAREA/.test(
 function renderSizes(){
   $('#sizes').innerHTML=SIZES.map((s,i)=>`<button class="size${i===size?' on':''}" data-i="${i}"><b>${s.ml} ml</b><small>${fmt(s.price)}</small></button>`).join('');
   $('#sizes').classList.toggle('one',SIZES.length===1);
-  const s=SIZES[size];
+  const s=Object.assign({},SIZES[size]),live=cur&&window.ZShop&&ZShop.get(cur.id);
+  if(live){s.price=live.price;s.was=live.was>live.price?live.was:0}
+  const sm=$('#sizes').querySelector('.size.on small'); if(sm) sm.textContent=fmt(s.price);
+  /* sold out comes straight from Shopify stock */
+  const out=!!(live&&!live.available); document.body.classList.toggle('sold-out',out);
+  ['#addCart','#mbAdd','#buyNow','#mbBuy'].forEach(q=>{const b=$(q);if(!b)return;b.disabled=out;const l=b.querySelector('.lbl');if(!l)return;if(!l.dataset.t)l.dataset.t=l.innerHTML;l.innerHTML=out?'Sold out':l.dataset.t});
   $('#pPrice').textContent=fmt(s.price); $('#pWas').textContent=s.was?fmt(s.was):''; $('#pPer').textContent=`${s.ml} ml`; $('#pSizeLab').textContent=`${s.ml} ml selected`;
   $('#mbPrice').innerHTML=(s.was?`<s>${fmt(s.was)}</s> `:'')+fmt(s.price);
 }
@@ -1213,6 +1220,7 @@ $('#qMinus').onclick=()=>{qty=Math.max(1,qty-1);$('#qN').textContent=qty};
 $('#qPlus').onclick=()=>{qty=Math.min(9,qty+1);$('#qN').textContent=qty};
 
 /* ---------- cart ---------- */
+const lp=l=>{const v=window.ZShop&&ZShop.get(l.id);return v?v.price:priceOf(l.ml)};
 const priceOf=ml=>(SIZES.find(s=>s.ml===ml)||SIZES[0]).price;
 function saveCart(){store.set('zal6-cart',cart);const n=cart.reduce((a,l)=>a+l.qty,0);$('#bagN').textContent=n;$('#bagN').animate([{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:600,easing:'cubic-bezier(.16,1,.3,1)'})}
 function addToCart(){const ml=SIZES[size].ml;const ex=cart.find(l=>l.id===cur.id&&l.ml===ml);if(ex)ex.qty=Math.min(9,ex.qty+qty);else cart.push({id:cur.id,ml,qty});saveCart();renderCart()}
@@ -1220,8 +1228,8 @@ function renderCart(){
   const body=$('#drBody');
   if(!cart.length){body.innerHTML=`<div class="dr-empty"><div class="display">Your bag is empty</div><p>Find a scent that feels like yours.</p></div>`;$('#drFoot').style.display='none';return}
   $('#drFoot').style.display='';
-  body.innerHTML=cart.map((l,i)=>{const p=P.find(x=>x.id===l.id);return `<div class="line"><img src="${img(p.gal[1]||p.gal[0])}" alt=""><div><h4>${p.name}</h4><div class="m">${l.ml} ml · Eau de parfum</div><div class="q"><button data-q="-1" data-i="${i}" aria-label="Less">−</button><span>${l.qty}</span><button data-q="1" data-i="${i}" aria-label="More">+</button></div></div><div class="r"><span>${fmt(priceOf(l.ml)*l.qty)}</span><button class="rm" data-rm="${i}">Remove</button></div></div>`}).join('');
-  $('#drTot').textContent=fmt(cart.reduce((a,l)=>a+priceOf(l.ml)*l.qty,0));
+  body.innerHTML=cart.map((l,i)=>{const p=P.find(x=>x.id===l.id);return `<div class="line"><img src="${img(p.gal[1]||p.gal[0])}" alt=""><div><h4>${p.name}</h4><div class="m">${l.ml} ml · Eau de parfum</div><div class="q"><button data-q="-1" data-i="${i}" aria-label="Less">−</button><span>${l.qty}</span><button data-q="1" data-i="${i}" aria-label="More">+</button></div></div><div class="r"><span>${fmt(lp(l)*l.qty)}</span><button class="rm" data-rm="${i}">Remove</button></div></div>`}).join('');
+  $('#drTot').textContent=fmt(cart.reduce((a,l)=>a+lp(l)*l.qty,0));
 }
 $('#drBody').addEventListener('click',e=>{const q=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');
   if(q){const l=cart[+q.dataset.i];l.qty=Math.max(1,Math.min(9,l.qty+ +q.dataset.q))}
@@ -1231,9 +1239,17 @@ function openCart(title){$('#drTitle').textContent=title||'Your bag';$('#drNote'
 function closeCart(){document.body.classList.remove('cart-open')}
 $('#scrim').onclick=closeCart;$('#drX').onclick=closeCart;$('#bagBtn').onclick=()=>openCart();
 const doAdd=()=>{addToCart();openCart('Added to your bag')};
-const doBuy=()=>{addToCart();openCart('Checkout');setTimeout(()=>$('#checkout').focus(),600)};
+const goCheckout=async(lines,btn,note)=>{
+  if(!lines.length)return; const l=btn&&btn.querySelector('.lbl'),old=l&&l.innerHTML;
+  if(btn){btn.disabled=true;if(l)l.textContent='Opening checkout…'}
+  if(note)note.textContent='';
+  const err=window.ZShop?await ZShop.checkout(lines):'Checkout can’t reach the store right now. Please try again in a moment.';
+  if(err){if(btn){btn.disabled=false;if(l)l.innerHTML=old} if(note)note.textContent=err; else alert(err)}
+};
+const doBuy=e=>{const b=e.currentTarget;goCheckout([{id:cur.id,qty}],b,null).then(()=>{})};
 $('#addCart').onclick=doAdd;$('#mbAdd').onclick=doAdd;$('#buyNow').onclick=doBuy;$('#mbBuy').onclick=doBuy;
-$('#checkout').onclick=()=>{$('#drNote').textContent='Payments aren’t connected yet. Checkout goes live with the store.'};
+$('#checkout').onclick=e=>goCheckout(cart.map(l=>({id:l.id,qty:l.qty})),e.currentTarget,$('#drNote'));
+window.ZShop&&ZShop.onReady(()=>{if(cur)renderSizes();renderCart()});
 
 /* ---------- reviews (saved in this browser until the store is connected) ---------- */
 const revKey=()=>'zal6-rev-'+cur.id;
