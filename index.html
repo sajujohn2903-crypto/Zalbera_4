@@ -1302,7 +1302,9 @@ mInfo.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b)
 showPick('alfaro',true);
 
 /* ---------- bag + toast ---------- */
-const rd=()=>{try{return JSON.parse(localStorage.getItem('zal6-cart'))||[]}catch(_){return []}};
+const rd=()=>{let c;try{c=JSON.parse(localStorage.getItem('zal6-cart'))||[]}catch(_){c=[]}
+  /* older bags held 50/100 ml lines: fold them into the one 60 ml size */
+  return c.reduce((a,l)=>{const ex=a.find(x=>x.id===l.id);if(ex)ex.qty=Math.min(9,ex.qty+l.qty);else a.push({id:l.id,ml:60,qty:l.qty});return a},[])};
 const bagN=$('#bagN'),toast=$('#toast'); let tt;
 const cnt=()=>rd().reduce((a,l)=>a+l.qty,0);
 const setBag=()=>{bagN.textContent=cnt();bagN.classList.toggle('on',cnt()>0)}; setBag();
@@ -1310,19 +1312,19 @@ function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);t
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]'); if(g){zGo('product.html#'+g.dataset.go,g);return}
   const b=e.target.closest('[data-add]'); if(!b) return;
-  e.preventDefault(); const c=rd(); const ex=c.find(l=>l.id===b.dataset.add&&l.ml===50); if(ex)ex.qty++; else c.push({id:b.dataset.add,ml:50,qty:1});
+  e.preventDefault(); const c=rd(); const ex=c.find(l=>l.id===b.dataset.add); if(ex)ex.qty++; else c.push({id:b.dataset.add,ml:60,qty:1});
   try{localStorage.setItem('zal6-cart',JSON.stringify(c))}catch(_){} setBag();
   bagN.animate([{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:600,easing:'cubic-bezier(.16,1,.3,1)'});
   say((b.dataset.nm||b.dataset.add)+' added to your bag');
 });
 /* the bag opens here, it never leaves the page */
-const PRICE={50:250,100:395}, money=n=>'AED '+n.toLocaleString('en');
+const PRICE={60:60}, money=n=>'AED '+n.toLocaleString('en');
 const wr=c=>{try{localStorage.setItem('zal6-cart',JSON.stringify(c))}catch(_){} setBag()};
 function renderBag(){const c=rd(),B=$('#zbB');
   if(!c.length){B.innerHTML='<div class="zb-e"><div>Your bag is empty</div><p>Find a scent that feels like yours.</p><a href="#collection" id="zbShop">Explore the collection</a></div>';$('#zbF').style.display='none';return}
   $('#zbF').style.display='';
-  B.innerHTML=c.map((l,i)=>{const p=P.find(x=>x.id===l.id)||{name:l.id};return `<div class="zb-l"><img src="img/p/${l.id}-2.jpg" alt=""><div><h4>${p.name}</h4><div class="m">${l.ml} ml · Eau de parfum</div><div class="q"><button data-zq="-1" data-i="${i}" aria-label="Less">−</button><span>${l.qty}</span><button data-zq="1" data-i="${i}" aria-label="More">+</button></div></div><div class="r"><span>${money((PRICE[l.ml]||250)*l.qty)}</span><button class="rm" data-zrm="${i}">Remove</button></div></div>`}).join('');
-  $('#zbTot').textContent=money(c.reduce((a,l)=>a+(PRICE[l.ml]||250)*l.qty,0));}
+  B.innerHTML=c.map((l,i)=>{const p=P.find(x=>x.id===l.id)||{name:l.id};return `<div class="zb-l"><img src="img/p/${l.id}-2.jpg" alt=""><div><h4>${p.name}</h4><div class="m">${l.ml} ml · Eau de parfum</div><div class="q"><button data-zq="-1" data-i="${i}" aria-label="Less">−</button><span>${l.qty}</span><button data-zq="1" data-i="${i}" aria-label="More">+</button></div></div><div class="r"><span>${money((PRICE[l.ml]||60)*l.qty)}</span><button class="rm" data-zrm="${i}">Remove</button></div></div>`}).join('');
+  $('#zbTot').textContent=money(c.reduce((a,l)=>a+(PRICE[l.ml]||60)*l.qty,0));}
 const openBag=()=>{$('#zbT').textContent='Your bag';$('#zbN').textContent='';renderBag();document.body.classList.add('zb-open');$('#zb').setAttribute('aria-hidden','false')};
 const closeBag=()=>{document.body.classList.remove('zb-open');$('#zb').setAttribute('aria-hidden','true')};
 $('#bagBtn').onclick=openBag; $('#zbX').onclick=closeBag; $('#zbScrim').onclick=closeBag;
